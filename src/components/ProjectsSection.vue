@@ -127,10 +127,20 @@ onMounted(() => {
 .project-link:hover { text-decoration: underline; }
 .open-project { background: none; border: 0; cursor: pointer; font-family: inherit; }
 
+@supports (grid-template-rows: subgrid) {
 @media (min-width: 901px) {
   .projects-grid .project-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
   .projects-grid .project-content { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
   .projects-grid .project-content > * { align-self: start; }
   .projects-grid .project-actions { margin-top: 0; }
+}
+}
+.project-link { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 600px) {
+  .hotchilli-cover { padding: 12px; aspect-ratio: auto; min-height: 180px; }
+  .hotchilli-brand { padding: 14px; }
+  .hotchilli-brand strong { font-size: clamp(24px, 7vw, 38px); margin-top: 10px; }
+  .hotchilli-brand small { margin-top: 10px; }
+  .project-actions { gap: 4px 16px; }
 }
 </style>
