@@ -87,4 +87,20 @@ async function send(value = question.value) {
 .efe-ai-foot { color: #85858d; text-align: center; font-size: 10px; padding: 0 12px 12px; }
 .efe-ai-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 480px) { .efe-ai { right: 14px; bottom: 14px; } .efe-ai-panel { height: min(560px, calc(100dvh - 95px)); } }
+
+.efe-ai { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+.efe-ai-head, .efe-ai-form, .efe-ai-foot { flex-shrink: 0; }
+.efe-ai-head > div { min-width: 0; overflow-wrap: anywhere; }
+.efe-ai-head button, .efe-ai-form button { min-width: 44px; min-height: 44px; flex-shrink: 0; }
+.efe-ai-messages { overscroll-behavior: contain; }
+.efe-ai-examples button { min-height: 44px; overflow-wrap: anywhere; }
+@media (max-width: 600px), (max-height: 500px) {
+  .efe-ai { right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .efe-ai-panel { position: fixed; inset: auto 10px calc(10px + env(safe-area-inset-bottom, 0px)); width: auto; height: min(560px, calc(100dvh - 20px - env(safe-area-inset-bottom, 0px))); margin: 0; }
+  .efe-ai-panel + .efe-ai-launch { display: none; }
+  .efe-ai-head { padding: 8px 14px; }
+  .efe-ai-messages { padding: 12px; }
+  .efe-ai-form { padding: 8px; }
+  .efe-ai-form input { font-size: 16px; }
+}
 </style>
