@@ -32,7 +32,7 @@ const handleKeydown = (event) => {
   if (event.key === "Escape") closeMenu();
 };
 
-const desktopQuery = window.matchMedia("(min-width: 701px)");
+const desktopQuery = window.matchMedia("(min-width: 801px)");
 const handleResize = (event) => {
   if (event.matches) closeMenu();
 };
@@ -69,6 +69,7 @@ onBeforeUnmount(() => {
         <a href="#about" @click="closeMenu">Über mich</a>
         <a href="#skills" @click="closeMenu">Skills</a>
         <a href="#journey" @click="closeMenu">Werdegang</a>
+        <a class="mobile-contact" href="#contact" @click="closeMenu">Kontakt</a>
       </nav>
 
       <a class="header-contact" href="mailto:efe.avci037@gmail.com">Kontakt</a>
@@ -147,3 +148,8 @@ onBeforeUnmount(() => {
     <a href="#top">Nach oben ↑</a>
   </footer>
 </template>
+
+<style scoped>
+.mobile-contact { display: none; }
+@media (max-width: 800px) { .mobile-contact { display: block; } }
+</style>
