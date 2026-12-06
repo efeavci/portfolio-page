@@ -1,3 +1,14 @@
+<script setup>
+const skills = [
+  { title: "Webentwicklung & Daten", tools: "Python · Django · JavaScript · HTML5 · CSS3 · Vue · Vite · jQuery · Chart.js · XML / NewsML" },
+  { title: "Client-Management & Support", tools: "Windows 10/11 · macOS · Microsoft Intune · MECM (SCCM) · Windows Autopilot · First- und Second-Level-Support" },
+  { title: "Server & Identity", tools: "Windows Server · Active Directory · Entra ID · Group Policies · Identity & Access Management" },
+  { title: "Netzwerk & Security", tools: "TCP/IP · DNS · DHCP · VPN · Firewall · WLAN · VoIP · Wireshark · Endpoint Protection" },
+  { title: "Cloud & Virtualisierung", tools: "Microsoft 365 · Exchange Online · Teams · SharePoint · Google Workspace · Azure · Hyper-V · VMware · Proxmox" },
+  { title: "Automatisierung & IT-Projekte", tools: "PowerShell · Bash · Python · Git · Confluence · Rollouts · Migrationen · Systemdokumentation" },
+];
+</script>
+
 <template>
   <section class="section skills" id="skills">
     <header class="section-heading">
@@ -5,31 +16,10 @@
       <h2>Technologien & Werkzeuge.</h2>
     </header>
     <div class="skill-grid">
-      <article>
-        <span>01</span>
-        <h3>Entwicklung</h3>
-        <p>
-          Python · Django · JavaScript · HTML5 · CSS3 · Bootstrap · jQuery ·
-          Chart.js · Vue · Vite
-        </p>
-      </article>
-      <article>
-        <span>02</span>
-        <h3>Daten</h3>
-        <p>MySQL · PostgreSQL · SQLite · MongoDB · XML · NewsML</p>
-      </article>
-      <article>
-        <span>03</span>
-        <h3>Infrastruktur</h3>
-        <p>
-          Windows · Linux · VMware · Hyper-V · Proxmox · Active Directory ·
-          Networking
-        </p>
-      </article>
-      <article>
-        <span>04</span>
-        <h3>Cloud & Automatisierung</h3>
-        <p>Azure · Google Cloud · PowerShell · Bash · CI/CD · Unit Testing</p>
+      <article v-for="(skill, index) in skills" :key="skill.title">
+        <span>{{ String(index + 1).padStart(2, "0") }}</span>
+        <h3>{{ skill.title }}</h3>
+        <p>{{ skill.tools }}</p>
       </article>
     </div>
   </section>

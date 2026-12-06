@@ -15,19 +15,23 @@ import profileImage from "../../assets/images/profile.webp";
       </div>
       <div class="about-copy">
         <p class="eyebrow">ÜBER MICH</p>
-        <h2>Informatiker mit vielseitigem IT-Fokus.</h2>
+        <h2>IT-Betrieb trifft Softwareentwicklung.</h2>
         <p>
-          Ich bin Informatiker EFZ und studiere Digital Business & Artificial
-          Intelligence an der Berner Fachhochschule. Meine Erfahrung verbindet
-          Softwareentwicklung, Datenanalyse und IT-Infrastruktur.
+          Ich bin Informatiker EFZ und studiere seit September 2024 Digital
+          Business & Artificial Intelligence an der Berner Fachhochschule.
+          Mich interessiert, wie sich technische Lösungen mit den Anforderungen
+          von Unternehmen verbinden lassen.
         </p>
         <p>
-          Aktuell arbeite ich bei Keystone-SDA ATS AG im IT-Support sowie an
-          internen Anwendungen und Datenanalyse-Lösungen.
+          Seit Oktober 2024 arbeite ich bei Keystone-SDA ATS AG in Bern als
+          IT-Administrator, Supporter und Web-Entwickler. Ich betreue IT-Systeme,
+          bin für den First-Level-Support von über 200 Mitarbeitenden zuständig
+          und entwickle interne Anwendungen zur Datenanalyse.
         </p>
         <div class="about-chips">
           <span>Informatiker EFZ</span><span>BSc Digital Business & AI (laufend)</span
-          ><span>DE · EN · FR</span>
+          ><span>IREB CPRE Foundation Level</span>
+          <span>DE · EN · FR · IT</span>
         </div>
       </div>
     </div>

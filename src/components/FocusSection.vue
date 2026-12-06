@@ -1,3 +1,28 @@
+<script setup>
+const areas = [
+  {
+    title: "Webentwicklung & Datenanalyse",
+    description: "Ich entwickle Webanwendungen und Dashboards, verarbeite strukturierte Daten und visualisiere Ergebnisse für den Arbeitsalltag.",
+    tags: ["Python", "Django", "Chart.js", "XML / NewsML"],
+  },
+  {
+    title: "IT-Betrieb & Support",
+    description: "Ich betreue Arbeitsplätze und IT-Infrastruktur, analysiere Störungen und leiste First- und Second-Level-Support.",
+    tags: ["IT-Infrastruktur", "Incident Management", "Support"],
+  },
+  {
+    title: "Workplace, Identity & Cloud",
+    description: "Ich administriere Benutzerkonten, Berechtigungen und Client-Systeme und arbeite mit Cloud- und Virtualisierungstechnologien.",
+    tags: ["Microsoft 365", "Entra ID", "Intune", "Azure"],
+  },
+  {
+    title: "IT-Projekte & Automatisierung",
+    description: "Ich begleite Rollouts, Migrationen und Modernisierungen, automatisiere wiederkehrende Aufgaben und dokumentiere technische Lösungen.",
+    tags: ["PowerShell", "Bash", "Python", "IT-Projekte"],
+  },
+];
+</script>
+
 <template>
   <section class="focus" id="focus">
     <div class="focus-inner">
@@ -6,31 +31,13 @@
         <h2>Von der Idee bis zur Umsetzung.</h2>
       </header>
       <div class="focus-grid">
-        <article>
-          <span class="focus-no">01</span>
+        <article v-for="(area, index) in areas" :key="area.title">
+          <span class="focus-no">{{ String(index + 1).padStart(2, "0") }}</span>
           <div>
-            <h3>Softwareentwicklung & Datenanalyse</h3>
-            <p>
-              Ich entwickle Webanwendungen und interne Lösungen mit Fokus auf
-              Programmierung, Datenverarbeitung, Datenbanken und Visualisierung.
-            </p>
+            <h3>{{ area.title }}</h3>
+            <p>{{ area.description }}</p>
             <div class="focus-tags">
-              <span>Webentwicklung</span><span>Python</span><span>SQL</span>
-            </div>
-          </div>
-        </article>
-        <article>
-          <span class="focus-no">02</span>
-          <div>
-            <h3>Systemtechnik</h3>
-            <p>
-              Ich betreue IT-Infrastrukturen, analysiere Störungen und arbeite
-              mit Servern, Netzwerken, Virtualisierung, Cloud und
-              Automatisierung.
-            </p>
-            <div class="focus-tags">
-              <span>Systemadministration</span><span>IT-Infrastruktur</span
-              ><span>Support</span>
+              <span v-for="tag in area.tags" :key="tag">{{ tag }}</span>
             </div>
           </div>
         </article>

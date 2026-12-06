@@ -6,9 +6,9 @@
         <p class="hero-name">Hallo, ich bin Efe Avci.</p>
         <h1>Softwareentwicklung<br /><span>& Systemtechnik.</span></h1>
         <p class="hero-text">
-          Ich entwickle digitale Lösungen und beschäftige mich gleichzeitig mit
-          Datenanalyse, Systemadministration, IT-Infrastrukturen und der
-          technischen Umsetzung von IT-Projekten.
+          Ich arbeite als IT-Administrator, Supporter und Web-Entwickler. Ich
+          verbinde IT-Betrieb, Automatisierung und datenbasierte Webanwendungen
+          mit meinem Studium in Digital Business & Artificial Intelligence.
         </p>
         <div class="hero-actions">
           <a class="button primary" href="#work">Projekte ansehen</a
