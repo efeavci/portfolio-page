@@ -7,7 +7,13 @@ export const localeLoading = ref(false);
 export const localeError = ref(false);
 const messages = shallowRef({});
 const cache = new Map();
-const supported = new Set(["de", "en"]);
+export const languages = [
+  { code: "de", label: "Deutsch", htmlLang: "de-CH" },
+  { code: "en", label: "English", htmlLang: "en" },
+  { code: "fr", label: "Français", htmlLang: "fr-CH" },
+  { code: "it", label: "Italiano", htmlLang: "it-CH" },
+];
+const supported = new Set(languages.map(language => language.code));
 
 export function t(source) {
   return Object.hasOwn(messages.value, source) ? messages.value[source] : source;
@@ -37,7 +43,7 @@ export async function setLocale(next) {
     }
     messages.value = dictionary;
     locale.value = next;
-    document.documentElement.lang = next === "de" ? "de-CH" : "en";
+    document.documentElement.lang = languages.find(language => language.code === next).htmlLang;
     try { localStorage.setItem("portfolio-locale", next); } catch {}
     return true;
   } catch {
