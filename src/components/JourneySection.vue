@@ -1,4 +1,5 @@
 <script setup>
+import { t } from "../composables/useLocale.js";
 const journey = [
   {
     period: "10/2024 — HEUTE",
@@ -35,26 +36,26 @@ const journey = [
 <template>
   <section class="section journey" id="journey">
     <header class="section-heading">
-      <p class="eyebrow">WERDEGANG</p>
-      <h2>Ausbildung & Erfahrung.</h2>
+      <p class="eyebrow">{{ t("WERDEGANG") }}</p>
+      <h2>{{ t("Ausbildung & Erfahrung.") }}</h2>
     </header>
     <div class="timeline">
       <article v-for="entry in journey" :key="entry.title">
-        <time>{{ entry.period }}</time>
+        <time>{{ t(entry.period) }}</time>
         <div>
-          <p class="meta">{{ entry.organization }}</p>
-          <h3>{{ entry.title }}</h3>
-          <p v-if="entry.description">{{ entry.description }}</p>
+          <p class="meta">{{ t(entry.organization) }}</p>
+          <h3>{{ t(entry.title) }}</h3>
+          <p v-if="entry.description">{{ t(entry.description) }}</p>
         </div>
       </article>
     </div>
     <div class="journey-languages">
-      <p class="eyebrow">SPRACHKENNTNISSE</p>
+      <p class="eyebrow">{{ t("SPRACHKENNTNISSE") }}</p>
       <div class="about-chips">
-        <span>Deutsch · Muttersprache</span>
-        <span>Englisch · Fliessend</span>
-        <span>Französisch · Gute Kenntnisse</span>
-        <span>Italienisch · Grundkenntnisse</span>
+        <span>{{ t("Deutsch · Muttersprache") }}</span>
+        <span>{{ t("Englisch · Fliessend") }}</span>
+        <span>{{ t("Französisch · Gute Kenntnisse") }}</span>
+        <span>{{ t("Italienisch · Grundkenntnisse") }}</span>
       </div>
     </div>
   </section>

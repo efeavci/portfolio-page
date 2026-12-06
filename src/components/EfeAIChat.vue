@@ -1,4 +1,5 @@
 <script setup>
+import { t } from "../composables/useLocale.js";
 import { ref, nextTick } from "vue";
 const endpoint = import.meta.env.VITE_EFE_AI_API_URL || "";
 const open = ref(false);
@@ -39,26 +40,26 @@ async function send(value = question.value) {
   <div class="efe-ai">
     <section v-if="open" class="efe-ai-panel" aria-label="Efe AI Chat">
       <header class="efe-ai-head">
-        <div><strong>✦ Efe AI</strong><small>Fragen über Efe & seine Projekte</small></div>
-        <button type="button" aria-label="Chat schliessen" @click="open = false">×</button>
+        <div><strong>✦ Efe AI</strong><small>{{ t("Fragen über Efe & seine Projekte") }}</small></div>
+        <button type="button" :aria-label='t("Chat schliessen")' @click="open = false">×</button>
       </header>
       <div ref="scroller" class="efe-ai-messages" role="log" aria-live="polite">
-        <div class="efe-ai-msg assistant">Hallo! 👋 Ich bin Efe AI. Frag mich etwas über Efe, seine Projekte oder Technologien.</div>
-        <div v-for="(item, i) in log" :key="i" class="efe-ai-msg" :class="item.role">{{ item.content }}</div>
-        <div v-if="busy" class="efe-ai-msg assistant">Denke nach …</div>
-        <template v-if="!endpoint"><p class="efe-ai-notice">Die KI-Anbindung wird gerade eingerichtet. Der Chat ist noch nicht öffentlich aktiv.</p></template>
+        <div class="efe-ai-msg assistant">{{ t("Hallo! 👋 Ich bin Efe AI. Frag mich etwas über Efe, seine Projekte oder Technologien.") }}</div>
+        <div v-for="(item, i) in log" :key="i" class="efe-ai-msg" :class="item.role">{{ item.role === "error" ? t(item.content) : item.content }}</div>
+        <div v-if="busy" class="efe-ai-msg assistant">{{ t("Denke nach …") }}</div>
+        <template v-if="!endpoint"><p class="efe-ai-notice">{{ t("Die KI-Anbindung wird gerade eingerichtet. Der Chat ist noch nicht öffentlich aktiv.") }}</p></template>
         <div v-else-if="!log.length" class="efe-ai-examples">
-          <button v-for="example in examples" :key="example" type="button" @click="send(example)">{{ example }} ↗</button>
+          <button v-for="example in examples" :key="example" type="button" @click="send(t(example))">{{ t(example) }} ↗</button>
         </div>
       </div>
       <form class="efe-ai-form" @submit.prevent="send()">
-        <label class="efe-ai-sr" for="efe-ai-input">Deine Frage</label>
-        <input id="efe-ai-input" v-model="question" maxlength="500" :disabled="!endpoint || busy" placeholder="Stelle deine Frage …" autocomplete="off" />
-        <button type="submit" :disabled="!endpoint || busy || !question.trim()" aria-label="Nachricht senden">↑</button>
+        <label class="efe-ai-sr" for="efe-ai-input">{{ t("Deine Frage") }}</label>
+        <input id="efe-ai-input" v-model="question" maxlength="500" :disabled="!endpoint || busy" :placeholder='t("Stelle deine Frage …")' autocomplete="off" />
+        <button type="submit" :disabled="!endpoint || busy || !question.trim()" :aria-label='t("Nachricht senden")'>↑</button>
       </form>
-      <p class="efe-ai-foot">KI kann Fehler machen. Bitte keine persönlichen Daten eingeben.</p>
+      <p class="efe-ai-foot">{{ t("KI kann Fehler machen. Bitte keine persönlichen Daten eingeben.") }}</p>
     </section>
-    <button class="efe-ai-launch" type="button" :aria-expanded="open" aria-label="Efe AI Chat öffnen oder schliessen" @click="open = !open"><span aria-hidden="true">{{ open ? "×" : "✦" }}</span> <span v-if="!open">Frag Efe AI</span></button>
+    <button class="efe-ai-launch" type="button" :aria-expanded="open" :aria-label='t("Efe AI Chat öffnen oder schliessen")' @click="open = !open"><span aria-hidden="true">{{ open ? "×" : "✦" }}</span> <span v-if="!open">{{ t("Frag Efe AI") }}</span></button>
   </div>
 </template>
 

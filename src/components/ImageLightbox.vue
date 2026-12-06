@@ -1,4 +1,5 @@
 <script setup>
+import { t } from "../composables/useLocale.js";
 import { computed, ref } from "vue";
 
 const dialog = ref(null);
@@ -39,7 +40,7 @@ defineExpose({ open });
   <dialog
     ref="dialog"
     class="lightbox"
-    aria-label="Bildansicht"
+    :aria-label='t("Bildansicht")'
     @click.self="dialog.close()"
     @keydown="onKeydown"
     @close="onClose"
@@ -47,7 +48,7 @@ defineExpose({ open });
     <button
       class="lightbox-close"
       type="button"
-      aria-label="Bildansicht schliessen"
+      :aria-label='t("Bildansicht schliessen")'
       autofocus
       @click="dialog.close()"
     >
@@ -56,7 +57,7 @@ defineExpose({ open });
     <figure v-if="current" class="lightbox-figure" @click.self="dialog.close()">
       <img
         :src="current.src"
-        :alt="current.alt"
+        :alt="t(current.alt)"
         draggable="false"
         @contextmenu.prevent
       />
@@ -65,14 +66,13 @@ defineExpose({ open });
           v-if="many"
           class="arrow"
           type="button"
-          aria-label="Vorheriges Bild"
+          :aria-label='t("Vorheriges Bild")'
           @click="step(-1)"
         >
           ‹
         </button>
         <span
-          >{{ current.caption
-          }}<template v-if="many">
+          >{{ t(current.caption) }}<template v-if="many">
             · {{ index + 1 }} / {{ images.length }}</template
           ></span
         >
@@ -80,7 +80,7 @@ defineExpose({ open });
           v-if="many"
           class="arrow"
           type="button"
-          aria-label="Nächstes Bild"
+          :aria-label='t("Nächstes Bild")'
           @click="step(1)"
         >
           ›

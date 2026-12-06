@@ -1,4 +1,5 @@
 <script setup>
+import { t } from "../composables/useLocale.js";
 import { onBeforeUnmount, ref } from "vue";
 import { ecochargeScreens as screens, ecochargeTools } from "../data/ecocharge.js";
 import { prefersReducedMotion, useProjectDialog } from "../composables/useProjectDialog.js";
@@ -60,11 +61,11 @@ defineExpose({ open });
     @click.self="close"
   >
     <header class="dialog-bar">
-      <span>Projekte <b>/</b> EcoCharge</span>
-      <button type="button" aria-label="Projektansicht schliessen" autofocus @click="close">×</button>
+      <span>{{ t("Projekte") }} <b>/</b> EcoCharge</span>
+      <button type="button" :aria-label='t("Projektansicht schliessen")' autofocus @click="close">×</button>
     </header>
 
-    <nav ref="nav" class="chapter-nav" aria-label="EcoCharge-Kapitel">
+    <nav ref="nav" class="chapter-nav" :aria-label='t("EcoCharge-Kapitel")'>
       <button
         v-for="(screen, i) in screens"
         :key="screen.title"
@@ -72,7 +73,7 @@ defineExpose({ open });
         :aria-current="active === i ? 'location' : undefined"
         @click="jump(i)"
       >
-        {{ screen.title }}
+        {{ t(screen.title) }}
       </button>
     </nav>
 
@@ -90,10 +91,10 @@ defineExpose({ open });
             <h3 id="ecocharge-title">EcoCharge</h3>
           </template>
           <div>
-            <h4 class="case-lead">{{ screen.heading || screen.title }}</h4>
-            <p class="case-description">{{ screen.text }}</p>
+            <h4 class="case-lead">{{ t(screen.heading || screen.title) }}</h4>
+            <p class="case-description">{{ t(screen.text) }}</p>
             <div v-if="i === 0" class="project-tools">
-              <strong>Technologien &amp; Tools</strong>
+              <strong>{{ t("Technologien & Tools") }}</strong>
               <ul>
                 <li v-for="tool in ecochargeTools" :key="tool">{{ tool }}</li>
               </ul>
@@ -105,7 +106,7 @@ defineExpose({ open });
               href="https://showroom-bcs.digisus-lab.ch/ecocharge-smartes-laden-fur-dein-elektroauto/"
               target="_blank"
               rel="noopener noreferrer"
-              >Dokumentation ↗</a
+              >{{ t("Dokumentation ↗") }}</a
             >
           </div>
         </div>
@@ -116,7 +117,7 @@ defineExpose({ open });
               <img
                 :key="screen.images[shownSlide(i)]"
                 :src="screen.images[shownSlide(i)]"
-                :alt="`EcoCharge – ${screen.title}, Bild ${shownSlide(i) + 1}`"
+                :alt=' "EcoCharge – " + t(screen.title) + ", " + t("Bild") + " " + (shownSlide(i) + 1)'
                 :loading="i === 0 ? undefined : 'lazy'"
                 decoding="async"
                 draggable="false"
@@ -125,9 +126,9 @@ defineExpose({ open });
           </div>
           <figcaption v-if="screen.images.length > 1">
             <div class="gallery-controls">
-              <button class="arrow" type="button" aria-label="Vorheriges Bild" @click="step(i, -1)">‹</button>
+              <button class="arrow" type="button" :aria-label='t("Vorheriges Bild")' @click="step(i, -1)">‹</button>
               <span>{{ shownSlide(i) + 1 }} / {{ screen.images.length }}</span>
-              <button class="arrow" type="button" aria-label="Nächstes Bild" @click="step(i, 1)">›</button>
+              <button class="arrow" type="button" :aria-label='t("Nächstes Bild")' @click="step(i, 1)">›</button>
             </div>
           </figcaption>
         </figure>

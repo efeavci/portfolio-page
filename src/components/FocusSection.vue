@@ -1,4 +1,5 @@
 <script setup>
+import { t } from "../composables/useLocale.js";
 const areas = [
   {
     title: "Webentwicklung & Datenanalyse",
@@ -27,17 +28,17 @@ const areas = [
   <section class="focus" id="focus">
     <div class="focus-inner">
       <header class="section-heading">
-        <p class="eyebrow">WAS ICH MACHE</p>
-        <h2>Von der Idee bis zur Umsetzung.</h2>
+        <p class="eyebrow">{{ t("WAS ICH MACHE") }}</p>
+        <h2>{{ t("Von der Idee bis zur Umsetzung.") }}</h2>
       </header>
       <div class="focus-grid">
         <article v-for="(area, index) in areas" :key="area.title">
           <span class="focus-no">{{ String(index + 1).padStart(2, "0") }}</span>
           <div>
-            <h3>{{ area.title }}</h3>
-            <p>{{ area.description }}</p>
+            <h3>{{ t(area.title) }}</h3>
+            <p>{{ t(area.description) }}</p>
             <div class="focus-tags">
-              <span v-for="tag in area.tags" :key="tag">{{ tag }}</span>
+              <span v-for="tag in area.tags" :key="tag">{{ t(tag) }}</span>
             </div>
           </div>
         </article>

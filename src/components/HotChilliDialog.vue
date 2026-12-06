@@ -1,4 +1,5 @@
 <script setup>
+import { t } from "../composables/useLocale.js";
 import { ref } from "vue";
 import { hotChapters as chapters, hotTools } from "../data/hotchilli.js";
 import { useProjectDialog } from "../composables/useProjectDialog.js";
@@ -12,26 +13,26 @@ defineExpose({ open });
 <template>
   <dialog ref="dialog" id="hotchilli-details" class="project-dialog hotchilli-dialog" aria-labelledby="hotchilli-title" @close="handleClosed" @cancel.prevent="close" @click.self="close">
     <header class="dialog-bar">
-      <span>Projekte <b>/</b> Hot Chilli Pepper</span>
-      <button type="button" aria-label="Projektansicht schliessen" autofocus @click="close">×</button>
+      <span>{{ t("Projekte") }} <b>/</b> Hot Chilli Pepper</span>
+      <button type="button" :aria-label='t("Projektansicht schliessen")' autofocus @click="close">×</button>
     </header>
-    <nav ref="nav" class="chapter-nav" aria-label="Hot Chilli Pepper Kapitel">
-      <button v-for="(chapter, i) in chapters" :key="chapter.title" type="button" :aria-current="current === i ? 'location' : undefined" @click="jump(i)">{{ chapter.short }}</button>
+    <nav ref="nav" class="chapter-nav" :aria-label='t("Hot Chilli Pepper Kapitel")'>
+      <button v-for="(chapter, i) in chapters" :key="chapter.title" type="button" :aria-current="current === i ? 'location' : undefined" @click="jump(i)">{{ t(chapter.short) }}</button>
     </nav>
     <div ref="scroller" class="doc-scroll" @scroll.passive="sync">
       <section v-for="(chapter, i) in chapters" :key="chapter.title" data-chapter class="story" :class="{ 'story-intro': i === 0, 'story-text-only': true }">
         <div class="story-copy">
           <template v-if="i === 0">
-            <p class="case-label">WEBSITE · GASTRONOMIE</p>
+            <p class="case-label">{{ t("WEBSITE · GASTRONOMIE") }}</p>
             <h3 id="hotchilli-title">Hot Chilli Pepper</h3>
-            <p class="story-note">Restaurant-Website Ostermundigen · 18. November 2026 · Live, in Weiterentwicklung</p>
-            <a class="hot-live" href="https://hotchillipepper.ch/" target="_blank" rel="noopener noreferrer">Website besuchen ↗</a>
+            <p class="story-note">{{ t("Restaurant-Website Ostermundigen · 18. November 2026 · Live, in Weiterentwicklung") }}</p>
+            <a class="hot-live" href="https://hotchillipepper.ch/" target="_blank" rel="noopener noreferrer">{{ t("Website besuchen ↗") }}</a>
           </template>
           <p class="chapter-number">{{ String(i + 1).padStart(2, "0") }} / {{ String(chapters.length).padStart(2, "0") }}</p>
-          <h4>{{ chapter.title }}</h4>
-          <p class="story-lead">{{ chapter.lead }}</p>
-          <ul class="story-points"><li v-for="point in chapter.points" :key="point">{{ point }}</li></ul>
-          <div v-if="i === 0" class="project-tools"><strong>Technologien &amp; Tools</strong><ul><li v-for="tool in hotTools" :key="tool">{{ tool }}</li></ul></div>
+          <h4>{{ t(chapter.title) }}</h4>
+          <p class="story-lead">{{ t(chapter.lead) }}</p>
+          <ul class="story-points"><li v-for="point in chapter.points" :key="point">{{ t(point) }}</li></ul>
+          <div v-if="i === 0" class="project-tools"><strong>{{ t("Technologien & Tools") }}</strong><ul><li v-for="tool in hotTools" :key="tool">{{ tool }}</li></ul></div>
         </div>
       </section>
     </div>

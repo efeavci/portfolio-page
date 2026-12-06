@@ -1,4 +1,5 @@
 <script setup>
+import { t } from "../composables/useLocale.js";
 import { ref } from "vue";
 
 const props = defineProps({
@@ -20,7 +21,7 @@ function step(direction) {
     <button
       class="shot-stage"
       type="button"
-      :aria-label="`Bild vergrössern: ${images[index].caption}`"
+      :aria-label='t("Bild vergrössern:") + " " + t(images[index].caption)'
       @click="emit('zoom', index)"
       @contextmenu.prevent
     >
@@ -28,7 +29,7 @@ function step(direction) {
         <img
           :key="images[index].src"
           :src="images[index].src"
-          :alt="images[index].alt"
+          :alt="t(images[index].alt)"
           :loading="eager ? undefined : 'lazy'"
           decoding="async"
           draggable="false"
@@ -37,12 +38,12 @@ function step(direction) {
       <span class="shot-zoom" aria-hidden="true">⤢</span>
     </button>
     <figcaption>
-      <span>{{ images[index].caption }}</span>
+      <span>{{ t(images[index].caption) }}</span>
       <div v-if="images.length > 1" class="gallery-controls">
         <button
           class="arrow"
           type="button"
-          aria-label="Vorheriges Bild"
+          :aria-label='t("Vorheriges Bild")'
           @click="step(-1)"
         >
           ‹
@@ -51,7 +52,7 @@ function step(direction) {
         <button
           class="arrow"
           type="button"
-          aria-label="Nächstes Bild"
+          :aria-label='t("Nächstes Bild")'
           @click="step(1)"
         >
           ›

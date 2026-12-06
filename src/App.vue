@@ -1,4 +1,5 @@
 <script setup>
+import { locale, localeLoading, localeError, setLocale, restoreLocale, t } from "./composables/useLocale.js";
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import HeroSection from "./components/HeroSection.vue";
 import ProjectsSection from "./components/ProjectsSection.vue";
@@ -19,6 +20,12 @@ function applyTheme(value) {
 
 function toggleTheme() {
   applyTheme(theme.value === "dark" ? "light" : "dark");
+}
+
+async function changeLanguage(event) {
+  const select = event.target;
+  await setLocale(select.value);
+  select.value = locale.value;
 }
 
 const technologies = [
@@ -44,7 +51,7 @@ const handleKeydown = (event) => {
   if (event.key === "Escape") closeMenu();
 };
 
-const desktopQuery = window.matchMedia("(min-width: 801px)");
+const desktopQuery = window.matchMedia("(min-width: 1001px)");
 const handleResize = (event) => {
   if (event.matches) closeMenu();
 };
@@ -62,6 +69,7 @@ watch(menuOpen, (open) => {
 onMounted(() => {
   desktopQuery.addEventListener("change", handleResize);
   applyTheme("dark");
+  restoreLocale();
 });
 
 onBeforeUnmount(() => {
@@ -72,27 +80,37 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <a class="skip-link" href="#content">Zum Inhalt</a>
+  <a class="skip-link" href="#content">{{ t("Zum Inhalt") }}</a>
 
   <header class="site-header">
     <div class="nav-shell">
       <a class="brand" href="#top">Efe Avci<span>.</span></a>
 
-      <nav id="main-menu" :class="{ open: menuOpen }" aria-label="Navigation">
-        <a href="#work" @click="closeMenu">Projekte</a>
-        <a href="#focus" @click="closeMenu">Was ich mache</a>
-        <a href="#about" @click="closeMenu">Über mich</a>
+      <nav id="main-menu" :class="{ open: menuOpen }" :aria-label='t("Navigation")'>
+        <a href="#work" @click="closeMenu">{{ t("Projekte") }}</a>
+        <a href="#focus" @click="closeMenu">{{ t("Was ich mache") }}</a>
+        <a href="#about" @click="closeMenu">{{ t("Über mich") }}</a>
         <a href="#skills" @click="closeMenu">Skills</a>
-        <a href="#journey" @click="closeMenu">Werdegang</a>
-        <a class="mobile-contact" href="#contact" @click="closeMenu">Kontakt</a>
+        <a href="#journey" @click="closeMenu">{{ t("Werdegang") }}</a>
+        <a class="mobile-contact" href="#contact" @click="closeMenu">{{ t("Kontakt") }}</a>
       </nav>
 
       <div class="header-actions">
-        <a class="header-contact" href="mailto:efe.avci037@gmail.com">Kontakt</a>
+        <a class="header-contact" href="mailto:efe.avci037@gmail.com">{{ t("Kontakt") }}</a>
+        <select
+          class="language-select"
+          :aria-label="t('Sprache')"
+          :value="locale"
+          :disabled="localeLoading"
+          @change="changeLanguage"
+        >
+          <option value="de" lang="de">DE</option>
+          <option value="en" lang="en">EN</option>
+        </select>
         <button
           class="theme-toggle"
           type="button"
-          :aria-label="theme === 'dark' ? 'Helles Design aktivieren' : 'Dunkles Design aktivieren'"
+          :aria-label="t(theme === 'dark' ? 'Helles Design aktivieren' : 'Dunkles Design aktivieren')"
           :title="theme === 'dark' ? 'Light Mode' : 'Dark Mode'"
           @click="toggleTheme"
         >
@@ -108,7 +126,7 @@ onBeforeUnmount(() => {
         <button
           class="menu-button"
           type="button"
-          :aria-label="menuOpen ? 'Menü schliessen' : 'Menü öffnen'"
+          :aria-label="t(menuOpen ? 'Menü schliessen' : 'Menü öffnen')"
           :aria-expanded="menuOpen"
           aria-controls="main-menu"
           @click="menuOpen = !menuOpen"
@@ -118,12 +136,13 @@ onBeforeUnmount(() => {
         </button>
       </div>
     </div>
+    <p v-if="localeError" class="locale-error" role="status">{{ t("Sprachwechsel fehlgeschlagen. Bitte erneut versuchen.") }}</p>
   </header>
 
   <main id="content">
     <HeroSection />
 
-    <section class="ticker" aria-label="Technologien">
+    <section class="ticker" :aria-label='t("Technologien")'>
       <div class="ticker-track">
         <div
           v-for="group in 2"
@@ -139,10 +158,10 @@ onBeforeUnmount(() => {
     </section>
 
     <section class="stats">
-      <div><small>Ausbildung</small><strong>EFZ</strong></div>
-      <div><small>Studium · laufend</small><strong>BSc</strong></div>
-      <div><small>Mitarbeitende im Support</small><strong>200+</strong></div>
-      <div><small>IT seit</small><strong>2020</strong></div>
+      <div><small>{{ t("Ausbildung") }}</small><strong>EFZ</strong></div>
+      <div><small>{{ t("Studium · laufend") }}</small><strong>BSc</strong></div>
+      <div><small>{{ t("Mitarbeitende im Support") }}</small><strong>200+</strong></div>
+      <div><small>{{ t("IT seit") }}</small><strong>2020</strong></div>
     </section>
 
     <ProjectsSection />
@@ -152,15 +171,14 @@ onBeforeUnmount(() => {
     <JourneySection />
 
     <section class="contact" id="contact">
-      <p class="eyebrow">KONTAKT</p>
-      <h2>Lass uns etwas entwickeln.</h2>
+      <p class="eyebrow">{{ t("KONTAKT") }}</p>
+      <h2>{{ t("Lass uns etwas entwickeln.") }}</h2>
       <p>
-        Du möchtest mehr über mich oder meine Projekte erfahren? Ich freue mich
-        auf deine Nachricht.
+        {{ t("Du möchtest mehr über mich oder meine Projekte erfahren? Ich freue mich auf deine Nachricht.") }}
       </p>
       <div>
         <a class="button primary" href="mailto:efe.avci037@gmail.com"
-          >E-Mail schreiben</a
+          >{{ t("E-Mail schreiben") }}</a
         >
         <a
           class="button secondary"
@@ -177,12 +195,12 @@ onBeforeUnmount(() => {
 
   <footer>
     <span>© {{ new Date().getFullYear() }} Efe Avci</span>
-    <span>Bern, Schweiz</span>
-    <a href="#top">Nach oben ↑</a>
+    <span>{{ t("Bern, Schweiz") }}</span>
+    <a href="#top">{{ t("Nach oben ↑") }}</a>
   </footer>
 </template>
 
 <style scoped>
 .mobile-contact { display: none; }
-@media (max-width: 800px) { .mobile-contact { display: block; } }
+@media (max-width: 1000px) { .mobile-contact { display: block; } }
 </style>

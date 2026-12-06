@@ -1,4 +1,5 @@
 <script setup>
+import { t } from "../composables/useLocale.js";
 import { ref } from "vue";
 import {
   monitorTools,
@@ -39,10 +40,10 @@ defineExpose({ open });
     @click.self="close"
   >
     <header class="dialog-bar">
-      <span>Projekte <b>/</b> Monitoring</span>
+      <span>{{ t("Projekte") }} <b>/</b> Monitoring</span>
       <button
         type="button"
-        aria-label="Projektansicht schliessen"
+        :aria-label='t("Projektansicht schliessen")'
         autofocus
         @click="close"
       >
@@ -50,7 +51,7 @@ defineExpose({ open });
       </button>
     </header>
 
-    <nav ref="nav" class="chapter-nav" aria-label="Monitoring-Kapitel">
+    <nav ref="nav" class="chapter-nav" :aria-label='t("Monitoring-Kapitel")'>
       <button
         v-for="(chapter, i) in chapters"
         :key="chapter.title"
@@ -58,7 +59,7 @@ defineExpose({ open });
         :aria-current="current === i ? 'location' : undefined"
         @click="jump(i)"
       >
-        {{ chapter.short }}
+        {{ t(chapter.short) }}
       </button>
     </nav>
 
@@ -75,38 +76,38 @@ defineExpose({ open });
       >
         <div class="story-copy">
           <template v-if="i === 0">
-            <p class="case-label">DATENANALYSE · DASHBOARD</p>
+            <p class="case-label">{{ t("DATENANALYSE · DASHBOARD") }}</p>
             <h3 id="monitor-title">Keystone SDA Monitoring</h3>
           </template>
           <p class="chapter-number">
             {{ pad(i + 1) }} / {{ pad(chapters.length) }}
           </p>
-          <h4>{{ chapter.title }}</h4>
-          <p class="story-lead">{{ chapter.lead }}</p>
+          <h4>{{ t(chapter.title) }}</h4>
+          <p class="story-lead">{{ t(chapter.lead) }}</p>
 
           <div v-if="chapter.stat" class="story-stat">
             <strong>{{ chapter.stat.value }}</strong>
-            <span>{{ chapter.stat.label }}</span>
+            <span>{{ t(chapter.stat.label) }}</span>
           </div>
 
           <ul v-if="chapter.points" class="story-points">
-            <li v-for="point in chapter.points" :key="point">{{ point }}</li>
+            <li v-for="point in chapter.points" :key="point">{{ t(point) }}</li>
           </ul>
 
           <div v-if="i === 0" class="project-tools">
-            <strong>Technologien &amp; Tools</strong>
+            <strong>{{ t("Technologien & Tools") }}</strong>
             <ul>
               <li v-for="tool in monitorTools" :key="tool">{{ tool }}</li>
             </ul>
           </div>
           <p v-if="i === 0" class="story-note">
-            Internes Tool – keine öffentliche Demo
+            {{ t("Internes Tool – keine öffentliche Demo") }}
           </p>
 
           <div v-if="chapter.todo" class="story-todo">
-            <strong>Noch zu ergänzen</strong>
+            <strong>{{ t("Noch zu ergänzen") }}</strong>
             <ul>
-              <li v-for="item in chapter.todo" :key="item">{{ item }}</li>
+              <li v-for="item in chapter.todo" :key="item">{{ t(item) }}</li>
             </ul>
           </div>
         </div>

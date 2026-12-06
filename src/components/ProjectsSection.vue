@@ -1,4 +1,5 @@
 <script setup>
+import { t } from "../composables/useLocale.js";
 import { onMounted, ref } from "vue";
 import EcoChargeDialog from "./EcoChargeDialog.vue";
 import MonitoringDialog from "./MonitoringDialog.vue";
@@ -33,25 +34,25 @@ onMounted(() => {
 <template>
   <section class="section projects" id="work">
     <header class="section-heading">
-      <p class="eyebrow">PROJEKTE</p>
-      <h2>Meine Projekte</h2>
+      <p class="eyebrow">{{ t("PROJEKTE") }}</p>
+      <h2>{{ t("Meine Projekte") }}</h2>
     </header>
 
     <div class="projects-grid">
       <article class="project-card" @click="fromCard($event, openEcoCharge)">
         <div class="project-image">
-          <img :src="ecochargeCover" alt="EcoCharge – Smart-Charging-Webapplikation" loading="lazy" decoding="async" />
+          <img :src="ecochargeCover" :alt='t("EcoCharge – Smart-Charging-Webapplikation")' loading="lazy" decoding="async" />
         </div>
         <div class="project-content">
           <p class="meta">PWA · SMART CHARGING</p>
           <h3>EcoCharge</h3>
-          <p>EcoCharge vergleicht Strompreise und Solarertrag und schlägt passende Ladezeiten für das Elektroauto vor.</p>
+          <p>{{ t("EcoCharge vergleicht Strompreise und Solarertrag und schlägt passende Ladezeiten für das Elektroauto vor.") }}</p>
           <div class="tags">
             <span v-for="tool in ecochargeTools" :key="tool">{{ tool }}</span>
           </div>
           <div class="project-actions">
             <button ref="ecoTrigger" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openEcoCharge">
-              Projekt ansehen →
+              {{ t("Projekt ansehen →") }}
             </button>
             <a class="project-link" href="https://ecocharge.free.nf/login.php" target="_blank" rel="noopener noreferrer"
               >Live Demo ↗</a
@@ -64,7 +65,7 @@ onMounted(() => {
         <div class="project-image monitor-cover">
           <img
             :src="monitoringCover"
-            alt="Titelbild des Keystone SDA Monitoring Dashboards"
+            :alt='t("Titelbild des Keystone SDA Monitoring Dashboards")'
             loading="lazy"
             decoding="async"
             draggable="false"
@@ -72,30 +73,30 @@ onMounted(() => {
           />
         </div>
         <div class="project-content">
-          <p class="meta">DATENANALYSE · DASHBOARD</p>
+          <p class="meta">{{ t("DATENANALYSE · DASHBOARD") }}</p>
           <h3>Monitoring</h3>
-          <p>Artikelproduktion, Publisher und Bildnutzung im Überblick.</p>
+          <p>{{ t("Artikelproduktion, Publisher und Bildnutzung im Überblick.") }}</p>
           <div class="tags">
             <span v-for="tool in monitorTools" :key="tool">{{ tool }}</span>
           </div>
           <div class="project-actions">
             <button ref="monitorTrigger" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openMonitoring">
-              Projekt ansehen →
+              {{ t("Projekt ansehen →") }}
             </button>
           </div>
         </div>
       </article>
       <article class="project-card" @click="fromCard($event, openHotChilli)">
-        <div class="project-image hotchilli-cover" role="img" aria-label="Hot Chilli Pepper – Restaurant-Website">
+        <div class="project-image hotchilli-cover" role="img" :aria-label='t("Hot Chilli Pepper – Restaurant-Website")'>
           <div class="hotchilli-brand"><span>RESTAURANT · OSTERMUNDIGEN</span><strong>HOT CHILLI<br/>PEPPER<span>.</span></strong><small>FOOD · FLAVOUR · FIRE</small></div>
         </div>
         <div class="project-content">
-          <p class="meta">WEBSITE · GASTRONOMIE</p>
+          <p class="meta">{{ t("WEBSITE · GASTRONOMIE") }}</p>
           <h3>Hot Chilli Pepper</h3>
-          <p>Eine schnelle One-Page-Website für ein Restaurant in Ostermundigen: Angebot, Öffnungszeiten und Route auf einen Blick, Anruf mit einem Klick.</p>
+          <p>{{ t("Eine schnelle One-Page-Website für ein Restaurant in Ostermundigen: Angebot, Öffnungszeiten und Route auf einen Blick, Anruf mit einem Klick.") }}</p>
           <div class="tags"><span v-for="tool in hotTools" :key="tool">{{ tool }}</span></div>
           <div class="project-actions">
-            <button ref="hotTrigger" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openHotChilli">Projekt ansehen →</button>
+            <button ref="hotTrigger" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openHotChilli">{{ t("Projekt ansehen →") }}</button>
             <a class="project-link" href="https://hotchillipepper.ch/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
           </div>
         </div>

@@ -1,18 +1,20 @@
+<script setup>
+import { t } from "../composables/useLocale.js";
+</script>
+
 <template>
   <section class="hero" id="top">
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow">INFORMATIKER EFZ · DIGITAL BUSINESS & AI</p>
-        <p class="hero-name">Hallo, ich bin Efe Avci.</p>
-        <h1>Softwareentwicklung<br /><span>& Systemtechnik.</span></h1>
+        <p class="eyebrow">{{ t("INFORMATIKER EFZ · DIGITAL BUSINESS & AI") }}</p>
+        <p class="hero-name">{{ t("Hallo, ich bin Efe Avci.") }}</p>
+        <h1>{{ t("Softwareentwicklung") }}<br /><span>{{ t("& Systemtechnik.") }}</span></h1>
         <p class="hero-text">
-          Ich arbeite als IT-Administrator, Supporter und Web-Entwickler. Ich
-          verbinde IT-Betrieb, Automatisierung und datenbasierte Webanwendungen
-          mit meinem Studium in Digital Business & Artificial Intelligence.
+          {{ t("Ich arbeite als IT-Administrator, Supporter und Web-Entwickler. Ich verbinde IT-Betrieb, Automatisierung und datenbasierte Webanwendungen mit meinem Studium in Digital Business & Artificial Intelligence.") }}
         </p>
         <div class="hero-actions">
-          <a class="button primary" href="#work">Projekte ansehen</a
-          ><a class="button secondary" href="#about">Über mich</a>
+          <a class="button primary" href="#work">{{ t("Projekte ansehen") }}</a
+          ><a class="button secondary" href="#about">{{ t("Über mich") }}</a>
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
