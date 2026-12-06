@@ -8,17 +8,6 @@
       content="Efe Avci – IT-Administrator, Supporter und Web-Entwickler · BSc Digital Business & AI (laufend)."
     />
     <meta name="theme-color" content="#050506" />
-    <script>
-      (() => {
-        let stored;
-        try { stored = localStorage.getItem("portfolio-theme"); } catch {}
-        const theme = stored === "dark" || stored === "light"
-          ? stored
-          : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        document.documentElement.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#050506" : "#f5f7fa";
-      })();
-    </script>
     <link rel="icon" type="image/svg+xml" href="/portfolio-page/favicon.svg" />
 
     <meta property="og:type" content="website" />

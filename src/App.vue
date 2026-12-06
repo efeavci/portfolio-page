@@ -9,15 +9,7 @@ import JourneySection from "./components/JourneySection.vue";
 import EfeAIChat from "./components/EfeAIChat.vue";
 
 const menuOpen = ref(false);
-const themeQuery = window.matchMedia("(prefers-color-scheme: dark)");
-const theme = ref(document.documentElement.dataset.theme || (themeQuery.matches ? "dark" : "light"));
-let manualTheme = false;
-
-try {
-  manualTheme = ["light", "dark"].includes(localStorage.getItem("portfolio-theme"));
-} catch {
-  // The theme still works if browser storage is disabled.
-}
+const theme = ref("dark");
 
 function applyTheme(value) {
   theme.value = value;
@@ -26,19 +18,9 @@ function applyTheme(value) {
 }
 
 function toggleTheme() {
-  manualTheme = true;
-  const next = theme.value === "dark" ? "light" : "dark";
-  applyTheme(next);
-  try {
-    localStorage.setItem("portfolio-theme", next);
-  } catch {
-    // Keep the selected theme for the current page.
-  }
+  applyTheme(theme.value === "dark" ? "light" : "dark");
 }
 
-function handleSystemTheme(event) {
-  if (!manualTheme) applyTheme(event.matches ? "dark" : "light");
-}
 const technologies = [
   "Python",
   "Django",
@@ -79,15 +61,13 @@ watch(menuOpen, (open) => {
 
 onMounted(() => {
   desktopQuery.addEventListener("change", handleResize);
-  themeQuery.addEventListener("change", handleSystemTheme);
-  applyTheme(theme.value);
+  applyTheme("dark");
 });
 
 onBeforeUnmount(() => {
   document.body.style.overflow = "";
   window.removeEventListener("keydown", handleKeydown);
   desktopQuery.removeEventListener("change", handleResize);
-  themeQuery.removeEventListener("change", handleSystemTheme);
 });
 </script>
 
