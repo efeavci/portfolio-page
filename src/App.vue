@@ -9,6 +9,36 @@ import JourneySection from "./components/JourneySection.vue";
 import EfeAIChat from "./components/EfeAIChat.vue";
 
 const menuOpen = ref(false);
+const themeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+const theme = ref(document.documentElement.dataset.theme || (themeQuery.matches ? "dark" : "light"));
+let manualTheme = false;
+
+try {
+  manualTheme = ["light", "dark"].includes(localStorage.getItem("portfolio-theme"));
+} catch {
+  // The theme still works if browser storage is disabled.
+}
+
+function applyTheme(value) {
+  theme.value = value;
+  document.documentElement.dataset.theme = value;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", value === "dark" ? "#050506" : "#f5f7fa");
+}
+
+function toggleTheme() {
+  manualTheme = true;
+  const next = theme.value === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try {
+    localStorage.setItem("portfolio-theme", next);
+  } catch {
+    // Keep the selected theme for the current page.
+  }
+}
+
+function handleSystemTheme(event) {
+  if (!manualTheme) applyTheme(event.matches ? "dark" : "light");
+}
 const technologies = [
   "Python",
   "Django",
@@ -16,9 +46,9 @@ const technologies = [
   "HTML",
   "CSS",
   "Chart.js",
-  "MySQL",
-  "PostgreSQL",
-  "Linux",
+  "Intune",
+  "Microsoft 365",
+  "Entra ID",
   "Azure",
   "PowerShell",
   "Git",
@@ -47,12 +77,17 @@ watch(menuOpen, (open) => {
   }
 });
 
-onMounted(() => desktopQuery.addEventListener("change", handleResize));
+onMounted(() => {
+  desktopQuery.addEventListener("change", handleResize);
+  themeQuery.addEventListener("change", handleSystemTheme);
+  applyTheme(theme.value);
+});
 
 onBeforeUnmount(() => {
   document.body.style.overflow = "";
   window.removeEventListener("keydown", handleKeydown);
   desktopQuery.removeEventListener("change", handleResize);
+  themeQuery.removeEventListener("change", handleSystemTheme);
 });
 </script>
 
@@ -72,18 +107,36 @@ onBeforeUnmount(() => {
         <a class="mobile-contact" href="#contact" @click="closeMenu">Kontakt</a>
       </nav>
 
-      <a class="header-contact" href="mailto:efe.avci037@gmail.com">Kontakt</a>
+      <div class="header-actions">
+        <a class="header-contact" href="mailto:efe.avci037@gmail.com">Kontakt</a>
+        <button
+          class="theme-toggle"
+          type="button"
+          :aria-label="theme === 'dark' ? 'Helles Design aktivieren' : 'Dunkles Design aktivieren'"
+          :title="theme === 'dark' ? 'Light Mode' : 'Dark Mode'"
+          @click="toggleTheme"
+        >
+          <svg v-if="theme === 'dark'" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M19.07 4.93l-1.42 1.42m-11.3 11.3-1.42 1.42" />
+          </svg>
+          <svg v-else aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z" />
+          </svg>
+        </button>
 
-      <button
-        class="menu-button"
-        :aria-label="menuOpen ? 'Menü schliessen' : 'Menü öffnen'"
-        :aria-expanded="menuOpen"
-        aria-controls="main-menu"
-        @click="menuOpen = !menuOpen"
-      >
-        <span></span>
-        <span></span>
-      </button>
+        <button
+          class="menu-button"
+          type="button"
+          :aria-label="menuOpen ? 'Menü schliessen' : 'Menü öffnen'"
+          :aria-expanded="menuOpen"
+          aria-controls="main-menu"
+          @click="menuOpen = !menuOpen"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -108,7 +161,7 @@ onBeforeUnmount(() => {
     <section class="stats">
       <div><small>Ausbildung</small><strong>EFZ</strong></div>
       <div><small>Studium · laufend</small><strong>BSc</strong></div>
-      <div><small>Technologien</small><strong>20+</strong></div>
+      <div><small>Mitarbeitende im Support</small><strong>200+</strong></div>
       <div><small>IT seit</small><strong>2020</strong></div>
     </section>
 

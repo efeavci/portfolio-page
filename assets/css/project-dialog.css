@@ -171,3 +171,52 @@ html:has(dialog.project-dialog[open]) { overflow: hidden; }
   .screen-stage { height: clamp(160px, 45dvh, 340px); }
   .lightbox { width: 100%; }
 }
+
+
+/* Light project documentation, retaining the original green case-study accent. */
+[data-theme="light"] .project-dialog {
+  background: #f8fbf9;
+  color: #172b22;
+  border-color: #b8cfc1;
+}
+[data-theme="light"] .project-dialog :focus-visible { outline-color: #24754a; }
+[data-theme="light"] .dialog-bar,
+[data-theme="light"] .chapter-nav {
+  color: #344e40;
+  border-color: #cbded1;
+  background: #edf5ef;
+}
+[data-theme="light"] .dialog-bar b { color: #526f5d; }
+[data-theme="light"] .dialog-bar button {
+  color: #172b22;
+  border-color: #b8cfc1;
+}
+[data-theme="light"] .chapter-nav button { color: #344e40; }
+[data-theme="light"] .chapter-nav button[aria-current] { color: #185c35; border-color: #24754a; }
+[data-theme="light"] .doc-scroll [data-chapter] + [data-chapter] { border-color: #cbded1; }
+[data-theme="light"] .case-label,
+[data-theme="light"] .chapter-number { color: #276442; }
+[data-theme="light"] .project-tools { background: #e4f1e8; border-color: #398456; }
+[data-theme="light"] .project-tools strong { color: #205b36; }
+[data-theme="light"] .project-tools li { background: #cfe6d6; color: #234d35; }
+[data-theme="light"] .case-description,
+[data-theme="light"] .story-lead,
+[data-theme="light"] .story-points li { color: #40574a; }
+[data-theme="light"] .resource-links a { color: #205b36; }
+[data-theme="light"] .screen-stage,
+[data-theme="light"] .shot-stage {
+  border-color: #cbded1;
+  background: radial-gradient(ellipse at 50% 35%, #e5f1e8, #d2e4d8 85%);
+}
+[data-theme="light"] .screen-preview figcaption,
+[data-theme="light"] .shot figcaption,
+[data-theme="light"] .story-note { color: #496454; }
+[data-theme="light"] .project-dialog .arrow { border-color: #a9c7b3; background: #e4f1e8; color: #205b36; }
+[data-theme="light"] .story-stat { background: linear-gradient(135deg, #e2f3e7, #f5fbf6); border-color: #aacdb6; }
+[data-theme="light"] .story-stat strong { color: #21643d; }
+[data-theme="light"] .story-stat span { color: #40574a; }
+[data-theme="light"] .story-todo { color: #775719; border-color: #af8b3b; }
+[data-theme="light"] .hotchilli-dialog .case-label,
+[data-theme="light"] .hotchilli-dialog .chapter-number,
+[data-theme="light"] .hotchilli-dialog .hot-live { color: #84571c; }
+.lightbox { color-scheme: dark; }

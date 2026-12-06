@@ -1,13 +1,24 @@
 <!doctype html>
-<html lang="de">
+<html lang="de-CH" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Efe Avci – Informatiker EFZ und Student in Digital Business & Artificial Intelligence."
+      content="Efe Avci – IT-Administrator, Supporter und Web-Entwickler · BSc Digital Business & AI (laufend)."
     />
     <meta name="theme-color" content="#050506" />
+    <script>
+      (() => {
+        let stored;
+        try { stored = localStorage.getItem("portfolio-theme"); } catch {}
+        const theme = stored === "dark" || stored === "light"
+          ? stored
+          : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#050506" : "#f5f7fa";
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/portfolio-page/favicon.svg" />
 
     <meta property="og:type" content="website" />
@@ -15,7 +26,7 @@
     <meta property="og:title" content="Efe Avci · Portfolio" />
     <meta
       property="og:description"
-      content="Portfolio von Efe Avci – Informatiker EFZ und Student in Digital Business & Artificial Intelligence."
+      content="Portfolio von Efe Avci – IT-Administrator, Supporter und Web-Entwickler · BSc Digital Business & AI (laufend)."
     />
     <meta property="og:url" content="https://efeavci.github.io/portfolio-page/" />
     <meta property="og:image" content="https://efeavci.github.io/portfolio-page/og-image.png" />
@@ -28,7 +39,7 @@
     <meta name="twitter:title" content="Efe Avci · Portfolio" />
     <meta
       name="twitter:description"
-      content="Portfolio von Efe Avci – Informatiker EFZ und Student in Digital Business & Artificial Intelligence."
+      content="Portfolio von Efe Avci – IT-Administrator, Supporter und Web-Entwickler · BSc Digital Business & AI (laufend)."
     />
 
     <title>Efe Avci · Portfolio</title>
