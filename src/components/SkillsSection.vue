@@ -13,7 +13,7 @@ const skills = [
 <template>
   <section class="section skills" id="skills">
     <header class="section-heading">
-      <p class="eyebrow">SKILLS</p>
+      <p class="eyebrow">{{ t("SKILLS") }}</p>
       <h2>{{ t("Technologien & Werkzeuge.") }}</h2>
     </header>
     <div class="skill-grid">

@@ -44,7 +44,7 @@ onMounted(() => {
           <img :src="ecochargeCover" :alt='t("EcoCharge – Smart-Charging-Webapplikation")' loading="lazy" decoding="async" />
         </div>
         <div class="project-content">
-          <p class="meta">PWA · SMART CHARGING</p>
+          <p class="meta">{{ t("PWA · SMART CHARGING") }}</p>
           <h3>EcoCharge</h3>
           <p>{{ t("EcoCharge vergleicht Strompreise und Solarertrag und schlägt passende Ladezeiten für das Elektroauto vor.") }}</p>
           <div class="tags">
@@ -55,7 +55,7 @@ onMounted(() => {
               {{ t("Projekt ansehen →") }}
             </button>
             <a class="project-link" href="https://ecocharge.free.nf/login.php" target="_blank" rel="noopener noreferrer"
-              >Live Demo ↗</a
+              >{{ t("Live Demo ↗") }}</a
             >
           </div>
         </div>
@@ -88,7 +88,7 @@ onMounted(() => {
       </article>
       <article class="project-card" @click="fromCard($event, openHotChilli)">
         <div class="project-image hotchilli-cover" role="img" :aria-label='t("Hot Chilli Pepper – Restaurant-Website")'>
-          <div class="hotchilli-brand"><span>RESTAURANT · OSTERMUNDIGEN</span><strong>HOT CHILLI<br/>PEPPER<span>.</span></strong><small>FOOD · FLAVOUR · FIRE</small></div>
+          <div class="hotchilli-brand"><span>{{ t("RESTAURANT · OSTERMUNDIGEN") }}</span><strong>HOT CHILLI<br/>PEPPER<span>.</span></strong><small>FOOD · FLAVOUR · FIRE</small></div>
         </div>
         <div class="project-content">
           <p class="meta">{{ t("WEBSITE · GASTRONOMIE") }}</p>
@@ -97,7 +97,7 @@ onMounted(() => {
           <div class="tags"><span v-for="tool in hotTools" :key="tool">{{ tool }}</span></div>
           <div class="project-actions">
             <button ref="hotTrigger" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openHotChilli">{{ t("Projekt ansehen →") }}</button>
-            <a class="project-link" href="https://hotchillipepper.ch/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            <a class="project-link" href="https://hotchillipepper.ch/" target="_blank" rel="noopener noreferrer">{{ t("Live Demo ↗") }}</a>
           </div>
         </div>
       </article>

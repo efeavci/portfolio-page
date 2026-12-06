@@ -27,7 +27,7 @@ import { t } from "../composables/useLocale.js";
           <span class="window-label">portfolio</span><strong>EA.</strong>
         </div>
         <div class="code-window window-c">
-          <span class="window-label">system</span><b>online</b>
+          <span class="window-label">{{ t("system") }}</span><b>{{ t("online") }}</b>
         </div>
       </div>
     </div>

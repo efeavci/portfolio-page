@@ -1,5 +1,5 @@
 <script setup>
-import { locale, localeLoading, localeError, setLocale, restoreLocale, t } from "./composables/useLocale.js";
+import { localeError, restoreLocale, t } from "./composables/useLocale.js";
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import HeroSection from "./components/HeroSection.vue";
 import ProjectsSection from "./components/ProjectsSection.vue";
@@ -8,6 +8,7 @@ import AboutSection from "./components/AboutSection.vue";
 import SkillsSection from "./components/SkillsSection.vue";
 import JourneySection from "./components/JourneySection.vue";
 import EfeAIChat from "./components/EfeAIChat.vue";
+import LanguagePicker from "./components/LanguagePicker.vue";
 
 const menuOpen = ref(false);
 const theme = ref("dark");
@@ -20,12 +21,6 @@ function applyTheme(value) {
 
 function toggleTheme() {
   applyTheme(theme.value === "dark" ? "light" : "dark");
-}
-
-async function changeLanguage(event) {
-  const select = event.target;
-  await setLocale(select.value);
-  select.value = locale.value;
 }
 
 const technologies = [
@@ -51,7 +46,7 @@ const handleKeydown = (event) => {
   if (event.key === "Escape") closeMenu();
 };
 
-const desktopQuery = window.matchMedia("(min-width: 1001px)");
+const desktopQuery = window.matchMedia("(min-width: 1121px)");
 const handleResize = (event) => {
   if (event.matches) closeMenu();
 };
@@ -90,28 +85,19 @@ onBeforeUnmount(() => {
         <a href="#work" @click="closeMenu">{{ t("Projekte") }}</a>
         <a href="#focus" @click="closeMenu">{{ t("Was ich mache") }}</a>
         <a href="#about" @click="closeMenu">{{ t("Über mich") }}</a>
-        <a href="#skills" @click="closeMenu">Skills</a>
+        <a href="#skills" @click="closeMenu">{{ t("Skills") }}</a>
         <a href="#journey" @click="closeMenu">{{ t("Werdegang") }}</a>
         <a class="mobile-contact" href="#contact" @click="closeMenu">{{ t("Kontakt") }}</a>
       </nav>
 
       <div class="header-actions">
         <a class="header-contact" href="mailto:efe.avci037@gmail.com">{{ t("Kontakt") }}</a>
-        <select
-          class="language-select"
-          :aria-label="t('Sprache')"
-          :value="locale"
-          :disabled="localeLoading"
-          @change="changeLanguage"
-        >
-          <option value="de" lang="de">DE</option>
-          <option value="en" lang="en">EN</option>
-        </select>
+        <LanguagePicker :mobile-menu-open="menuOpen" @open="closeMenu" />
         <button
           class="theme-toggle"
           type="button"
           :aria-label="t(theme === 'dark' ? 'Helles Design aktivieren' : 'Dunkles Design aktivieren')"
-          :title="theme === 'dark' ? 'Light Mode' : 'Dark Mode'"
+          :title="t(theme === 'dark' ? 'Light Mode' : 'Dark Mode')"
           @click="toggleTheme"
         >
           <svg v-if="theme === 'dark'" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
@@ -158,7 +144,7 @@ onBeforeUnmount(() => {
     </section>
 
     <section class="stats">
-      <div><small>{{ t("Ausbildung") }}</small><strong>EFZ</strong></div>
+      <div><small>{{ t("Ausbildung") }}</small><strong>{{ t("EFZ") }}</strong></div>
       <div><small>{{ t("Studium · laufend") }}</small><strong>BSc</strong></div>
       <div><small>{{ t("Mitarbeitende im Support") }}</small><strong>200+</strong></div>
       <div><small>{{ t("IT seit") }}</small><strong>2020</strong></div>
@@ -202,5 +188,5 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .mobile-contact { display: none; }
-@media (max-width: 1000px) { .mobile-contact { display: block; } }
+@media (max-width: 1120px) { .mobile-contact { display: block; } }
 </style>

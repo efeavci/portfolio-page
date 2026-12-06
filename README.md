@@ -21,8 +21,10 @@ npm run preview  # gebauten Stand ansehen
 
 ## Sprache und Design
 
-- Deutsch ist die Quellsprache. Englisch wird bei Bedarf über die Fetch-API
-  als JSON-Ressource aus `public/locales/en.json` geladen.
+- Deutsch ist die Quellsprache. Englisch, Französisch und Italienisch werden
+  bei Bedarf über die Fetch-API aus `public/locales/{en,fr,it}.json` geladen.
+- `LanguagePicker.vue` und `LanguageFlag.vue` bilden die responsive,
+  tastaturbedienbare Sprachauswahl mit lokal eingebetteten SVG-Flaggen.
 - `src/composables/useLocale.js` verwaltet Übersetzungen, Cache, Fehlerbehandlung
   und die gespeicherte Sprachwahl. Die Vue-Komponenten verwenden `t()` für Texte
   und barrierefreie Beschriftungen.

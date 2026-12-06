@@ -87,7 +87,7 @@ defineExpose({ open });
       >
         <div class="case-copy">
           <template v-if="i === 0">
-            <p class="case-label">SMART CHARGING · PWA</p>
+            <p class="case-label">{{ t("SMART CHARGING · PWA") }}</p>
             <h3 id="ecocharge-title">EcoCharge</h3>
           </template>
           <div>
@@ -101,7 +101,7 @@ defineExpose({ open });
             </div>
           </div>
           <div v-if="i === 0" class="resource-links">
-            <a href="https://ecocharge.free.nf/login.php" target="_blank" rel="noopener noreferrer">Live-Demo ↗</a>
+            <a href="https://ecocharge.free.nf/login.php" target="_blank" rel="noopener noreferrer">{{ t("Live-Demo ↗") }}</a>
             <a
               href="https://showroom-bcs.digisus-lab.ch/ecocharge-smartes-laden-fur-dein-elektroauto/"
               target="_blank"
