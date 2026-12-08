@@ -46,7 +46,7 @@ onMounted(() => {
         <div class="project-content">
           <p class="meta">{{ t("PWA · SMART CHARGING") }}</p>
           <h3>EcoCharge</h3>
-          <p>{{ t("EcoCharge vergleicht Strompreise und Solarertrag und schlägt passende Ladezeiten für das Elektroauto vor.") }}</p>
+          <p>{{ t("Eine Web-App, die Ladezeiten für Elektroautos anhand von Strompreisen, Solarertrag und individuellen Einstellungen plant.") }}</p>
           <div class="tags">
             <span v-for="tool in ecochargeTools" :key="tool">{{ tool }}</span>
           </div>
@@ -75,7 +75,7 @@ onMounted(() => {
         <div class="project-content">
           <p class="meta">{{ t("DATENANALYSE · DASHBOARD") }}</p>
           <h3>Monitoring</h3>
-          <p>{{ t("Artikelproduktion, Publisher und Bildnutzung im Überblick.") }}</p>
+          <p>{{ t("Ein internes Django-Dashboard zur Auswertung von Artikelproduktion und Mediennutzung mit interaktiven Filtern und Diagrammen.") }}</p>
           <div class="tags">
             <span v-for="tool in monitorTools" :key="tool">{{ tool }}</span>
           </div>
@@ -93,7 +93,7 @@ onMounted(() => {
         <div class="project-content">
           <p class="meta">{{ t("WEBSITE · GASTRONOMIE") }}</p>
           <h3>Hot Chilli Pepper</h3>
-          <p>{{ t("Eine schnelle One-Page-Website für ein Restaurant in Ostermundigen: Angebot, Öffnungszeiten und Route auf einen Blick, Anruf mit einem Klick.") }}</p>
+          <p>{{ t("Eine responsive Restaurant-Website mit Speisekarte, Öffnungszeiten und direkter Kontaktmöglichkeit. Ohne CMS oder Framework umgesetzt.") }}</p>
           <div class="tags"><span v-for="tool in hotTools" :key="tool">{{ tool }}</span></div>
           <div class="project-actions">
             <button ref="hotTrigger" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openHotChilli">{{ t("Projekt ansehen →") }}</button>

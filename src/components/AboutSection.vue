@@ -16,12 +16,12 @@ import profileImage from "../../assets/images/profile.webp";
       </div>
       <div class="about-copy">
         <p class="eyebrow">{{ t("ÜBER MICH") }}</p>
-        <h2>{{ t("IT-Betrieb trifft Softwareentwicklung.") }}</h2>
+        <h2>{{ t("Mein Hintergrund") }}</h2>
         <p>
-          {{ t("Ich bin Informatiker EFZ und studiere seit September 2024 Digital Business & Artificial Intelligence an der Berner Fachhochschule. Mich interessiert, wie sich technische Lösungen mit den Anforderungen von Unternehmen verbinden lassen.") }}
+          {{ t("Nach meiner Ausbildung zum Informatiker EFZ und der technischen Berufsmaturität habe ich im September 2024 mein Studium an der Berner Fachhochschule begonnen.") }}
         </p>
         <p>
-          {{ t("Seit Oktober 2024 arbeite ich bei Keystone-SDA ATS AG in Bern als IT-Administrator, Supporter und Web-Entwickler. Ich betreue IT-Systeme, bin für den First-Level-Support von über 200 Mitarbeitenden zuständig und entwickle interne Anwendungen zur Datenanalyse.") }}
+          {{ t("Seit Oktober 2024 arbeite ich bei Keystone-SDA in Bern. Mein Alltag reicht vom IT-Support für über 200 Mitarbeitende bis zur Entwicklung von Dashboards und Automatisierungen.") }}
         </p>
         <div class="about-chips">
           <span>{{ t("Informatiker EFZ") }}</span><span>{{ t("BSc Digital Business & AI (laufend)") }}</span

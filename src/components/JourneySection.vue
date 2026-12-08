@@ -5,13 +5,13 @@ const journey = [
     period: "10/2024 — HEUTE",
     organization: "KEYSTONE-SDA ATS AG · BERN",
     title: "IT-Administrator / Supporter & Web-Entwickler",
-    description: "IT-Betrieb und Support für über 200 Mitarbeitende, Client Engineering, Infrastruktur, IT-Projekte und Automatisierung. Entwicklung interner Webanwendungen und Dashboards zur Datenanalyse.",
+    description: "IT-Support für über 200 Mitarbeitende, Client-Management, IT-Infrastruktur und Entwicklung interner Webanwendungen.",
   },
   {
     period: "09/2024 — HEUTE",
     organization: "BERNER FACHHOCHSCHULE",
     title: "BSc Digital Business & Artificial Intelligence",
-    description: "Bachelorstudium in Wirtschaftsinformatik mit Schwerpunkten in Software Engineering, Prozessmanagement, Digital Business und künstlicher Intelligenz.",
+    description: "Laufendes Bachelorstudium in Wirtschaftsinformatik mit Fokus auf Software Engineering, Geschäftsprozesse und künstliche Intelligenz.",
   },
   {
     period: "01/2026",
@@ -28,7 +28,7 @@ const journey = [
     period: "08/2020 — 07/2024",
     organization: "TECHNISCHE FACHSCHULE BERN",
     title: "Informatiker EFZ",
-    description: "Praxis in den Fachgruppen Betrieb, Netzwerk, Entwicklung und ICT-Security sowie Leitung von Fachgruppen mit Lernenden.",
+    description: "Praktische Ausbildung in IT-Betrieb, Netzwerk, Entwicklung und ICT-Security sowie Leitung von Lernendengruppen.",
   },
 ];
 </script>

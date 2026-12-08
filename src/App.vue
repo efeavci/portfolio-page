@@ -158,9 +158,9 @@ onBeforeUnmount(() => {
 
     <section class="contact" id="contact">
       <p class="eyebrow">{{ t("KONTAKT") }}</p>
-      <h2>{{ t("Lass uns etwas entwickeln.") }}</h2>
+      <h2>{{ t("Kontakt aufnehmen") }}</h2>
       <p>
-        {{ t("Du möchtest mehr über mich oder meine Projekte erfahren? Ich freue mich auf deine Nachricht.") }}
+        {{ t("Bei Fragen zu meinen Projekten, meiner Arbeit oder einer möglichen Zusammenarbeit erreichst du mich per E-Mail.") }}
       </p>
       <div>
         <a class="button primary" href="mailto:efe.avci037@gmail.com"
