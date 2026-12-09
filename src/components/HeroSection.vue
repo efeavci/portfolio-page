@@ -8,6 +8,7 @@ const words = [
 ];
 const letters = words.map(({ text }) => text).join("");
 const revealed = ref(letters.length);
+const revealRanks = ref(Array.from(letters, (_, index) => index));
 const scrambled = ref([]);
 const animating = ref(false);
 const symbols = "0123456789abcdef#%\\/!@$&*+=?<>[]{}|~_-^:;";
@@ -20,16 +21,33 @@ function randomSymbol() {
   return symbols[Math.floor(Math.random() * symbols.length)];
 }
 
+function shuffledOrder() {
+  const order = Array.from(letters, (_, index) => index);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  // Even in the rare case of an ordered shuffle, avoid a left-to-right reveal.
+  if (order.every((index, rank) => index === rank)) {
+    [order[0], order[1]] = [order[1], order[0]];
+  }
+  return order;
+}
+
 onMounted(() => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  const order = shuffledOrder();
+  revealRanks.value = Array(letters.length);
+  order.forEach((index, rank) => {
+    revealRanks.value[index] = rank;
+  });
   scrambled.value = [...letters].map(randomSymbol);
   revealed.value = 0;
   animating.value = true;
 
   let start;
   let lastChange = -Infinity;
-  let activeIndex = -1;
 
   function animate(now) {
     start ??= now;
@@ -43,11 +61,11 @@ onMounted(() => {
       return;
     }
 
-    // Only the next letter cycles. The other character slots stay still.
-    const next = revealed.value;
-    if (next < letters.length && (next !== activeIndex || now - lastChange >= 28)) {
-      scrambled.value[next] = randomSymbol();
-      activeIndex = next;
+    // Keep all unrevealed positions cycling in place until their random turn.
+    if (now - lastChange >= 28) {
+      for (let rank = revealed.value; rank < order.length; rank++) {
+        scrambled.value[order[rank]] = randomSymbol();
+      }
       lastChange = now;
     }
 
@@ -77,9 +95,9 @@ onBeforeUnmount(() => {
               :key="index"
               class="name-letter"
               :class="{
-                'is-pending': word.offset + index >= revealed,
+                'is-pending': revealRanks[word.offset + index] >= revealed,
                 'is-narrow': letter === 'i',
-                'is-active': animating && word.offset + index === revealed,
+                'is-active': animating && revealRanks[word.offset + index] === revealed,
               }"
             >
               <span class="name-actual">{{ letter }}</span>
