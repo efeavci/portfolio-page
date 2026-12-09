@@ -99,7 +99,7 @@ onBeforeUnmount(() => {
             </span><span v-if="wordIndex === words.length - 1" class="hero-dot">.</span>
           </span>
         </h1>
-        <p class="hero-role">{{ t("IT-Administration & Webentwicklung") }}</p>
+        <p class="hero-role">Junior System Engineer / IT-Administration</p>
       </div>
       <div class="hero-intro">
         <p class="hero-text">
