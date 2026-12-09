@@ -7,66 +7,61 @@ const words = [
   { text: "Avci", offset: 3 },
 ];
 const letters = words.map(({ text }) => text).join("");
-const revealed = ref(letters.length);
-const revealRanks = ref(Array.from(letters, (_, index) => index));
+const resolved = ref(Array.from(letters, () => true));
 const scrambled = ref([]);
 const animating = ref(false);
 const symbols = "0123456789abcdef#%\\/!@$&*+=?<>[]{}|~_-^:;";
 const duration = 3000;
 const revealDuration = 220;
-const stepDuration = (duration - revealDuration) / letters.length;
 let animationFrame = 0;
 
-function randomSymbol() {
-  return symbols[Math.floor(Math.random() * symbols.length)];
+function randomBetween(min, max) {
+  return min + Math.random() * (max - min);
 }
 
-function shuffledOrder() {
-  const order = Array.from(letters, (_, index) => index);
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
-  }
-  // Even in the rare case of an ordered shuffle, avoid a left-to-right reveal.
-  if (order.every((index, rank) => index === rank)) {
-    [order[0], order[1]] = [order[1], order[0]];
-  }
-  return order;
+function randomSymbol(previous) {
+  const previousIndex = symbols.indexOf(previous);
+  const hasPrevious = previousIndex !== -1;
+  const index = Math.floor(Math.random() * (symbols.length - Number(hasPrevious)));
+  return symbols[hasPrevious && index >= previousIndex ? index + 1 : index];
 }
 
 onMounted(() => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const order = shuffledOrder();
-  revealRanks.value = Array(letters.length);
-  order.forEach((index, rank) => {
-    revealRanks.value[index] = rank;
-  });
-  scrambled.value = [...letters].map(randomSymbol);
-  revealed.value = 0;
+  // Each position has its own random reveal time and character-change interval.
+  const lastReveal = duration - revealDuration;
+  const revealTimes = Array.from(letters, () => randomBetween(180, lastReveal));
+  const finalIndex = Math.floor(Math.random() * letters.length);
+  revealTimes[finalIndex] = lastReveal;
+
+  const nextChanges = Array.from(letters, () => randomBetween(0, 30));
+  scrambled.value = Array.from(letters, () => randomSymbol());
+  resolved.value = Array.from(letters, () => false);
   animating.value = true;
 
   let start;
-  let lastChange = -Infinity;
 
   function animate(now) {
     start ??= now;
     const elapsed = now - start;
-    revealed.value = Math.min(Math.floor(elapsed / stepDuration), letters.length);
 
     if (elapsed >= duration) {
-      revealed.value = letters.length;
+      resolved.value = Array.from(letters, () => true);
       animating.value = false;
       animationFrame = 0;
       return;
     }
 
-    // Keep all unrevealed positions cycling in place until their random turn.
-    if (now - lastChange >= 28) {
-      for (let rank = revealed.value; rank < order.length; rank++) {
-        scrambled.value[order[rank]] = randomSymbol();
+    for (let index = 0; index < letters.length; index++) {
+      if (resolved.value[index]) continue;
+
+      if (elapsed >= revealTimes[index]) {
+        resolved.value[index] = true;
+      } else if (elapsed >= nextChanges[index]) {
+        scrambled.value[index] = randomSymbol(scrambled.value[index]);
+        nextChanges[index] = elapsed + randomBetween(14, 48);
       }
-      lastChange = now;
     }
 
     animationFrame = window.requestAnimationFrame(animate);
@@ -95,9 +90,8 @@ onBeforeUnmount(() => {
               :key="index"
               class="name-letter"
               :class="{
-                'is-pending': revealRanks[word.offset + index] >= revealed,
+                'is-pending': !resolved[word.offset + index],
                 'is-narrow': letter === 'i',
-                'is-active': animating && revealRanks[word.offset + index] === revealed,
               }"
             >
               <span class="name-actual">{{ letter }}</span>
@@ -197,7 +191,6 @@ onBeforeUnmount(() => {
 }
 .name-letter.is-narrow .name-code { font-size: .34em; }
 .name-letter.is-pending .name-code { opacity: .55; }
-.name-letter.is-active .name-code { opacity: 1; }
 .hero-role {
   margin-top: 14px;
   font-size: clamp(20px, 2.3vw, 30px);
