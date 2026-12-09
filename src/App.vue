@@ -23,21 +23,6 @@ function toggleTheme() {
   applyTheme(theme.value === "dark" ? "light" : "dark");
 }
 
-const technologies = [
-  "Python",
-  "Django",
-  "JavaScript",
-  "HTML",
-  "CSS",
-  "Chart.js",
-  "Intune",
-  "Microsoft 365",
-  "Entra ID",
-  "Azure",
-  "PowerShell",
-  "Git",
-];
-
 const closeMenu = () => {
   menuOpen.value = false;
 };
@@ -127,21 +112,6 @@ onBeforeUnmount(() => {
 
   <main id="content">
     <HeroSection />
-
-    <section class="ticker" :aria-label='t("Technologien")'>
-      <div class="ticker-track">
-        <div
-          v-for="group in 2"
-          :key="group"
-          class="ticker-group"
-          :aria-hidden="group === 2"
-        >
-          <span v-for="tech in technologies" :key="`${group}-${tech}`">{{
-            tech
-          }}</span>
-        </div>
-      </div>
-    </section>
 
     <section class="stats">
       <div><small>{{ t("Ausbildung") }}</small><strong>{{ t("EFZ") }}</strong></div>

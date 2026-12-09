@@ -149,45 +149,15 @@ img {
 .button.secondary:hover {
   background: #1a1a1d;
 }
-.ticker {
-  overflow: hidden;
-  border-block: 1px solid #1e1e21;
-  background: #09090a;
-}
-.ticker-track {
-  display: flex;
-  width: max-content;
-  animation: ticker 32s linear infinite;
-}
-.ticker-group {
-  display: flex;
-  align-items: center;
-}
-.ticker span {
-  padding: 18px 24px;
-  color: #77777e;
-  font: 500 12px var(--mono);
-  text-transform: uppercase;
-}
-.ticker span:after {
-  content: "•";
-  margin-left: 48px;
-  color: #2997ff;
-}
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
 .stats {
   width: min(calc(100% - 2 * var(--gutter)), var(--max));
   margin: auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-bottom: 1px solid var(--border);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--border);
 }
 .stats div {
-  padding: 34px 0;
+  padding: 20px 0;
   border-right: 1px solid var(--border);
 }
 .stats div:last-child {
@@ -203,8 +173,8 @@ img {
   font-size: 12px;
 }
 .stats strong {
-  margin-top: 5px;
-  font-size: 30px;
+  margin-top: 4px;
+  font-size: 25px;
   letter-spacing: -0.04em;
 }
 .section {
@@ -529,9 +499,6 @@ footer a {
     grid-template-columns: 1fr;
     gap: 8px;
   }
-  .ticker-track {
-    animation-duration: 24s;
-  }
 }
 @media (max-width: 480px) {
   .contact > div {
@@ -575,9 +542,6 @@ footer a {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .ticker-track {
-    animation: none;
   }
   * {
     transition: none !important;
@@ -680,15 +644,12 @@ footer a {
   color: var(--text);
 }
 [data-theme="light"] .button.secondary:hover { background: var(--surface2); }
-[data-theme="light"] .ticker,
 [data-theme="light"] .focus { background: var(--surface2); border-color: var(--border); }
-[data-theme="light"] .ticker span,
 [data-theme="light"] .meta,
 [data-theme="light"] .focus-no,
 [data-theme="light"] .skill-grid article > span,
 [data-theme="light"] .timeline time,
 [data-theme="light"] footer { color: var(--muted); }
-[data-theme="light"] .ticker span::after { color: var(--blue); }
 [data-theme="light"] .tags span,
 [data-theme="light"] .focus-tags span,
 [data-theme="light"] .about-chips span { border-color: var(--border); color: var(--soft); }

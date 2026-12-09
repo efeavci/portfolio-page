@@ -2,53 +2,40 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { t } from "../composables/useLocale.js";
 
-const name = "Efe Avci";
-const displayedName = ref(name);
-const decoding = ref(false);
-const duration = 1400;
-const frameInterval = 55;
+const words = [
+  { text: "Efe", offset: 0 },
+  { text: "Avci", offset: 3 },
+];
+const letters = words.map(({ text }) => text).join("");
+const revealed = ref(letters.length);
+const scrambled = ref([]);
+const symbols = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 let animationFrame = 0;
-
-function scrambleCharacter(character) {
-  const pool = /[il]/.test(character)
-    ? "il1"
-    : /[A-Z]/.test(character)
-      ? "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-      : "abcdefghijklmnopqrstuvwxyz0123456789";
-  return pool[Math.floor(Math.random() * pool.length)];
-}
 
 onMounted(() => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  const duration = 950;
   let start;
   let lastFrame = -Infinity;
-  const letters = [...name].filter((character) => character !== " ").length;
-  decoding.value = true;
 
   function animate(now) {
     start ??= now;
     const progress = Math.min((now - start) / duration, 1);
 
     if (progress === 1) {
-      displayedName.value = name;
-      decoding.value = false;
+      revealed.value = letters.length;
       animationFrame = 0;
       return;
     }
 
-    if (now - lastFrame >= frameInterval) {
-      const revealed = Math.floor(progress * letters);
-      let index = 0;
-      displayedName.value = [...name]
-        .map((character) => {
-          if (character === " ") return character;
-          return index++ < revealed ? character : scrambleCharacter(character);
-        })
-        .join("");
+    if (now - lastFrame >= 75) {
+      scrambled.value = [...letters].map(
+        () => symbols[Math.floor(Math.random() * symbols.length)],
+      );
+      revealed.value = Math.floor(progress * letters.length);
       lastFrame = now;
     }
-
     animationFrame = window.requestAnimationFrame(animate);
   }
 
@@ -63,21 +50,36 @@ onBeforeUnmount(() => {
 <template>
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">{{ t("PORTFOLIO · BERN, SCHWEIZ") }}</p>
+      <div class="hero-heading">
+        <p class="hero-eyebrow">
+          <span aria-hidden="true"></span>
+          {{ t("PORTFOLIO · BERN, SCHWEIZ") }}
+        </p>
         <h1 id="hero-title" aria-label="Efe Avci.">
-          <span class="hero-name" :class="{ 'is-decoding': decoding }">
-            <span class="hero-name-final">{{ name }}</span>
-            <span v-if="decoding" class="hero-name-scrambled" aria-hidden="true">{{ displayedName }}</span>
-          </span><span class="hero-dot">.</span>
+          <span v-for="(word, wordIndex) in words" :key="word.text" class="hero-word" aria-hidden="true">
+            <span
+              v-for="(letter, index) in word.text"
+              :key="index"
+              class="name-letter"
+              :class="{ 'is-pending': word.offset + index >= revealed }"
+            >
+              <span class="name-actual">{{ letter }}</span>
+              <span v-if="word.offset + index >= revealed" class="name-code">{{ scrambled[word.offset + index] }}</span>
+            </span><span v-if="wordIndex === words.length - 1" class="hero-dot">.</span>
+          </span>
         </h1>
         <p class="hero-role">{{ t("IT-Administration & Webentwicklung") }}</p>
+      </div>
+      <div class="hero-intro">
         <p class="hero-text">
           {{ t("Bei Keystone-SDA betreue ich IT-Systeme und entwickle interne Webanwendungen. Neben dem Beruf studiere ich Digital Business & Artificial Intelligence an der BFH.") }}
         </p>
         <div class="hero-actions">
-          <a class="button primary" href="#work">{{ t("Projekte ansehen") }} <span aria-hidden="true">↘</span></a>
-          <a class="button secondary" href="#about">{{ t("Über mich") }}</a>
+          <a class="button primary" href="#work">
+            {{ t("Projekte ansehen") }}
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M7 17h10V7" /></svg>
+          </a>
+          <a class="hero-about" href="#about">{{ t("Über mich") }} <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
@@ -86,82 +88,117 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .hero {
-  padding: 64px var(--gutter) 0;
-  background: radial-gradient(ellipse at 50% 0%, var(--glow), transparent 72%), var(--bg);
+  background: var(--bg);
+  padding: calc(64px + clamp(64px, 8vw, 112px)) var(--gutter) clamp(52px, 7vw, 94px);
 }
 .hero-inner {
   width: min(100%, var(--max));
   margin-inline: auto;
-  padding-block: clamp(96px, 11vw, 146px);
-  text-align: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(40px, 6vw, 90px);
 }
-.hero-copy {
-  max-width: 850px;
-  min-width: 0;
-  margin-inline: auto;
+.hero-heading, .hero-intro { min-width: 0; }
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font: 500 11px/1.5 var(--mono);
+  letter-spacing: .1em;
 }
-.hero-copy h1 {
+.hero-eyebrow > span {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.hero h1 {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .20em;
   margin-top: 20px;
-  font-size: clamp(64px, 10vw, 136px);
-  font-weight: 800;
-  line-height: .98;
-  letter-spacing: -.075em;
+  font-size: clamp(56px, 7.4vw, 108px);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -.065em;
   color: var(--text);
-  overflow-wrap: anywhere;
 }
+.hero-word { white-space: nowrap; }
 .hero-dot { color: var(--blue); }
-.hero-name {
+.name-letter {
   position: relative;
   display: inline-block;
-  max-width: 100%;
 }
-.hero-name.is-decoding .hero-name-final { visibility: hidden; }
-.hero-name-scrambled {
+.name-letter.is-pending .name-actual { visibility: hidden; }
+.name-code {
   position: absolute;
   inset: 0;
-  white-space: nowrap;
-  overflow-x: clip;
-  overflow-y: visible;
+  display: grid;
+  place-items: center;
+  font: 500 .58em/1 var(--mono);
+  letter-spacing: 0;
+  color: var(--blue);
+  opacity: .7;
   pointer-events: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-name.is-decoding .hero-name-final { visibility: visible; }
-  .hero-name-scrambled { display: none; }
-}
 .hero-role {
-  margin-top: 24px;
-  font-size: clamp(22px, 3.1vw, 38px);
-  line-height: 1.2;
-  font-weight: 600;
+  margin-top: 14px;
+  font-size: clamp(20px, 2.3vw, 30px);
+  font-weight: 500;
+  line-height: 1.3;
   letter-spacing: -.035em;
-  color: var(--text);
+  color: var(--soft);
   overflow-wrap: anywhere;
-  hyphens: auto;
-  text-wrap: balance;
 }
 .hero-text {
-  max-width: 640px;
-  margin: 20px auto 0;
-  font-size: clamp(16px, 1.65vw, 18px);
   color: var(--soft);
+  font-size: clamp(16px, 1.45vw, 18px);
+  line-height: 1.75;
   overflow-wrap: anywhere;
 }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 30px;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 24px;
 }
-.hero-actions a { gap: 8px; max-width: 100%; text-align: center; }
+.hero-actions .button {
+  min-height: 48px;
+  padding-inline: 20px;
+  border-radius: 8px;
+  gap: 10px;
+  max-width: 100%;
+  text-align: center;
+}
+.hero-actions svg { flex-shrink: 0; }
+.hero-about {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.hero-about:hover { color: var(--blue); }
 @media (max-width: 1120px) {
-  .hero { padding-top: 58px; }
+  .hero { padding-top: calc(58px + clamp(56px, 8vw, 100px)); }
 }
-@media (max-width: 600px) {
-  .hero-inner { padding-block: 80px 64px; }
-  .hero-copy h1 { font-size: clamp(55px, 13vw, 80px); }
-  .hero-role { margin-top: 18px; }
-  .hero-text { margin-top: 16px; }
-  .hero-actions { margin-top: 24px; }
+@media (max-width: 800px) {
+  .hero { padding-bottom: 48px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 24px; }
+  .hero h1 { font-size: clamp(52px, 10vw, 80px); }
+  .hero-intro { max-width: 580px; }
+}
+@media (max-width: 400px) {
+  .hero h1 { font-size: clamp(42px, 13vw, 52px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .name-letter.is-pending .name-actual { visibility: visible; }
+  .name-code { display: none; }
 }
 </style>
