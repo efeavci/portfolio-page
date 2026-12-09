@@ -10,15 +10,14 @@ const letters = words.map(({ text }) => text).join("");
 const revealed = ref(letters.length);
 const scrambled = ref([]);
 const animating = ref(false);
-const symbols = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const symbols = "0123456789abcdef";
 const duration = 5000;
 const revealDuration = 320;
 const stepDuration = (duration - revealDuration) / letters.length;
 let animationFrame = 0;
 
-function randomSymbol(letter) {
-  const pool = letter === "i" ? "1I|" : symbols;
-  return pool[Math.floor(Math.random() * pool.length)];
+function randomSymbol() {
+  return symbols[Math.floor(Math.random() * symbols.length)];
 }
 
 onMounted(() => {
@@ -47,7 +46,7 @@ onMounted(() => {
     // Only the next letter cycles. The other character slots stay still.
     const next = revealed.value;
     if (next < letters.length && (next !== activeIndex || now - lastChange >= 85)) {
-      scrambled.value[next] = randomSymbol(letters[next]);
+      scrambled.value[next] = randomSymbol();
       activeIndex = next;
       lastChange = now;
     }
@@ -79,6 +78,7 @@ onBeforeUnmount(() => {
               class="name-letter"
               :class="{
                 'is-pending': word.offset + index >= revealed,
+                'is-narrow': letter === 'i',
                 'is-active': animating && word.offset + index === revealed,
               }"
             >
@@ -170,15 +170,16 @@ onBeforeUnmount(() => {
   inset: 0;
   display: grid;
   place-items: center;
-  font: 500 .46em/1 var(--mono);
+  font: 500 .54em/1 var(--mono);
   letter-spacing: 0;
   color: var(--blue);
   opacity: 0;
   pointer-events: none;
   transition: opacity 320ms ease-out;
 }
-.name-letter.is-pending .name-code { opacity: .28; }
-.name-letter.is-active .name-code { opacity: .9; }
+.name-letter.is-narrow .name-code { font-size: .34em; }
+.name-letter.is-pending .name-code { opacity: .55; }
+.name-letter.is-active .name-code { opacity: 1; }
 .hero-role {
   margin-top: 14px;
   font-size: clamp(20px, 2.3vw, 30px);
