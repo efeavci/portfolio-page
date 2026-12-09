@@ -11,8 +11,8 @@ const revealed = ref(letters.length);
 const scrambled = ref([]);
 const animating = ref(false);
 const symbols = "0123456789abcdef#%\\/!@$&*+=?<>[]{}|~_-^:;";
-const duration = 5000;
-const revealDuration = 320;
+const duration = 3000;
+const revealDuration = 220;
 const stepDuration = (duration - revealDuration) / letters.length;
 let animationFrame = 0;
 
@@ -45,7 +45,7 @@ onMounted(() => {
 
     // Only the next letter cycles. The other character slots stay still.
     const next = revealed.value;
-    if (next < letters.length && (next !== activeIndex || now - lastChange >= 85)) {
+    if (next < letters.length && (next !== activeIndex || now - lastChange >= 28)) {
       scrambled.value[next] = randomSymbol();
       activeIndex = next;
       lastChange = now;
@@ -163,7 +163,7 @@ onBeforeUnmount(() => {
   filter: blur(3px);
 }
 .name-letter:not(.is-pending) .name-actual {
-  transition: opacity 320ms ease-out, transform 320ms cubic-bezier(.16, 1, .3, 1), filter 320ms ease-out;
+  transition: opacity 220ms ease-out, transform 220ms cubic-bezier(.16, 1, .3, 1), filter 220ms ease-out;
 }
 .name-code {
   position: absolute;
@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
   color: var(--blue);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 320ms ease-out;
+  transition: opacity 220ms ease-out;
 }
 .name-letter.is-narrow .name-code { font-size: .34em; }
 .name-letter.is-pending .name-code { opacity: .55; }
