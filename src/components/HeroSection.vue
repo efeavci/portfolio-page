@@ -10,7 +10,7 @@ const letters = words.map(({ text }) => text).join("");
 const revealed = ref(letters.length);
 const scrambled = ref([]);
 const animating = ref(false);
-const symbols = "0123456789abcdef";
+const symbols = "0123456789abcdef#%\\/!@$&*+=?<>[]{}|~_-^:;";
 const duration = 5000;
 const revealDuration = 320;
 const stepDuration = (duration - revealDuration) / letters.length;
