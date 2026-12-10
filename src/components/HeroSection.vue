@@ -1,6 +1,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { t } from "../composables/useLocale.js";
+import NetworkBackground from "./NetworkBackground.vue";
 
 const words = [
   { text: "Efe", offset: 0 },
@@ -77,6 +78,7 @@ onBeforeUnmount(() => {
 
 <template>
   <section class="hero" id="top" aria-labelledby="hero-title">
+    <NetworkBackground />
     <div class="hero-inner">
       <div class="hero-heading">
         <p class="hero-eyebrow">
@@ -119,10 +121,14 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .hero {
+  position: relative;
+  isolation: isolate;
   background: var(--bg);
   padding: calc(64px + clamp(64px, 8vw, 112px)) var(--gutter) clamp(52px, 7vw, 94px);
 }
 .hero-inner {
+  position: relative;
+  z-index: 1;
   width: min(100%, var(--max));
   margin-inline: auto;
   display: grid;
