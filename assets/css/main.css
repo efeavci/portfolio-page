@@ -662,29 +662,6 @@ footer a {
   [data-theme="light"] .site-header nav.open a { color: var(--text); }
 }
 
-/* Chat UI follows the theme; the AI service remains unchanged. */
-[data-theme="light"] .efe-ai-panel {
-  border-color: var(--border);
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: 0 20px 80px rgba(27, 64, 109, 0.2);
-}
-[data-theme="light"] .efe-ai-head,
-[data-theme="light"] .efe-ai-form { border-color: var(--border); }
-[data-theme="light"] .efe-ai-head small,
-[data-theme="light"] .efe-ai-foot { color: var(--muted); }
-[data-theme="light"] .efe-ai-head button { color: var(--text); }
-[data-theme="light"] .efe-ai-msg.assistant { background: var(--surface2); color: var(--text); }
-[data-theme="light"] .efe-ai-msg.error { background: #fde9e9; color: #952c35; }
-[data-theme="light"] .efe-ai-examples button {
-  border-color: #cbdbea;
-  background: #edf5ff;
-  color: #0756a1;
-}
-[data-theme="light"] .efe-ai-notice { color: #865c1b; }
-[data-theme="light"] .efe-ai-form input { border-color: var(--border); background: var(--surface2); color: var(--text); }
-
-
 /* Language selector and compact navigation when the header needs more space. */
 .locale-error {
   position: absolute;

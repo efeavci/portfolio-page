@@ -1,15 +1,63 @@
 <script setup>
 import { t } from "../composables/useLocale.js";
-import { ref, nextTick } from "vue";
+import { ref, nextTick, onBeforeUnmount } from "vue";
 const endpoint = import.meta.env.VITE_EFE_AI_API_URL || "";
 const open = ref(false);
+const loading = ref(false);
+const launcher = ref(null);
+const closeButton = ref(null);
+let loadingTimer;
 const busy = ref(false);
 const question = ref("");
 const log = ref([]);
 const history = ref([]);
 const scroller = ref(null);
 const examples = ["Welche Projekte hat Efe entwickelt?", "Welche Technologien kennt Efe?", "Was ist EcoCharge?"];
-const scroll = async () => { await nextTick(); scroller.value?.scrollTo({ top: scroller.value.scrollHeight, behavior: "smooth" }); };
+async function scroll(behavior = "smooth") {
+  await nextTick();
+  if (!scroller.value) return;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  scroller.value.scrollTo({
+    top: scroller.value.scrollHeight,
+    behavior: reducedMotion ? "auto" : behavior,
+  });
+}
+
+function clearLoadingTimer() {
+  window.clearTimeout(loadingTimer);
+  loadingTimer = undefined;
+}
+
+async function openChat() {
+  if (open.value) return;
+  clearLoadingTimer();
+  loading.value = true;
+  open.value = true;
+  loadingTimer = window.setTimeout(() => {
+    loadingTimer = undefined;
+    if (open.value) loading.value = false;
+  }, 2000);
+  await nextTick();
+  if (open.value) closeButton.value?.focus({ preventScroll: true });
+}
+
+function closeChat() {
+  if (!open.value) return;
+  clearLoadingTimer();
+  open.value = false;
+  nextTick(() => launcher.value?.focus({ preventScroll: true }));
+}
+
+function toggleChat() {
+  if (open.value) closeChat();
+  else void openChat();
+}
+
+function afterStageEnter() {
+  if (!loading.value) void scroll("auto");
+}
+
+onBeforeUnmount(clearLoadingTimer);
 async function send(value = question.value) {
   const text = value.trim();
   if (!text || busy.value || !endpoint || text.length > 500) return;
@@ -37,71 +85,327 @@ async function send(value = question.value) {
 </script>
 
 <template>
-  <div class="efe-ai">
-    <section v-if="open" class="efe-ai-panel" aria-label="Efe AI Chat">
-      <header class="efe-ai-head">
-        <div><strong>✦ Efe AI</strong><small>{{ t("Fragen über Efe & seine Projekte") }}</small></div>
-        <button type="button" :aria-label='t("Chat schliessen")' @click="open = false">×</button>
-      </header>
-      <div ref="scroller" class="efe-ai-messages" role="log" aria-live="polite">
-        <div class="efe-ai-msg assistant">{{ t("Hallo! 👋 Ich bin Efe AI. Frag mich etwas über Efe, seine Projekte oder Technologien.") }}</div>
-        <div v-for="(item, i) in log" :key="i" class="efe-ai-msg" :class="item.role">{{ item.role === "error" ? t(item.content) : item.content }}</div>
-        <div v-if="busy" class="efe-ai-msg assistant">{{ t("Denke nach …") }}</div>
-        <template v-if="!endpoint"><p class="efe-ai-notice">{{ t("Die KI-Anbindung wird gerade eingerichtet. Der Chat ist noch nicht öffentlich aktiv.") }}</p></template>
-        <div v-else-if="!log.length" class="efe-ai-examples">
-          <button v-for="example in examples" :key="example" type="button" @click="send(t(example))">{{ t(example) }} ↗</button>
+  <div class="efe-ai" @keydown.esc.stop="closeChat">
+    <Transition name="chat-panel">
+      <section v-if="open" id="efe-ai-panel" class="efe-ai-panel" aria-labelledby="efe-ai-title">
+        <header class="efe-ai-head">
+          <div class="chat-identity">
+            <span class="chat-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" width="23" height="23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.5 20.5 7.5v9L12 21.5 3.5 16.5v-9L12 2.5Z" />
+                <path d="M12 12 4 8m8 4 8-4m-8 4v9" opacity=".65"/>
+                <circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <div>
+              <strong id="efe-ai-title">Efe AI</strong>
+              <small>{{ t("Fragen über Efe & seine Projekte") }}</small>
+            </div>
+          </div>
+          <button ref="closeButton" class="chat-close" type="button" :aria-label='t("Chat schliessen")' @click="closeChat">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </header>
+
+        <div class="chat-stage">
+          <Transition name="chat-stage" @after-enter="afterStageEnter">
+            <div v-if="loading" key="loading" class="chat-loader" role="status">
+              <div class="loader-network" aria-hidden="true">
+                <svg viewBox="0 0 120 120" fill="none">
+                  <circle cx="60" cy="60" r="54" class="loader-orbit"/>
+                  <path d="M60 16 98 38v44l-38 22-38-22V38Z" class="loader-outline"/>
+                  <path d="M60 16v44l38-22M60 60l38 22M60 60v44M60 60 22 82M60 60 22 38" class="loader-links"/>
+                  <circle cx="60" cy="60" r="6" class="loader-core"/>
+                  <g class="loader-nodes">
+                    <circle cx="60" cy="16" r="3"/><circle cx="98" cy="38" r="3"/>
+                    <circle cx="98" cy="82" r="3"/><circle cx="60" cy="104" r="3"/>
+                    <circle cx="22" cy="82" r="3"/><circle cx="22" cy="38" r="3"/>
+                  </g>
+                  <circle cx="60" cy="6" r="3" class="loader-packet"/>
+                </svg>
+              </div>
+              <div class="loader-copy">
+                <strong>Efe AI<span>.</span></strong>
+                <p>{{ t("Chat wird geladen …") }}</p>
+              </div>
+              <div class="loader-progress" aria-hidden="true"><span></span></div>
+            </div>
+
+            <div v-else key="ready" class="chat-ready">
+              <div ref="scroller" class="efe-ai-messages" role="log" aria-live="polite">
+                <div class="chat-message assistant">
+                  <span class="chat-message-name">Efe AI</span>
+                  <div class="efe-ai-msg assistant">{{ t("Hallo! 👋 Ich bin Efe AI. Frag mich etwas über Efe, seine Projekte oder Technologien.") }}</div>
+                </div>
+                <div v-for="(item, i) in log" :key="i" class="chat-message" :class="item.role">
+                  <span v-if="item.role === 'assistant'" class="chat-message-name">Efe AI</span>
+                  <div class="efe-ai-msg" :class="item.role">{{ item.role === "error" ? t(item.content) : item.content }}</div>
+                </div>
+                <div v-if="busy" class="chat-message assistant">
+                  <span class="chat-message-name">Efe AI</span>
+                  <div class="efe-ai-msg assistant chat-thinking">
+                    <span class="thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    {{ t("Denke nach …") }}
+                  </div>
+                </div>
+                <p v-if="!endpoint" class="efe-ai-notice">{{ t("Die KI-Anbindung wird gerade eingerichtet. Der Chat ist noch nicht öffentlich aktiv.") }}</p>
+                <div v-else-if="!log.length" class="efe-ai-examples">
+                  <span class="chat-example-label">{{ t("Vorschläge") }}</span>
+                  <button v-for="example in examples" :key="example" type="button" @click="send(t(example))">
+                    <span>{{ t(example) }}</span>
+                    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="chat-composer">
+                <form class="efe-ai-form" @submit.prevent="send()">
+                  <label class="efe-ai-sr" for="efe-ai-input">{{ t("Deine Frage") }}</label>
+                  <input id="efe-ai-input" v-model="question" maxlength="500" :disabled="!endpoint || busy" :placeholder='t("Stelle deine Frage …")' autocomplete="off" />
+                  <button type="submit" :disabled="!endpoint || busy || !question.trim()" :aria-label='t("Nachricht senden")'>
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+                  </button>
+                </form>
+                <p class="efe-ai-foot">{{ t("KI kann Fehler machen. Bitte keine persönlichen Daten eingeben.") }}</p>
+              </div>
+            </div>
+          </Transition>
         </div>
-      </div>
-      <form class="efe-ai-form" @submit.prevent="send()">
-        <label class="efe-ai-sr" for="efe-ai-input">{{ t("Deine Frage") }}</label>
-        <input id="efe-ai-input" v-model="question" maxlength="500" :disabled="!endpoint || busy" :placeholder='t("Stelle deine Frage …")' autocomplete="off" />
-        <button type="submit" :disabled="!endpoint || busy || !question.trim()" :aria-label='t("Nachricht senden")'>↑</button>
-      </form>
-      <p class="efe-ai-foot">{{ t("KI kann Fehler machen. Bitte keine persönlichen Daten eingeben.") }}</p>
-    </section>
-    <button class="efe-ai-launch" type="button" :aria-expanded="open" :aria-label='t("Efe AI Chat öffnen oder schliessen")' @click="open = !open"><span aria-hidden="true">{{ open ? "×" : "✦" }}</span> <span v-if="!open">{{ t("Frag Efe AI") }}</span></button>
+      </section>
+    </Transition>
+    <button ref="launcher" class="efe-ai-launch" :class="{ 'is-open': open }" type="button" :aria-expanded="open" aria-controls="efe-ai-panel" :aria-label='t(open ? "Chat schliessen" : "Efe AI Chat öffnen oder schliessen")' @click="toggleChat">
+      <span class="launch-icon" aria-hidden="true">
+        <svg class="launch-spark" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 1.5c.9 5.8 4.7 9.6 10.5 10.5-5.8.9-9.6 4.7-10.5 10.5C11.1 16.7 7.3 12.9 1.5 12 7.3 11.1 11.1 7.3 12 1.5Z"/></svg>
+        <svg class="launch-cross" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </span>
+      <span class="launch-label">{{ t("Frag Efe AI") }}</span>
+    </button>
   </div>
 </template>
 
 <style scoped>
-.efe-ai { position: fixed; z-index: 90; right: clamp(14px, 3vw, 32px); bottom: 22px; font-family: var(--sans); }
-.efe-ai-launch { display: flex; align-items: center; gap: 9px; margin-left: auto; border: 1px solid #4b79b3; border-radius: 999px; background: #1671c9; color: white; box-shadow: 0 10px 35px #0008; padding: 13px 20px; font: 650 14px var(--sans); cursor: pointer; }
-.efe-ai-launch span:first-child { font-size: 19px; }
-.efe-ai-panel { display: flex; flex-direction: column; width: min(390px, calc(100vw - 28px)); height: min(560px, calc(100dvh - 110px)); margin-bottom: 12px; border: 1px solid #303239; border-radius: 20px; background: #111115; box-shadow: 0 20px 80px #000b; overflow: hidden; }
-.efe-ai-head { padding: 17px 20px; border-bottom: 1px solid #303239; display: flex; justify-content: space-between; align-items: center; }
+.efe-ai {
+  --chat-bg: var(--surface);
+  --chat-raised: var(--surface2);
+  --chat-edge: var(--border);
+  position: fixed;
+  z-index: 110;
+  right: max(16px, 3vw, env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  font-family: var(--sans);
+}
+.efe-ai-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  display: flex;
+  flex-direction: column;
+  width: min(420px, calc(100vw - 32px));
+  height: min(610px, calc(100dvh - 98px - env(safe-area-inset-bottom, 0px)));
+  border: 1px solid var(--chat-edge);
+  border-radius: 22px;
+  background: var(--chat-bg);
+  color: var(--text);
+  box-shadow: 0 22px 80px #0007, 0 0 0 1px color-mix(in srgb, var(--blue) 7%, transparent);
+  overflow: hidden;
+  transform-origin: bottom right;
+}
+.efe-ai-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 17px;
+  border-bottom: 1px solid var(--chat-edge);
+  background: var(--chat-bg);
+}
+.chat-identity { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.chat-identity > div { min-width: 0; overflow-wrap: anywhere; }
+.chat-avatar {
+  flex: 0 0 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--blue);
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--blue) 30%, transparent);
+  background: color-mix(in srgb, var(--blue) 10%, var(--chat-raised));
+}
 .efe-ai-head strong, .efe-ai-head small { display: block; }
-.efe-ai-head strong { font-size: 17px; }
-.efe-ai-head small { color: #9898a3; font-size: 11px; margin-top: 2px; }
-.efe-ai-head button { border: 0; background: none; color: #fff; font-size: 28px; cursor: pointer; }
-.efe-ai-messages { flex: 1; min-height: 0; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.efe-ai-msg { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 94%; border-radius: 15px; padding: 11px 14px; font-size: 13px; line-height: 1.55; }
-.efe-ai-msg.assistant { background: #222228; color: #ececf0; }
-.efe-ai-msg.user { align-self: flex-end; background: #175caa; color: white; }
-.efe-ai-msg.error { background: #332326; color: #ffd3d6; }
-.efe-ai-examples { display: grid; gap: 8px; width: 100%; }
-.efe-ai-examples button { text-align: left; border: 1px solid #343c4b; border-radius: 12px; padding: 10px; background: #161d28; color: #b5d7ff; cursor: pointer; font-size: 12px; }
-.efe-ai-notice { color: #d7b67b; font-size: 12px; }
-.efe-ai-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #303239; }
-.efe-ai-form input { min-width: 0; flex: 1; border: 1px solid #34343d; border-radius: 12px; background: #202025; color: white; padding: 11px; font: 13px var(--sans); }
-.efe-ai-form button { border: 0; border-radius: 12px; width: 42px; background: #1671c9; color: white; cursor: pointer; font-size: 22px; }
-.efe-ai-form button:disabled { opacity: .45; cursor: not-allowed; }
-.efe-ai-foot { color: #85858d; text-align: center; font-size: 10px; padding: 0 12px 12px; }
+.efe-ai-head strong { font-size: 16px; font-weight: 700; letter-spacing: -.025em; }
+.efe-ai-head small { font-size: 11px; line-height: 1.4; color: var(--muted); margin-top: 2px; }
+.chat-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.chat-close:hover { color: var(--text); border-color: var(--chat-edge); background: var(--chat-raised); }
+.chat-stage { position: relative; flex: 1; min-height: 0; isolation: isolate; overflow: hidden; }
+.chat-loader, .chat-ready { position: absolute; inset: 0; }
+.chat-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 19px;
+  padding: 20px;
+  background: radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--blue) 9%, transparent), transparent 65%), var(--chat-bg);
+}
+.loader-network { width: min(120px, 40%); color: var(--blue); }
+.loader-network svg { display: block; width: 100%; height: auto; overflow: visible; }
+.loader-orbit { stroke: currentColor; opacity: .22; stroke-dasharray: 2 5; }
+.loader-outline { stroke: currentColor; stroke-width: 1.1; opacity: .75; }
+.loader-links { stroke: currentColor; stroke-width: 1; opacity: .34; }
+.loader-core { fill: currentColor; transform-origin: 60px 60px; animation: core-pulse 1s ease-in-out infinite; }
+.loader-nodes, .loader-packet { fill: currentColor; }
+.loader-packet { transform-origin: 60px 60px; animation: orbit-packet 2s linear infinite; }
+.loader-copy { text-align: center; }
+.loader-copy strong { font-size: 26px; font-weight: 750; letter-spacing: -.05em; }
+.loader-copy strong span { color: var(--blue); }
+.loader-copy p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.loader-progress { width: min(160px, 65%); height: 3px; border-radius: 9px; overflow: hidden; background: var(--chat-edge); }
+.loader-progress span { display: block; width: 100%; height: 100%; background: var(--blue); transform-origin: left; animation: load-chat 2s linear both; }
+@keyframes orbit-packet { to { transform: rotate(360deg); } }
+@keyframes core-pulse { 50% { transform: scale(1.35); opacity: .55; } }
+@keyframes load-chat { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.chat-ready { display: flex; flex-direction: column; min-height: 0; }
+.efe-ai-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--chat-edge) transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 21px 17px;
+}
+.chat-message { align-self: flex-start; max-width: 94%; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.chat-message.user { align-self: flex-end; max-width: 88%; }
+.chat-message-name { font-size: 10px; font-weight: 650; color: var(--muted); padding-inline: 3px; }
+.efe-ai-msg {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 14px;
+  padding: 11px 13px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.efe-ai-msg.assistant { background: var(--chat-raised); color: var(--text); border: 1px solid var(--chat-edge); border-top-left-radius: 4px; }
+.efe-ai-msg.user { background: var(--blue2); color: #fff; border-bottom-right-radius: 4px; }
+.efe-ai-msg.error { color: #ffd3d6; background: #332326; }
+.chat-thinking { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
+.thinking-dots { display: flex; align-items: center; gap: 3px; }
+.thinking-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--blue); animation: thinking 1.2s ease-in-out infinite; }
+.thinking-dots i:nth-child(2) { animation-delay: .15s; }
+.thinking-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes thinking { 0%, 70%, 100% { opacity: .35; transform: translateY(0); } 35% { opacity: 1; transform: translateY(-3px); } }
+.efe-ai-examples { display: grid; gap: 7px; width: 100%; padding-top: 3px; }
+.chat-example-label { color: var(--muted); font: 500 10px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 3px; }
+.efe-ai-examples button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  min-height: 44px;
+  border: 1px solid var(--chat-edge);
+  border-radius: 10px;
+  padding: 9px 11px;
+  background: transparent;
+  color: var(--soft);
+  cursor: pointer;
+  font: 500 12px/1.45 var(--sans);
+  overflow-wrap: anywhere;
+}
+.efe-ai-examples button:hover { color: var(--text); border-color: var(--blue); background: color-mix(in srgb, var(--blue) 7%, var(--chat-bg)); }
+.efe-ai-examples button svg { color: var(--blue); flex-shrink: 0; }
+.efe-ai-notice { color: #d7b67b; font-size: 12px; overflow-wrap: anywhere; }
+.chat-composer { flex-shrink: 0; padding: 13px 14px 12px; border-top: 1px solid var(--chat-edge); background: var(--chat-bg); }
+.efe-ai-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--chat-edge);
+  border-radius: 13px;
+  padding: 5px;
+  background: var(--chat-raised);
+}
+.efe-ai-form:focus-within { border-color: var(--blue); }
+.efe-ai-form input { min-width: 0; flex: 1; border: 0; background: transparent; color: var(--text); padding: 10px 8px; font: 14px var(--sans); outline: none; }
+.efe-ai-form input::placeholder { color: var(--muted); }
+.efe-ai-form button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--blue2);
+  color: #fff;
+  cursor: pointer;
+}
+.efe-ai-form button:disabled { opacity: .38; cursor: not-allowed; }
+.efe-ai-foot { color: var(--muted); text-align: center; font-size: 10px; line-height: 1.5; padding-top: 9px; overflow-wrap: anywhere; }
 .efe-ai-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-@media (max-width: 480px) { .efe-ai { right: 14px; bottom: 14px; } .efe-ai-panel { height: min(560px, calc(100dvh - 95px)); } }
-
-.efe-ai { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
-.efe-ai-head, .efe-ai-form, .efe-ai-foot { flex-shrink: 0; }
-.efe-ai-head > div { min-width: 0; overflow-wrap: anywhere; }
-.efe-ai-head button, .efe-ai-form button { min-width: 44px; min-height: 44px; flex-shrink: 0; }
-.efe-ai-messages { overscroll-behavior: contain; }
-.efe-ai-examples button { min-height: 44px; overflow-wrap: anywhere; }
+.efe-ai-launch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  margin-left: auto;
+  border: 1px solid color-mix(in srgb, var(--blue) 75%, #fff 10%);
+  border-radius: 14px;
+  background: var(--blue2);
+  color: #fff;
+  box-shadow: 0 8px 28px #0005;
+  padding: 0 14px;
+  font: 650 13px var(--sans);
+  cursor: pointer;
+}
+.launch-icon { width: 22px; height: 22px; display: grid; place-items: center; position: relative; flex: 0 0 22px; }
+.launch-icon svg { position: absolute; inset: 1px; transition: opacity .22s ease, transform .28s ease; }
+.launch-cross, .is-open .launch-spark { opacity: 0; transform: rotate(-45deg) scale(.7); }
+.is-open .launch-cross { opacity: 1; transform: rotate(0) scale(1); }
+.launch-label { display: block; max-width: 140px; white-space: nowrap; overflow: hidden; opacity: 1; transition: max-width .28s ease, opacity .18s ease, margin .28s ease; }
+.is-open .launch-label { max-width: 0; opacity: 0; margin-left: -9px; }
+.chat-panel-enter-active { transition: opacity .28s ease, transform .36s cubic-bezier(.16, 1, .3, 1); }
+.chat-panel-leave-active { transition: opacity .24s ease, transform .28s cubic-bezier(.4, 0, .7, 1); pointer-events: none; }
+.chat-panel-enter-from, .chat-panel-leave-to { opacity: 0; transform: translateY(15px) scale(.95); }
+.chat-stage-enter-active { transition: opacity .3s ease, transform .3s cubic-bezier(.16, 1, .3, 1); }
+.chat-stage-leave-active { transition: opacity .22s ease; pointer-events: none; z-index: 2; }
+.chat-stage-enter-from { opacity: 0; transform: translateY(9px); }
+.chat-stage-leave-to { opacity: 0; }
+:global([data-theme="light"]) .efe-ai-panel { box-shadow: 0 20px 65px #1b406d25; }
+:global([data-theme="light"]) .efe-ai-msg.error { background: #fde9e9; color: #952c35; }
+:global([data-theme="light"]) .efe-ai-notice { color: #865c1b; }
 @media (max-width: 600px), (max-height: 500px) {
-  .efe-ai { right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
-  .efe-ai-panel { position: fixed; inset: auto 10px calc(10px + env(safe-area-inset-bottom, 0px)); width: auto; height: min(560px, calc(100dvh - 20px - env(safe-area-inset-bottom, 0px))); margin: 0; }
-  .efe-ai-panel + .efe-ai-launch { display: none; }
-  .efe-ai-head { padding: 8px 14px; }
-  .efe-ai-messages { padding: 12px; }
-  .efe-ai-form { padding: 8px; }
+  .efe-ai { right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .efe-ai-panel { position: fixed; inset: auto max(12px, env(safe-area-inset-right, 0px)) calc(72px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); width: auto; height: min(610px, calc(100dvh - 86px - env(safe-area-inset-bottom, 0px) - env(safe-area-inset-top, 0px))); border-radius: 17px; }
+  .efe-ai-head { padding: 10px 12px; }
+  .efe-ai-messages { padding: 15px 12px; }
+  .chat-composer { padding: 9px 10px; }
   .efe-ai-form input { font-size: 16px; }
+}
+@media (max-height: 450px) {
+  .chat-loader { gap: 9px; padding: 8px; }
+  .loader-network { width: 66px; }
+  .loader-copy strong { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-core, .loader-packet, .loader-progress span, .thinking-dots i { animation: none; }
+  .loader-progress span { transform: scaleX(.5); }
+  .chat-stage-enter-active, .chat-stage-leave-active, .chat-panel-enter-active, .chat-panel-leave-active, .launch-icon svg, .launch-label { transition: none; }
 }
 </style>
