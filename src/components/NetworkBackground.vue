@@ -142,9 +142,6 @@ const packets = [
   from { stroke-dashoffset: 100; }
   to { stroke-dashoffset: 0; }
 }
-:global([data-theme="light"]) .network-background {
-  opacity: .62;
-}
 @media (max-width: 800px) {
   .network-background {
     opacity: .65;

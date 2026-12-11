@@ -387,9 +387,8 @@ async function send(value = question.value) {
 .chat-stage-leave-active { transition: opacity .22s ease; pointer-events: none; z-index: 2; }
 .chat-stage-enter-from { opacity: 0; transform: translateY(9px); }
 .chat-stage-leave-to { opacity: 0; }
-:global([data-theme="light"]) .efe-ai-panel { box-shadow: 0 20px 65px #1b406d25; }
-:global([data-theme="light"]) .efe-ai-msg.error { background: #fde9e9; color: #952c35; }
-:global([data-theme="light"]) .efe-ai-notice { color: #865c1b; }
+:global([data-theme="light"] .efe-ai-msg.error) { background: #fde9e9; color: #952c35; }
+:global([data-theme="light"] .efe-ai-notice) { color: #865c1b; }
 @media (max-width: 600px), (max-height: 500px) {
   .efe-ai { right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
   .efe-ai-panel { position: fixed; inset: auto max(12px, env(safe-area-inset-right, 0px)) calc(72px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); width: auto; height: min(610px, calc(100dvh - 86px - env(safe-area-inset-bottom, 0px) - env(safe-area-inset-top, 0px))); border-radius: 17px; }
