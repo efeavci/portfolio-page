@@ -34,6 +34,24 @@ import profileImage from "../../assets/images/profile.webp";
 </template>
 
 <style scoped>
+.about-photo {
+  aspect-ratio: 3 / 4;
+  min-height: 0;
+  height: auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  /* Hide the thin white edge baked into the original photo. */
+  transform: scale(1.065);
+}
+
 @media (min-width: 901px) {
   .about-card {
     grid-template-columns: 320px 1fr;
@@ -42,29 +60,36 @@ import profileImage from "../../assets/images/profile.webp";
 
   .about-photo {
     width: 280px;
-    height: 380px;
-    min-height: 0;
     margin: 30px 0 30px 30px;
     align-self: center;
-    border-radius: 20px;
   }
 }
 
 @media (max-width: 900px) {
-  .about-photo {
-    width: min(calc(100% - 64px), 340px);
-    height: 400px;
+  .about-card {
     min-height: 0;
-    margin: 32px auto 0;
-    border-radius: 20px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: clamp(20px, 4vw, 36px);
+    gap: 28px;
+  }
+
+  .about-photo {
+    width: min(100%, 280px);
+    margin: 0 auto;
+  }
+
+  .about-copy {
+    padding: 0;
   }
 }
 
 @media (max-width: 480px) {
+  .about-card {
+    gap: 24px;
+  }
+
   .about-photo {
-    width: min(calc(100% - 40px), 300px);
-    height: 350px;
-    margin-top: 20px;
+    width: min(100%, 240px);
   }
 }
 </style>
