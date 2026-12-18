@@ -18,6 +18,8 @@ export function useProjectDialog({ hash, onOpen, onClosed } = {}) {
     delete panel.dataset.closing;
     onOpen?.();
     panel.showModal();
+    const nav = panel.querySelector(".chapter-nav");
+    if (nav) nav.scrollTop = 0;
     panel.querySelector(".doc-scroll").scrollTop = 0;
   }
 

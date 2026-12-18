@@ -7,7 +7,7 @@ Persönliche Portfolio-Seite, gebaut mit Vue 3 und Vite.
 ## Entwicklung
 
 ```bash
-npm install
+npm ci
 npm run dev      # Entwicklungsserver
 npm run build    # Produktions-Build nach dist/
 npm run preview  # gebauten Stand ansehen
@@ -30,8 +30,22 @@ npm run preview  # gebauten Stand ansehen
   und barrierefreie Beschriftungen.
 - Diese statische Übersetzung benötigt keinen externen Übersetzungsdienst oder
   API-Schlüssel. Bei Ladefehlern bleibt die bisherige Sprache erhalten.
-- Die Website startet immer im Dark Mode. Der Light Mode lässt sich im Header
-  für den aktuellen Seitenaufruf aktivieren.
+- Beim ersten Besuch ist das dunkle Design aktiv. Die Seite speichert die Auswahl lokal.
+
+## Automatisierte Tests
+
+Mit Node.js 22 oder neuer im Projektverzeichnis ausführen.
+
+```bash
+npm ci
+npx playwright install chromium
+npm run check
+```
+
+- `npm test` prüft Chatverläufe, API-Validierung, Fehlerfälle und Übersetzungen mit dem Node-Test-Runner.
+- `npm run build` erzeugt das Produktionspaket.
+- `npm run test:e2e` startet die Vorschau des gebauten Pakets und prüft mit Chromium Navigation, Layout, Dialoge, Zertifikate und Chat. Die Chat-API wird simuliert.
+- `npm run check` führt alle drei Schritte nacheinander aus.
 
 ## Technische Umsetzung
 
@@ -50,6 +64,7 @@ npm run preview  # gebauten Stand ansehen
 - Origin-Prüfung (CORS), Validierung von Rollen, Anzahl und Länge der Nachrichten, Begrenzung der Request-Grösse
 - Globales Rate-Limit über eine Cloudflare-Rate-Limiting-Bindung
 - Begrenzter Gesprächsverlauf, Timeout und Fehlerbehandlung ohne interne Details für Besucher
+- Häufige Projektfragen beantwortet die Seite direkt aus der Projektdokumentation. Für andere Fragen übermittelt sie bis zu drei vorangehende Frage-Antwort-Paare mit jeweils höchstens 500 Zeichen pro Nachricht.
 - Hinweis im Chat, dass Nachrichten an Cloudflare Workers AI übermittelt werden
 
 **Barrierefreiheit & UX**
@@ -62,7 +77,8 @@ npm run preview  # gebauten Stand ansehen
 - `clamp()` für Typografie, Media Queries für Desktop, Tablet und Smartphone (auch Querformat), `dvh` und Safe-Area-Abstände
 
 **Deployment**
-- GitHub Actions baut die Seite bei jedem Push auf `main` und veröffentlicht sie auf GitHub Pages
+- GitHub Actions prüft den Produktionsbuild bei jedem Push auf `main` vor der Veröffentlichung auf GitHub Pages.
+- Cloudflare Workers wird separat bereitgestellt. Das Pages-Deployment aktualisiert den Worker nicht.
 
 **Nachweise**
 - Zertifikate als geschwärzte PDF-Kopien in `public/certificates/`

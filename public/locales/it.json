@@ -393,5 +393,11 @@
   "Fähigkeitszeugnis Informatiker EFZ, personenbezogene Angaben geschwärzt": "Attestato federale di capacità informatico AFC, dati personali oscurati",
   "Berufsmaturitätszeugnis, personenbezogene Angaben geschwärzt": "Attestato di maturità professionale, dati personali oscurati",
   "Zertifikat IREB CPRE Foundation Level, personenbezogene Angaben geschwärzt": "Certificato IREB CPRE Foundation Level, dati personali oscurati",
-  "Logos von Raspberry Pi und 3CX": "Loghi di Raspberry Pi e 3CX"
+  "Logos von Raspberry Pi und 3CX": "Loghi di Raspberry Pi e 3CX",
+  "Aus der Projektdokumentation": "Dalla documentazione del progetto",
+  "Zu viele Anfragen. Bitte versuche es in einer Minute erneut.": "Troppe richieste. Riprova tra un minuto.",
+  "Die Anfrage wurde abgelehnt. Bitte stelle eine kürzere Frage.": "Richiesta rifiutata. Fai una domanda più breve.",
+  "IP-Telefone": "Telefoni IP",
+  "Anruf": "Chiamata",
+  "Öffentlich zugänglich sind EcoCharge und Hot Chilli Pepper. Monitoring, KI & Automatisierung und das 3CX-SBC-Projekt sind interne Arbeiten.": "EcoCharge e Hot Chilli Pepper sono accessibili al pubblico. Monitoring, IA e automazione e il progetto 3CX SBC sono interni."
 }

@@ -62,7 +62,7 @@ onMounted(() => {
           <p>{{ t("Eigenständig umgesetzte KI-Lösungen bei Keystone-SDA: ein Sprachassistent in der 3CX-Telefonanlage, ein Assistent im Intranet und automatisierte Support- und HR-Abläufe.") }}</p>
           <div class="tags"><span v-for="tool in kiTools" :key="tool">{{ tool }}</span></div>
           <div class="project-actions">
-            <button ref="kiTrigger" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openKi">{{ t("Projekt ansehen →") }}</button>
+            <button ref="kiTrigger" :aria-label="t('Projekt ansehen →') + ' ' + t('KI & Automatisierung')" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openKi">{{ t("Projekt ansehen →") }}</button>
           </div>
         </div>
       </article>
@@ -86,7 +86,7 @@ onMounted(() => {
             <span v-for="tool in monitorTools" :key="tool">{{ tool }}</span>
           </div>
           <div class="project-actions">
-            <button ref="monitorTrigger" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openMonitoring">
+            <button ref="monitorTrigger" :aria-label="t('Projekt ansehen →') + ' ' + t('Monitoring')" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openMonitoring">
               {{ t("Projekt ansehen →") }}
             </button>
           </div>
@@ -103,7 +103,7 @@ onMounted(() => {
           <p>{{ t("Eine responsive Restaurant-Website mit Speisekarte, Öffnungszeiten und direkter Kontaktmöglichkeit. Ohne CMS oder Framework umgesetzt.") }}</p>
           <div class="tags"><span v-for="tool in hotTools" :key="tool">{{ tool }}</span></div>
           <div class="project-actions">
-            <button ref="hotTrigger" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openHotChilli">{{ t("Projekt ansehen →") }}</button>
+            <button ref="hotTrigger" :aria-label="t('Projekt ansehen →') + ' ' + t('Hot Chilli Pepper')" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openHotChilli">{{ t("Projekt ansehen →") }}</button>
             <a class="project-link" href="https://hotchillipepper.ch/" target="_blank" rel="noopener noreferrer">{{ t("Live Demo ↗") }}</a>
           </div>
         </div>
@@ -121,7 +121,7 @@ onMounted(() => {
             <span v-for="tool in ecochargeTools" :key="tool">{{ tool }}</span>
           </div>
           <div class="project-actions">
-            <button ref="ecoTrigger" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openEcoCharge">
+            <button ref="ecoTrigger" :aria-label="t('Projekt ansehen →') + ' ' + t('EcoCharge')" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openEcoCharge">
               {{ t("Projekt ansehen →") }}
             </button>
             <a class="project-link" href="https://ecocharge.free.nf/login.php" target="_blank" rel="noopener noreferrer"
@@ -144,7 +144,7 @@ onMounted(() => {
           <p>{{ t("Session Border Controller auf Raspberry Pis, die die IP-Telefone an den Standorten von Keystone-SDA mit der 3CX-Telefonanlage in der Cloud verbinden – selbst aufgesetzt und konfiguriert.") }}</p>
           <div class="tags"><span v-for="tool in sbcTools" :key="tool">{{ tool }}</span></div>
           <div class="project-actions">
-            <button ref="sbcTrigger" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openSbc">{{ t("Projekt ansehen →") }}</button>
+            <button ref="sbcTrigger" :aria-label="t('Projekt ansehen →') + ' ' + t('3CX SBC auf Raspberry Pi')" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openSbc">{{ t("Projekt ansehen →") }}</button>
           </div>
         </div>
       </article>
@@ -196,8 +196,8 @@ onMounted(() => {
 .ki-logos figure { display: grid; justify-items: center; gap: 12px; margin: 0; }
 .ki-logos svg { width: clamp(52px, 7vw, 76px); height: auto; fill: currentColor; }
 .ki-logos figcaption { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #aab3c5; }
-.sbc-cover { background: radial-gradient(circle at 75% 35%, #12303a 0%, transparent 60%), linear-gradient(135deg, #0b1214, #070a0b); padding: 18px; }
-.sbc-logos { display: flex; align-items: center; justify-content: center; gap: clamp(36px, 7vw, 72px); color: #f2f6f7; }
+.sbc-cover { grid-template-columns: minmax(0, 1fr); background: radial-gradient(circle at 75% 35%, #12303a 0%, transparent 60%), linear-gradient(135deg, #0b1214, #070a0b); padding: 18px; }
+.sbc-logos { width: 100%; min-width: 0; display: flex; align-items: center; justify-content: center; gap: clamp(18px, 15%, 72px); color: #f2f6f7; }
 .sbc-logos figure { display: grid; justify-items: center; gap: 12px; margin: 0; }
 .sbc-logos svg { width: clamp(50px, 6.5vw, 70px); height: auto; fill: currentColor; }
 .sbc-logos figcaption { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #a9b7bb; }

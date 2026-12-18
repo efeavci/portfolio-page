@@ -24,8 +24,8 @@ export function useChapterNav(current, select) {
     const button = nav.value.children[index];
     const rect = button.getBoundingClientRect();
     const bounds = nav.value.getBoundingClientRect();
-    if (rect.left < bounds.left || rect.right > bounds.right) {
-      nav.value.scrollLeft += rect.left - bounds.left - 8;
+    if (rect.top < bounds.top || rect.bottom > bounds.bottom) {
+      nav.value.scrollTop += rect.top - bounds.top - 1;
     }
   }
 

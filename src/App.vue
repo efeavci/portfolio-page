@@ -23,6 +23,7 @@ function applyTheme(value) {
 
 function toggleTheme() {
   applyTheme(theme.value === "dark" ? "light" : "dark");
+  try { localStorage.setItem("portfolio-theme", theme.value); } catch {}
 }
 
 const closeMenu = () => {
@@ -50,7 +51,9 @@ watch(menuOpen, (open) => {
 
 onMounted(() => {
   desktopQuery.addEventListener("change", handleResize);
-  applyTheme("dark");
+  let savedTheme;
+  try { savedTheme = localStorage.getItem("portfolio-theme"); } catch {}
+  applyTheme(savedTheme === "light" ? "light" : "dark");
   restoreLocale();
 });
 
@@ -149,7 +152,7 @@ onBeforeUnmount(() => {
     </section>
   </main>
 
-  <EfeAIChat />
+  <EfeAIChat v-show="!menuOpen" />
   <CredentialDialog />
 
   <footer>

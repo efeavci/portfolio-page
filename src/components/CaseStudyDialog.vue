@@ -18,6 +18,10 @@ const props = defineProps({
   chapters: { type: Array, required: true },
 });
 
+const flows = {
+  "ki-details": ["Anruf", "3CX", "Whisper", "Ollama", "ElevenLabs"],
+  "sbc-details": ["IP-Telefone", "Raspberry Pi · 3CX SBC", "3CX Cloud"],
+};
 const current = ref(0);
 const { dialog, open, close, handleClosed } = useProjectDialog({
   hash: props.dialogId,
@@ -68,6 +72,9 @@ defineExpose({ open });
           <p class="chapter-number">{{ String(i + 1).padStart(2, "0") }} / {{ String(chapters.length).padStart(2, "0") }}</p>
           <h4>{{ t(chapter.title) }}</h4>
           <p class="story-lead">{{ t(chapter.lead) }}</p>
+          <ol v-if="i === 1 && flows[dialogId]" class="project-flow">
+            <li v-for="step in flows[dialogId]" :key="step"><span>{{ t(step) }}</span></li>
+          </ol>
           <ul class="story-points">
             <li v-for="point in chapter.points" :key="point">{{ t(point) }}</li>
           </ul>
@@ -87,4 +94,23 @@ defineExpose({ open });
 .case-live { display: inline-flex; margin-top: 18px; color: #a6d9b7; font-weight: 650; }
 .case-live:hover { text-decoration: underline; }
 :global([data-theme="light"] .case-study-dialog .case-live) { color: var(--doc-accent); }
+.project-flow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 22px 0;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+}
+.project-flow li { display: flex; align-items: center; gap: 6px; font: 500 12px var(--mono); }
+.project-flow li::before { content: "→"; color: var(--doc-accent, #8dd9ab); }
+.project-flow li:first-child::before { display: none; }
+.project-flow span { border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 8px; padding: 9px; }
+@media (max-width: 700px) {
+  .project-flow, .project-flow li { flex-direction: column; gap: 4px; }
+  .project-flow li { width: 100%; }
+  .project-flow span { width: 100%; text-align: center; }
+  .project-flow li::before { content: "↓"; }
+}
 </style>

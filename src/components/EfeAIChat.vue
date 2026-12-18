@@ -1,4 +1,5 @@
 <script setup>
+import { chatMessages, projectAnswer, chatError } from "../composables/chat.js";
 import { t } from "../composables/useLocale.js";
 import { ref, nextTick, onBeforeUnmount } from "vue";
 const endpoint = import.meta.env.VITE_EFE_AI_API_URL || "";
@@ -8,8 +9,6 @@ const launcher = ref(null);
 const closeButton = ref(null);
 let loadingTimer;
 let hasLoaded = false;
-// Muss zur Grenze im Worker passen (assistant: 2500 Zeichen).
-const MAX_HISTORY_REPLY = 2500;
 const busy = ref(false);
 const question = ref("");
 const log = ref([]);
@@ -35,14 +34,14 @@ async function openChat() {
   if (open.value) return;
   clearLoadingTimer();
   // Die Ladeanimation erscheint nur beim ersten Öffnen.
-  loading.value = !hasLoaded;
+  loading.value = !hasLoaded && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   open.value = true;
   if (loading.value) {
     loadingTimer = window.setTimeout(() => {
       loadingTimer = undefined;
       hasLoaded = true;
       if (open.value) loading.value = false;
-    }, 700);
+    }, 350);
   }
   await nextTick();
   if (open.value) closeButton.value?.focus({ preventScroll: true });
@@ -74,19 +73,32 @@ async function send(value = question.value) {
   busy.value = true;
   await scroll();
   try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: [...history.value.slice(-7), { role: "user", content: text }] }),
-      signal: AbortSignal.timeout(25000),
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok || typeof data.reply !== "string") throw new Error(data.error || "Der Dienst ist momentan nicht verfügbar.");
-    log.value.push({ role: "assistant", content: data.reply });
-    history.value.push({ role: "user", content: text }, { role: "assistant", content: data.reply.slice(0, MAX_HISTORY_REPLY) });
-    history.value = history.value.slice(-8);
+    const local = projectAnswer(text, t);
+    let answer = local;
+    if (!answer) {
+      const messages = chatMessages(history.value, text);
+      const request = (items) => fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: items }),
+        signal: AbortSignal.timeout(25000),
+      });
+      let response = await request(messages);
+      if ([400, 413].includes(response.status) && messages.length > 1) {
+        history.value = [];
+        response = await request(messages.slice(-1));
+      }
+      if (!response.ok) throw Object.assign(new Error(), {status: response.status});
+      const data = await response.json();
+      if (typeof data.reply !== "string" || !data.reply.trim()) throw new Error();
+      answer = data.reply.replace(/\*\*([^*]+)\*\*/g, "$1").trim();
+    }
+    log.value.push({ role: "assistant", content: answer, local: !!local });
+    history.value.push({ role: "user", content: text }, { role: "assistant", content: answer });
+    history.value = history.value.slice(-6);
   } catch (error) {
-    const message = error?.name === "TimeoutError" ? "Die Antwort dauert zu lange. Bitte versuche es erneut." : "Die KI ist gerade nicht erreichbar. Bitte versuche es später erneut.";
+    const message = chatError(error?.name === "TimeoutError" ? 408 : error.status);
+    question.value = text;
     log.value.push({ role: "error", content: message });
   } finally { busy.value = false; await scroll(); }
 }
@@ -146,7 +158,7 @@ async function send(value = question.value) {
                   <div class="efe-ai-msg assistant">{{ t("Hallo! 👋 Ich bin Efe AI. Frag mich etwas über Efe, seine Projekte oder Technologien.") }}</div>
                 </div>
                 <div v-for="(item, i) in log" :key="i" class="chat-message" :class="item.role">
-                  <span v-if="item.role === 'assistant'" class="chat-message-name">Efe AI</span>
+                  <span v-if="item.role === 'assistant'" class="chat-message-name">{{ item.local ? t("Aus der Projektdokumentation") : "Efe AI" }}</span>
                   <div class="efe-ai-msg" :class="item.role">{{ item.role === "error" ? t(item.content) : item.content }}</div>
                 </div>
                 <div v-if="busy" class="chat-message assistant">
