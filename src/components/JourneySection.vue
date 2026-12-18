@@ -1,5 +1,6 @@
 <script setup>
 import { t } from "../composables/useLocale.js";
+import CredentialLink from "./CredentialLink.vue";
 const journey = [
   {
     period: "10/2024 — HEUTE",
@@ -23,17 +24,20 @@ const journey = [
     period: "01/2026",
     organization: "IREB · ZERTIFIKAT",
     title: "CPRE Foundation Level",
+    credential: "cpre",
     description: "Certified Professional for Requirements Engineering.",
   },
   {
     period: "08/2023 — 07/2024",
     organization: "GIBB · BERN",
     title: "Technische Berufsmaturität",
+    credential: "bm",
   },
   {
     period: "08/2020 — 07/2024",
     organization: "TECHNISCHE FACHSCHULE BERN",
     title: "Informatiker EFZ",
+    credential: "efz",
     description: "Praktische Ausbildung in IT-Betrieb, Netzwerk, Entwicklung und ICT-Security sowie Leitung von Lernendengruppen.",
   },
 ];
@@ -50,7 +54,10 @@ const journey = [
         <time>{{ t(entry.period) }}</time>
         <div>
           <p class="meta">{{ t(entry.organization) }}</p>
-          <h3>{{ t(entry.title) }}</h3>
+          <h3>
+            <CredentialLink v-if="entry.credential" :credential="entry.credential" :label="entry.title" />
+            <template v-else>{{ t(entry.title) }}</template>
+          </h3>
           <p v-if="entry.description">{{ t(entry.description) }}</p>
         </div>
       </article>

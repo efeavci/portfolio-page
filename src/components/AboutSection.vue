@@ -1,5 +1,6 @@
 <script setup>
 import { t } from "../composables/useLocale.js";
+import CredentialLink from "./CredentialLink.vue";
 import profileImage from "../../assets/images/profile.webp";
 </script>
 
@@ -24,8 +25,10 @@ import profileImage from "../../assets/images/profile.webp";
           {{ t("Seit Oktober 2024 arbeite ich bei Keystone-SDA in Bern. Meine Aufgaben reichen vom Support für über 200 Mitarbeitende über System-, Netzwerk- und Client-Administration bis zur Entwicklung von Webanwendungen und KI-Lösungen. Nebenberuflich setze ich eigene Kundenprojekte um.") }}
         </p>
         <div class="about-chips">
-          <span>{{ t("Informatiker EFZ") }}</span><span>{{ t("BSc Digital Business & AI (laufend)") }}</span
-          ><span>IREB CPRE Foundation Level</span>
+          <CredentialLink credential="efz" label="Informatiker EFZ" />
+          <CredentialLink credential="bm" label="Technische Berufsmaturität" />
+          <span>{{ t("BSc Digital Business & AI (laufend)") }}</span>
+          <CredentialLink credential="cpre" label="IREB CPRE Foundation Level" />
           <span>DE · EN · FR · IT · TR</span>
         </div>
       </div>
@@ -34,6 +37,18 @@ import profileImage from "../../assets/images/profile.webp";
 </template>
 
 <style scoped>
+.about-chips :deep(.credential-link) {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--soft);
+}
+.about-chips :deep(.credential-link:hover) {
+  color: var(--blue);
+  border-color: var(--blue);
+}
 .about-photo {
   aspect-ratio: 3 / 4;
   min-height: 0;

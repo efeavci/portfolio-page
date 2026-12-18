@@ -2,6 +2,7 @@
 import { localeError, restoreLocale, t } from "./composables/useLocale.js";
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import HeroSection from "./components/HeroSection.vue";
+import CredentialLink from "./components/CredentialLink.vue";
 import ProjectsSection from "./components/ProjectsSection.vue";
 import FocusSection from "./components/FocusSection.vue";
 import AboutSection from "./components/AboutSection.vue";
@@ -114,7 +115,7 @@ onBeforeUnmount(() => {
     <HeroSection />
 
     <section class="stats">
-      <div><small>{{ t("Ausbildung") }}</small><strong>{{ t("EFZ") }}</strong></div>
+      <div><small>{{ t("Ausbildung") }}</small><strong><CredentialLink credential="efz" label="EFZ" /></strong></div>
       <div><small>{{ t("Studium · laufend") }}</small><strong>BSc</strong></div>
       <div><small>{{ t("Menschen im IT-Support betreut") }}</small><strong>{{ t("Über 200") }}</strong></div>
       <div><small>{{ t("IT seit") }}</small><strong>2020</strong></div>
