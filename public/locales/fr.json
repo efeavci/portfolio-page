@@ -378,7 +378,6 @@
   "3CX SBC installieren und mit der 3CX in der Cloud verbinden": "Installer 3CX SBC et le relier au 3CX dans le cloud",
   "Die IP-Telefone der Standorte sind über die SBCs an die 3CX in der Cloud angebunden. Das Setup ist einheitlich und lässt sich für weitere Standorte wiederholen.": "Les téléphones IP des sites sont reliés au 3CX dans le cloud via les SBC. L’installation est uniforme et peut être reproduite pour d’autres sites.",
   "Logo von Ollama": "Logo d’Ollama",
-  "Raspberry Pi mit 3CX SBC, über einen Tunnel mit der 3CX in der Cloud verbunden": "Raspberry Pi avec 3CX SBC, relié par un tunnel au 3CX dans le cloud",
   "Nachweise": "Justificatifs",
   "Nachweis schliessen": "Fermer le justificatif",
   "Nachweis ansehen": "Voir le justificatif",
@@ -393,5 +392,6 @@
   "GIBB Bern · Kanton Bern · 05.07.2024": "GIBB Berne · Canton de Berne · 05.07.2024",
   "Fähigkeitszeugnis Informatiker EFZ, personenbezogene Angaben geschwärzt": "Certificat fédéral de capacité informaticien CFC, données personnelles masquées",
   "Berufsmaturitätszeugnis, personenbezogene Angaben geschwärzt": "Certificat de maturité professionnelle, données personnelles masquées",
-  "Zertifikat IREB CPRE Foundation Level, personenbezogene Angaben geschwärzt": "Certificat IREB CPRE Foundation Level, données personnelles masquées"
+  "Zertifikat IREB CPRE Foundation Level, personenbezogene Angaben geschwärzt": "Certificat IREB CPRE Foundation Level, données personnelles masquées",
+  "Logos von Raspberry Pi und 3CX": "Logos de Raspberry Pi et de 3CX"
 }
