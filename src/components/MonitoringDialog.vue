@@ -103,6 +103,9 @@ defineExpose({ open });
           <p v-if="i === 0" class="story-note">
             {{ t("Internes Tool – keine öffentliche Demo") }}
           </p>
+          <p v-if="i === 0" class="story-note">
+            {{ t("Vertrauliche Angaben wurden in den Screenshots verdeckt.") }}
+          </p>
 
         </div>
 
