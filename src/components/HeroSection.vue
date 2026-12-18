@@ -12,7 +12,7 @@ const resolved = ref(Array.from(letters, () => true));
 const scrambled = ref([]);
 const animating = ref(false);
 const symbols = "0123456789abcdef#%\\/!@$&*+=?<>[]{}|~_-^:;";
-const duration = 3000;
+const duration = 1800;
 const revealDuration = 220;
 let animationFrame = 0;
 

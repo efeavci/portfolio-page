@@ -158,6 +158,10 @@ html:has(dialog.project-dialog[open]) { overflow: hidden; }
 .dialog-bar > * { min-width: 0; }
 .dialog-bar button, .arrow { flex-shrink: 0; min-width: 44px; min-height: 44px; }
 .chapter-nav { min-width: 0; mask-image: none; }
+/* Auf schmalen Bildschirmen zeigt ein Verlauf rechts, dass weitere Kapitel folgen. */
+@media (max-width: 800px) {
+  .chapter-nav { mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); padding-right: 40px; }
+}
 .chapter-nav button { min-height: 44px; }
 .doc-scroll { min-width: 0; }
 .screen-preview figcaption, .shot figcaption, .lightbox-figure figcaption { flex-wrap: wrap; }

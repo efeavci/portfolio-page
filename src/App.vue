@@ -77,7 +77,7 @@ onBeforeUnmount(() => {
       </nav>
 
       <div class="header-actions">
-        <a class="header-contact" href="mailto:efe.avci037@gmail.com">{{ t("Kontakt") }}</a>
+        <a class="header-contact" href="#contact">{{ t("Kontakt") }}</a>
         <LanguagePicker :mobile-menu-open="menuOpen" @open="closeMenu" />
         <button
           class="theme-toggle"
@@ -115,7 +115,7 @@ onBeforeUnmount(() => {
     <HeroSection />
 
     <section class="stats">
-      <div><small>{{ t("Ausbildung") }}</small><strong><CredentialLink credential="efz" label="EFZ" /></strong></div>
+      <div><small>{{ t("Ausbildung") }}</small><strong><CredentialLink credential="efz" label="EFZ" variant="inline" /></strong></div>
       <div><small>{{ t("Studium · laufend") }}</small><strong>BSc</strong></div>
       <div><small>{{ t("Menschen im IT-Support betreut") }}</small><strong>{{ t("Über 200") }}</strong></div>
       <div><small>{{ t("IT seit") }}</small><strong>2020</strong></div>
