@@ -34,7 +34,6 @@
   "Projekt ansehen →": "View project →",
   "Titelbild des Keystone SDA Monitoring Dashboards": "Cover of the Keystone SDA monitoring dashboard",
   "DATENANALYSE · DASHBOARD": "DATA ANALYTICS · DASHBOARD",
-  "Hot Chilli Pepper – Restaurant-Website": "Hot Chilli Pepper – restaurant website",
   "WEBSITE · GASTRONOMIE": "WEBSITE · HOSPITALITY",
   "Projektansicht schliessen": "Close project details",
   "EcoCharge-Kapitel": "EcoCharge chapters",
@@ -208,7 +207,6 @@
   "SMART CHARGING · PWA": "SMART CHARGING · PWA",
   "Live Demo ↗": "Live demo ↗",
   "Live-Demo ↗": "Live demo ↗",
-  "RESTAURANT · OSTERMUNDIGEN": "RESTAURANT · OSTERMUNDIGEN",
   "Light Mode": "Light mode",
   "Dark Mode": "Dark mode",
   "Sprache wählen": "Choose language",
@@ -262,7 +260,6 @@
   "IT-Spezialist": "IT Specialist",
   "Menschen im IT-Support betreut": "People supported through IT",
   "Über 200": "Over 200",
-  "Bei Keystone-SDA betreue ich IT-Infrastrukturen, unterstütze Mitarbeitende und entwickle interne Anwendungen sowie KI-Automatisierungen. Parallel studiere ich Digital Business & Artificial Intelligence an der BFH.": "At Keystone-SDA, I maintain IT infrastructure, support employees and develop internal applications and AI automation. Alongside my work, I study Digital Business & Artificial Intelligence at BFH.",
   "Ich bin ausgebildeter Informatiker EFZ mit technischer Berufsmaturität und studiere seit September 2024 Digital Business & Artificial Intelligence an der Berner Fachhochschule. Mich interessiert besonders, wie IT, Datenanalyse und Geschäftsprozesse zusammenwirken.": "I am a qualified IT professional (Swiss Federal VET Diploma) with a technical vocational baccalaureate and have been studying Digital Business & Artificial Intelligence at Bern University of Applied Sciences since September 2024. I am particularly interested in how IT, data analytics and business processes work together.",
   "Seit Oktober 2024 arbeite ich bei Keystone-SDA in Bern. Meine Aufgaben reichen vom Support für über 200 Mitarbeitende über System-, Netzwerk- und Client-Administration bis zur Entwicklung von Webanwendungen und KI-Lösungen. Nebenberuflich setze ich eigene Kundenprojekte um.": "Since October 2024, I have worked at Keystone-SDA in Bern. My responsibilities range from supporting over 200 employees and administering systems, networks and clients to developing web applications and AI solutions. I also carry out client projects alongside my employment.",
   "First- und Second-Level-Support für über 200 Mitarbeitende, punktuell Third-Level-Support, Betreuung der IT-Infrastruktur und des gesamten Arbeitsplatz-Lebenszyklus.": "First- and second-level support for over 200 employees, occasional third-level support, IT infrastructure management and the entire workstation lifecycle.",
@@ -307,8 +304,6 @@
   "Vertrauliche Angaben wurden in den Screenshots verdeckt.": "Confidential information has been redacted in the screenshots.",
   "Nachrichten werden zur Beantwortung an Cloudflare Workers AI übermittelt. KI kann Fehler machen – bitte keine persönlichen oder vertraulichen Daten eingeben.": "Messages are sent to Cloudflare Workers AI to generate a reply. AI can make mistakes – please do not enter personal or confidential data.",
   "Kapitel": "Chapters",
-  "KI-Sprachassistent: Spracherkennung, Sprachmodell und Sprachausgabe": "AI voice assistant: speech recognition, language model and speech output",
-  "KI · AUTOMATISIERUNG": "AI · AUTOMATION",
   "KI · AUTOMATISIERUNG · 3CX": "AI · AUTOMATION · 3CX",
   "KI & Automatisierung": "AI & Automation",
   "Eigenständig umgesetzte KI-Lösungen bei Keystone-SDA: ein Sprachassistent in der 3CX-Telefonanlage, ein Assistent im Intranet und automatisierte Support- und HR-Abläufe.": "AI solutions I built independently at Keystone-SDA: a voice assistant in the 3CX phone system, an intranet assistant and automated support and HR workflows.",
@@ -384,5 +379,7 @@
   "Keystone-SDA · Internes Projekt – keine öffentliche Demo": "Keystone-SDA · Internal project – no public demo",
   "VOIP · NETZWERK · SYSTEMTECHNIK": "VOIP · NETWORK · SYSTEMS ENGINEERING",
   "Keystone-SDA · Infrastrukturprojekt – keine öffentliche Demo": "Keystone-SDA · Infrastructure project – no public demo",
-  "Zertifikat ansehen": "View certificate"
+  "Zertifikat ansehen": "View certificate",
+  "Ich betreue IT-Infrastrukturen, unterstütze Mitarbeitende und entwickle interne Anwendungen sowie KI-Automatisierungen. Parallel studiere ich Digital Business & Artificial Intelligence an der BFH.": "I maintain IT infrastructure, support employees and develop internal applications and AI automation. Alongside my work, I study Digital Business & Artificial Intelligence at BFH.",
+  "Logos von Ollama und ElevenLabs": "Ollama and ElevenLabs logos"
 }

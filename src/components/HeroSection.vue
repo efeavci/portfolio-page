@@ -105,7 +105,7 @@ onBeforeUnmount(() => {
       </div>
       <div class="hero-intro">
         <p class="hero-text">
-          {{ t("Bei Keystone-SDA betreue ich IT-Infrastrukturen, unterstütze Mitarbeitende und entwickle interne Anwendungen sowie KI-Automatisierungen. Parallel studiere ich Digital Business & Artificial Intelligence an der BFH.") }}
+          {{ t("Ich betreue IT-Infrastrukturen, unterstütze Mitarbeitende und entwickle interne Anwendungen sowie KI-Automatisierungen. Parallel studiere ich Digital Business & Artificial Intelligence an der BFH.") }}
         </p>
         <div class="hero-actions">
           <a class="button primary" href="#work">

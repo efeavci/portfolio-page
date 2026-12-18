@@ -34,7 +34,6 @@
   "Projekt ansehen →": "Voir le projet →",
   "Titelbild des Keystone SDA Monitoring Dashboards": "Image de couverture du tableau de bord Keystone SDA Monitoring",
   "DATENANALYSE · DASHBOARD": "ANALYSE DE DONNÉES · TABLEAU DE BORD",
-  "Hot Chilli Pepper – Restaurant-Website": "Hot Chilli Pepper – site web de restaurant",
   "WEBSITE · GASTRONOMIE": "SITE WEB · RESTAURATION",
   "Projektansicht schliessen": "Fermer les détails du projet",
   "EcoCharge-Kapitel": "Chapitres EcoCharge",
@@ -208,7 +207,6 @@
   "SMART CHARGING · PWA": "RECHARGE INTELLIGENTE · PWA",
   "Live Demo ↗": "Démo en ligne ↗",
   "Live-Demo ↗": "Démo en ligne ↗",
-  "RESTAURANT · OSTERMUNDIGEN": "RESTAURANT · OSTERMUNDIGEN",
   "Light Mode": "Mode clair",
   "Dark Mode": "Mode sombre",
   "Sprache wählen": "Choisir la langue",
@@ -262,7 +260,6 @@
   "IT-Spezialist": "Spécialiste informatique",
   "Menschen im IT-Support betreut": "Personnes accompagnées en support informatique",
   "Über 200": "Plus de 200",
-  "Bei Keystone-SDA betreue ich IT-Infrastrukturen, unterstütze Mitarbeitende und entwickle interne Anwendungen sowie KI-Automatisierungen. Parallel studiere ich Digital Business & Artificial Intelligence an der BFH.": "Chez Keystone-SDA, je gère des infrastructures informatiques, accompagne les collaborateurs et développe des applications internes ainsi que des automatisations basées sur l’IA. En parallèle, j’étudie Digital Business & Artificial Intelligence à la BFH.",
   "Ich bin ausgebildeter Informatiker EFZ mit technischer Berufsmaturität und studiere seit September 2024 Digital Business & Artificial Intelligence an der Berner Fachhochschule. Mich interessiert besonders, wie IT, Datenanalyse und Geschäftsprozesse zusammenwirken.": "Je suis informaticien CFC, titulaire d’une maturité professionnelle technique, et j’étudie Digital Business & Artificial Intelligence à la Haute école spécialisée bernoise depuis septembre 2024. Je m’intéresse particulièrement aux liens entre informatique, analyse des données et processus métier.",
   "Seit Oktober 2024 arbeite ich bei Keystone-SDA in Bern. Meine Aufgaben reichen vom Support für über 200 Mitarbeitende über System-, Netzwerk- und Client-Administration bis zur Entwicklung von Webanwendungen und KI-Lösungen. Nebenberuflich setze ich eigene Kundenprojekte um.": "Depuis octobre 2024, je travaille chez Keystone-SDA à Berne. Mes activités vont du support de plus de 200 collaborateurs à l’administration des systèmes, des réseaux et des postes clients, ainsi qu’au développement d’applications web et de solutions d’IA. Je réalise aussi des projets pour mes propres clients en parallèle.",
   "First- und Second-Level-Support für über 200 Mitarbeitende, punktuell Third-Level-Support, Betreuung der IT-Infrastruktur und des gesamten Arbeitsplatz-Lebenszyklus.": "Support de premier et deuxième niveaux pour plus de 200 collaborateurs, interventions ponctuelles de troisième niveau, gestion de l’infrastructure informatique et du cycle de vie des postes de travail.",
@@ -307,8 +304,6 @@
   "Vertrauliche Angaben wurden in den Screenshots verdeckt.": "Les informations confidentielles ont été masquées dans les captures d’écran.",
   "Nachrichten werden zur Beantwortung an Cloudflare Workers AI übermittelt. KI kann Fehler machen – bitte keine persönlichen oder vertraulichen Daten eingeben.": "Les messages sont transmis à Cloudflare Workers AI pour générer une réponse. L’IA peut se tromper – merci de ne pas saisir de données personnelles ou confidentielles.",
   "Kapitel": "Chapitres",
-  "KI-Sprachassistent: Spracherkennung, Sprachmodell und Sprachausgabe": "Assistant vocal IA : reconnaissance vocale, modèle de langage et synthèse vocale",
-  "KI · AUTOMATISIERUNG": "IA · AUTOMATISATION",
   "KI · AUTOMATISIERUNG · 3CX": "IA · AUTOMATISATION · 3CX",
   "KI & Automatisierung": "IA & automatisation",
   "Eigenständig umgesetzte KI-Lösungen bei Keystone-SDA: ein Sprachassistent in der 3CX-Telefonanlage, ein Assistent im Intranet und automatisierte Support- und HR-Abläufe.": "Solutions d’IA réalisées en autonomie chez Keystone-SDA : un assistant vocal dans le central téléphonique 3CX, un assistant sur l’intranet et des processus support et RH automatisés.",
@@ -384,5 +379,7 @@
   "Keystone-SDA · Internes Projekt – keine öffentliche Demo": "Keystone-SDA · Projet interne – pas de démo publique",
   "VOIP · NETZWERK · SYSTEMTECHNIK": "VOIP · RÉSEAU · TECHNIQUE SYSTÈME",
   "Keystone-SDA · Infrastrukturprojekt – keine öffentliche Demo": "Keystone-SDA · Projet d’infrastructure – pas de démo publique",
-  "Zertifikat ansehen": "Voir le certificat"
+  "Zertifikat ansehen": "Voir le certificat",
+  "Ich betreue IT-Infrastrukturen, unterstütze Mitarbeitende und entwickle interne Anwendungen sowie KI-Automatisierungen. Parallel studiere ich Digital Business & Artificial Intelligence an der BFH.": "Je gère des infrastructures informatiques, accompagne les collaborateurs et développe des applications internes ainsi que des automatisations basées sur l’IA. En parallèle, j’étudie Digital Business & Artificial Intelligence à la BFH.",
+  "Logos von Ollama und ElevenLabs": "Logos d’Ollama et d’ElevenLabs"
 }
