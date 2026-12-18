@@ -32,3 +32,37 @@ npm run preview  # gebauten Stand ansehen
   API-Schlüssel. Bei Ladefehlern bleibt die bisherige Sprache erhalten.
 - Die Website startet immer im Dark Mode. Der Light Mode lässt sich im Header
   für den aktuellen Seitenaufruf aktivieren.
+
+## Technische Umsetzung
+
+**Architektur**
+- Vue 3 (Composition API) mit Vite; eine Single-File-Component pro Abschnitt
+- Wiederverwendbare Logik in Composables: `useLocale` (Übersetzungen), `useProjectDialog` (Öffnen/Schliessen, Fokus-Rückgabe, Deep Links), `useChapterNav` (Kapitelnavigation beim Scrollen)
+- Projektinhalte getrennt vom Markup in `src/data/`; `CaseStudyDialog.vue` stellt textbasierte Projektdokumentationen aus diesen Daten dar
+
+**Mehrsprachigkeit (DE/EN/FR/IT)**
+- Übersetzungen werden bei Bedarf per Fetch-API aus `public/locales/*.json` geladen
+- In-Memory-Cache (`Map`), Timeout per `AbortSignal`, Validierung der JSON-Antwort, Fehlermeldung ohne Sprachverlust
+- Gewählte Sprache wird in `localStorage` gespeichert, `<html lang>` wird angepasst
+
+**Efe AI (KI-Chat)**
+- Eigenes Backend als Cloudflare Worker (`worker/efe-ai`) mit Workers AI – kein API-Schlüssel im Browser
+- Origin-Prüfung (CORS), Validierung von Rollen, Anzahl und Länge der Nachrichten, Begrenzung der Request-Grösse
+- Globales Rate-Limit über eine Cloudflare-Rate-Limiting-Bindung
+- Begrenzter Gesprächsverlauf, Timeout und Fehlerbehandlung ohne interne Details für Besucher
+- Hinweis im Chat, dass Nachrichten an Cloudflare Workers AI übermittelt werden
+
+**Barrierefreiheit & UX**
+- Native `<dialog>`-Elemente mit Escape, Klick auf den Hintergrund und Fokus-Rückgabe
+- Skip-Link, sichtbarer Tastaturfokus, tastaturbedienbare Sprachauswahl
+- `prefers-reduced-motion` für alle Animationen; Light- und Dark-Mode
+
+**Responsivität**
+- CSS Grid (inkl. Subgrid für gleich hohe Projektkarten) und Flexbox
+- `clamp()` für Typografie, Media Queries für Desktop, Tablet und Smartphone (auch Querformat), `dvh` und Safe-Area-Abstände
+
+**Deployment**
+- GitHub Actions baut die Seite bei jedem Push auf `main` und veröffentlicht sie auf GitHub Pages
+
+**Nachweise**
+- Zertifikate als geschwärzte PDF-Kopien in `public/certificates/`
