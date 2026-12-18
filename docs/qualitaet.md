@@ -19,7 +19,7 @@ Die erste vollständige CI-Prüfung dieser Erweiterung bestand [alle 29 damalige
 
 Der Layout-Test kombiniert Deutsch, Englisch, Französisch und Italienisch mit 320 × 568, 360 × 740, 390 × 844, 667 × 375, 768 × 1024, 1024 × 768, 1120 × 760, 1121 × 760, 1280 × 720 und 1920 × 1080 Pixeln. Damit sind 40 Kombinationen abgedeckt. Die benachbarten Breiten 1120 und 1121 prüfen den Wechsel von zwei auf drei Projektspalten.
 
-Zwei zusätzliche Tests prüfen die Bedienung. Bei 320, 667 und 1440 Pixeln wechselt der KI-Button zwischen Einleitung und Kopfzeile. Escape gibt ihm den Fokus zurück. In EcoCharge wählt der Test das zweite Bild, stellt die Browseruhr um 20 Sekunden vor und prüft, dass die Auswahl bestehen bleibt.
+Zwei zusätzliche Tests prüfen die Bedienung. Bei 320, 667 und 1440 Pixeln wechselt der KI-Button zwischen Einleitung und Kopfzeile. Escape gibt ihm den Fokus zurück. In EcoCharge wählt der Test das zweite Bild, stellt die Browseruhr um 20 Sekunden vor und prüft, dass die Auswahl bestehen bleibt. Er prüft beide Pfeile am Anfang und Ende der Galerie sowie den Bildwechsel in Monitoring und in der vergrösserten Ansicht.
 
 Die Tests vergleichen die Dokumentbreite mit dem sichtbaren Bereich. Sie kontrollieren ausserdem die Position des Chatbuttons, die Grenzen der SBC-Grafik sowie die Breite der Projekttexte, Nachweis-Buttons und Navigation. Ein menschlicher Blick bleibt für Bildwirkung und Lesefluss wichtig.
 

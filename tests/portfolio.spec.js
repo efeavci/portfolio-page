@@ -256,7 +256,23 @@ test("Galleries keep the chosen picture until another is selected", async ({ pag
   await expect(second).toHaveAttribute("aria-current", "true");
   await page.clock.fastForward(20000);
   await expect(second).toHaveAttribute("aria-current", "true");
-  await expect(dialog.locator(".arrow")).toHaveCount(0);
+  const controls = dialog.locator(".gallery-picker").first();
+  await controls.getByRole("button", { name: "Nächstes Bild" }).click();
+  await expect(picker.locator("button").first()).toHaveAttribute("aria-current", "true");
+  await controls.getByRole("button", { name: "Vorheriges Bild" }).click();
+  await expect(second).toHaveAttribute("aria-current", "true");
   await picker.getByRole("button").first().click();
   await expect(second).not.toHaveAttribute("aria-current", "true");
+
+  await page.goto("./#monitoring-details");
+  const shot = page.locator(".shot").filter({ has: page.locator(".gallery-picker") }).first();
+  const image = shot.locator("img");
+  const original = await image.getAttribute("src");
+  await shot.getByRole("button", { name: "Nächstes Bild" }).click();
+  await expect(image).toHaveCount(1);
+  await expect(image).not.toHaveAttribute("src", original);
+  await shot.locator(".shot-stage").click();
+  const zoom = page.locator(".lightbox[open]");
+  await zoom.getByRole("button", { name: "Vorheriges Bild" }).click();
+  await expect(zoom.locator("img")).toHaveAttribute("src", original);
 });
