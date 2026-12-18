@@ -1,37 +1,28 @@
 <script setup>
 import { t } from "../composables/useLocale.js";
-import { onBeforeUnmount, ref } from "vue";
+import { ref } from "vue";
 import { ecochargeScreens as screens, ecochargeTools } from "../data/ecocharge.js";
-import { prefersReducedMotion, useProjectDialog } from "../composables/useProjectDialog.js";
+import { useProjectDialog } from "../composables/useProjectDialog.js";
 import { useChapterNav } from "../composables/useChapterNav.js";
 
 const active = ref(0);
 const slide = ref(0);
-let timer;
-let manual = false;
 
-function stopTimer() {
-  clearInterval(timer);
-}
-
+// Bilder wechseln nur auf Wunsch der Besucher, nie automatisch.
 function selectScreen(index) {
-  stopTimer();
   active.value = index;
   slide.value = 0;
-  const count = screens[index].images.length;
-  if (count > 1 && !manual && !prefersReducedMotion()) {
-    timer = setInterval(() => {
-      slide.value = (slide.value + 1) % count;
-    }, 3000);
-  }
 }
 
 function step(index, direction) {
   if (active.value !== index) selectScreen(index);
-  manual = true;
-  stopTimer();
   const count = screens[index].images.length;
   slide.value = (slide.value + direction + count) % count;
+}
+
+function show(index, image) {
+  if (active.value !== index) selectScreen(index);
+  slide.value = image;
 }
 
 const shownSlide = (index) => (active.value === index ? slide.value : 0);
@@ -39,14 +30,11 @@ const shownSlide = (index) => (active.value === index ? slide.value : 0);
 const { dialog, open, close, handleClosed } = useProjectDialog({
   hash: "ecocharge-details",
   onOpen() {
-    manual = false;
     selectScreen(0);
   },
-  onClosed: stopTimer,
 });
 const { scroller, nav, jump, sync } = useChapterNav(active, selectScreen);
 
-onBeforeUnmount(stopTimer);
 defineExpose({ open });
 </script>
 
@@ -126,9 +114,22 @@ defineExpose({ open });
           </div>
           <figcaption v-if="screen.images.length > 1">
             <div class="gallery-controls">
-              <button class="arrow" type="button" :aria-label='t("Vorheriges Bild")' @click="step(i, -1)">‹</button>
-              <span>{{ shownSlide(i) + 1 }} / {{ screen.images.length }}</span>
-              <button class="arrow" type="button" :aria-label='t("Nächstes Bild")' @click="step(i, 1)">›</button>
+              <button class="arrow" type="button" :aria-label='t("Vorheriges Bild")' @click="step(i, -1)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5" /></svg>
+              </button>
+              <div class="gallery-dots">
+                <button
+                  v-for="(image, n) in screen.images"
+                  :key="n"
+                  type="button"
+                  :aria-label='t("Bild") + " " + (n + 1)'
+                  :aria-current="shownSlide(i) === n ? 'true' : undefined"
+                  @click="show(i, n)"
+                ></button>
+              </div>
+              <button class="arrow" type="button" :aria-label='t("Nächstes Bild")' @click="step(i, 1)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
+              </button>
             </div>
           </figcaption>
         </figure>
