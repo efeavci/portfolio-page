@@ -3,9 +3,9 @@ export const sbcChapters = [
   {
     short: "Ausgangslage",
     title: "Ausgangslage",
-    lead: "Keystone-SDA telefoniert über eine zentrale 3CX-Telefonanlage. Die IP-Telefone an den Standorten müssen zuverlässig und sicher mit dieser Anlage verbunden sein – ohne für jedes Telefon eigene Portfreigaben einzurichten.",
+    lead: "Die 3CX-Telefonanlage von Keystone-SDA wurde in die Cloud migriert. Die IP-Telefone an den Standorten müssen zuverlässig und sicher mit der Anlage in der Cloud verbunden sein – ohne für jedes Telefon eigene Portfreigaben einzurichten.",
     points: [
-      "Mehrere Standorte, eine zentrale Telefonanlage",
+      "Mehrere Standorte, eine Telefonanlage in der Cloud",
       "IP-Telefone hinter der Firewall des jeweiligen Standorts",
       "Ohne SBC drohen typische VoIP-Probleme wie fehlende Registrierung oder einseitiger Ton",
     ],
@@ -13,7 +13,7 @@ export const sbcChapters = [
   {
     short: "Lösung",
     title: "Lösung: 3CX SBC auf Raspberry Pi",
-    lead: "An jedem Standort läuft ein 3CX Session Border Controller (SBC) auf einem Raspberry Pi. Er bündelt die Verbindungen der Telefone vor Ort und leitet sie über einen einzigen Tunnel zur zentralen 3CX weiter.",
+    lead: "An jedem Standort läuft ein 3CX Session Border Controller (SBC) auf einem Raspberry Pi. Er bündelt die Verbindungen der Telefone vor Ort und leitet sie über einen einzigen Tunnel zur 3CX in der Cloud weiter.",
     points: [
       "Raspberry Pi als kompakte, stromsparende und günstige Hardware",
       "Ein Tunnel pro Standort statt Freigaben für jedes einzelne Telefon",
@@ -27,7 +27,7 @@ export const sbcChapters = [
     lead: "Ich habe die SBCs selbst aufgesetzt, konfiguriert und vor Ort in Betrieb genommen.",
     points: [
       "Raspberry Pi mit Linux (Raspberry Pi OS) vorbereiten und aktualisieren",
-      "3CX SBC installieren und mit der Telefonanlage verbinden",
+      "3CX SBC installieren und mit der 3CX in der Cloud verbinden",
       "Netzwerkanbindung im lokalen Netz des Standorts einrichten",
       "Telefone dem SBC zuordnen, Inbetriebnahme vor Ort und Funktionstests mit echten Anrufen",
     ],
@@ -46,7 +46,7 @@ export const sbcChapters = [
   {
     short: "Ergebnis",
     title: "Ergebnis & Learnings",
-    lead: "Die IP-Telefone der Standorte sind über die SBCs an die zentrale 3CX angebunden. Das Setup ist einheitlich und lässt sich für weitere Standorte wiederholen.",
+    lead: "Die IP-Telefone der Standorte sind über die SBCs an die 3CX in der Cloud angebunden. Das Setup ist einheitlich und lässt sich für weitere Standorte wiederholen.",
     points: [
       "Praktische Erfahrung mit SIP, VoIP und NAT",
       "Linux-Administration auf kleiner Hardware",
