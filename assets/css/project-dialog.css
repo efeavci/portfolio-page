@@ -185,7 +185,6 @@ html:has(dialog.project-dialog[open]) { overflow: hidden; }
   border-color: var(--border);
   box-shadow: var(--light-shadow-raised);
 }
-:root[data-theme="light"] .hotchilli-dialog { --doc-accent: #85591e; }
 :root[data-theme="light"] .project-dialog::backdrop { background: rgb(25 35 45 / 50%); }
 :root[data-theme="light"] .project-dialog :focus-visible { outline-color: var(--doc-accent); }
 :root[data-theme="light"] :is(.dialog-bar, .chapter-nav) {

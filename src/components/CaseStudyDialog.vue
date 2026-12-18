@@ -16,8 +16,6 @@ const props = defineProps({
   link: { type: Object, default: null },
   tools: { type: Array, default: () => [] },
   chapters: { type: Array, required: true },
-  accent: { type: String, default: "#99d6ac" },
-  lightAccent: { type: String, default: "#245c43" },
 });
 
 const current = ref(0);
@@ -34,7 +32,6 @@ defineExpose({ open });
     ref="dialog"
     :id="dialogId"
     class="project-dialog case-study-dialog"
-    :style="{ '--case-accent': accent, '--case-accent-light': lightAccent }"
     :aria-labelledby="`${dialogId}-title`"
     @close="handleClosed"
     @cancel.prevent="close"
@@ -85,12 +82,9 @@ defineExpose({ open });
 </template>
 
 <style scoped>
-.case-study-dialog :is(.case-label, .chapter-number) { color: var(--case-accent); }
-.case-study-dialog .story-points li::before { background: var(--case-accent); }
+/* Gleiche, ruhige Farbgebung wie die übrigen Projektdokumentationen. */
 .case-study-dialog .story-copy > .story-note + .story-note { margin-top: 4px; }
-.case-live { display: inline-flex; margin-top: 18px; color: var(--case-accent); font-weight: 650; }
+.case-live { display: inline-flex; margin-top: 18px; color: #a6d9b7; font-weight: 650; }
 .case-live:hover { text-decoration: underline; }
-:global([data-theme="light"] .case-study-dialog) { --doc-accent: var(--case-accent-light); }
-:global([data-theme="light"] .case-study-dialog :is(.case-label, .chapter-number, .case-live)) { color: var(--case-accent-light); }
-:global([data-theme="light"] .case-study-dialog .story-points li::before) { background: var(--case-accent-light); }
+:global([data-theme="light"] .case-study-dialog .case-live) { color: var(--doc-accent); }
 </style>
