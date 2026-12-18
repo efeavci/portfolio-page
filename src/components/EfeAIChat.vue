@@ -1,12 +1,35 @@
 <script setup>
 import { chatMessages, projectAnswer, chatError } from "../composables/chat.js";
 import { t } from "../composables/useLocale.js";
-import { ref, nextTick, onMounted, onBeforeUnmount } from "vue";
+import ChatAnswer from "./ChatAnswer.vue";
+import { computed, ref, nextTick, onMounted, onBeforeUnmount } from "vue";
 const endpoint = import.meta.env.VITE_EFE_AI_API_URL || "";
 const open = ref(false);
 const loading = ref(false);
 const launcher = ref(null);
 const closeButton = ref(null);
+const docked = ref(false);
+function updateDock() {
+  const entry = document.getElementById("ai-entry");
+  if (!entry) return;
+  const bottom = entry.getBoundingClientRect().bottom;
+  const next = bottom < 65;
+  const opacity = Math.max(0, Math.min(1, (bottom - 64) / 48));
+  entry.style.setProperty("--entry-opacity", String(opacity));
+  if (next === docked.value) return;
+  const focused = document.activeElement === launcher.value;
+  docked.value = next;
+  if (focused) nextTick(() => launcher.value?.focus({ preventScroll: true }));
+}
+onMounted(() => {
+  updateDock();
+  window.addEventListener("scroll", updateDock, { passive: true });
+  window.addEventListener("resize", updateDock);
+});
+onBeforeUnmount(() => {
+  window.removeEventListener("scroll", updateDock);
+  window.removeEventListener("resize", updateDock);
+});
 let loadingTimer;
 let hasLoaded = false;
 const busy = ref(false);
@@ -15,12 +38,33 @@ const log = ref([]);
 const history = ref([]);
 const scroller = ref(null);
 const examples = ["Welche Projekte hat Efe entwickelt?", "Welche Technologien kennt Efe?", "Was ist EcoCharge?"];
+const followUp = computed(() => {
+  const last = log.value.at(-1);
+  if (last?.role !== "assistant") return "";
+  if (/raspberry|sbc/i.test(last.content)) return "Wie funktioniert der Sprachassistent?";
+  if (/whisper|ollama|elevenlabs/i.test(last.content)) return "Was wurde beim Onboarding automatisiert?";
+  if (/ecocharge|monitoring|hot chilli/i.test(last.content)) return "Welche Projekte sind öffentlich?";
+  return examples[0];
+});
+let pending;
+function cancel() {
+  pending?.abort();
+}
+function clearChat() {
+  cancel();
+  question.value = "";
+  log.value = [];
+  history.value = [];
+}
 async function scroll(behavior = "smooth") {
   await nextTick();
   if (!scroller.value) return;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  scroller.value.scrollTo({
-    top: scroller.value.scrollHeight,
+  const box = scroller.value;
+  const latest = [...box.querySelectorAll(".chat-message")].at(-1);
+  const start = latest ? latest.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 8 : box.scrollHeight;
+  box.scrollTo({
+    top: log.value.length && !busy.value ? start : box.scrollHeight,
     behavior: reducedMotion ? "auto" : behavior,
   });
 }
@@ -36,7 +80,6 @@ async function openChat() {
   // Die Ladeanimation erscheint nur beim ersten Öffnen.
   loading.value = !hasLoaded && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   open.value = true;
-  lift.value = 0;
   if (loading.value) {
     loadingTimer = window.setTimeout(() => {
       loadingTimer = undefined;
@@ -53,7 +96,6 @@ function closeChat() {
   if (!open.value) return;
   clearLoadingTimer();
   open.value = false;
-  scheduleLift();
   nextTick(() => launcher.value?.focus({ preventScroll: true }));
 }
 
@@ -66,50 +108,16 @@ function afterStageEnter() {
   if (!loading.value) void scroll("auto");
 }
 
-// Der Button weicht nach oben aus, wenn er gerade über einem Link oder Button der Seite liegt.
-const lift = ref(0);
-let liftFrame = 0;
-function updateLift() {
-  liftFrame = 0;
-  const button = launcher.value;
-  if (!button || open.value) { lift.value = 0; return; }
-  const own = button.getBoundingClientRect();
-  const top0 = own.top + lift.value;
-  const bottom0 = own.bottom + lift.value;
-  const targets = [...document.querySelectorAll("main a, main button, footer a, footer button")]
-    .map((el) => el.getBoundingClientRect())
-    .filter((r) => r.width && r.height && r.left < own.right + 4 && r.right > own.left - 4);
-  // So weit nach oben schieben, bis kein Link und kein Button mehr darunter liegt.
-  let next = 0;
-  for (let step = 0; step < 6; step++) {
-    const hit = targets.filter((r) => r.top < bottom0 - next + 4 && r.bottom > top0 - next - 4);
-    if (!hit.length) break;
-    next = bottom0 - Math.min(...hit.map((r) => r.top)) + 10;
-  }
-  lift.value = next <= 240 ? next : 0;
-}
-function scheduleLift() {
-  if (!liftFrame) liftFrame = requestAnimationFrame(updateLift);
-}
-onMounted(() => {
-  window.addEventListener("scroll", scheduleLift, { passive: true });
-  window.addEventListener("resize", scheduleLift);
-  document.fonts?.ready.then(scheduleLift);
-  setTimeout(scheduleLift, 1200);
-  scheduleLift();
-});
-onBeforeUnmount(() => {
-  clearLoadingTimer();
-  cancelAnimationFrame(liftFrame);
-  window.removeEventListener("scroll", scheduleLift);
-  window.removeEventListener("resize", scheduleLift);
-});
+onBeforeUnmount(() => { clearLoadingTimer(); cancel(); });
 async function send(value = question.value) {
   const text = value.trim();
   if (!text || busy.value || !endpoint || text.length > 500) return;
   question.value = "";
   log.value.push({ role: "user", content: text });
   busy.value = true;
+  const controller = new AbortController();
+  pending = controller;
+  const timer = setTimeout(() => controller.abort(new DOMException("Timeout", "TimeoutError")), 25000);
   await scroll();
   try {
     const local = projectAnswer(text, t);
@@ -120,7 +128,7 @@ async function send(value = question.value) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: items }),
-        signal: AbortSignal.timeout(25000),
+        signal: controller.signal,
       });
       let response = await request(messages);
       if ([400, 413].includes(response.status) && messages.length > 1) {
@@ -130,21 +138,34 @@ async function send(value = question.value) {
       if (!response.ok) throw Object.assign(new Error(), {status: response.status});
       const data = await response.json();
       if (typeof data.reply !== "string" || !data.reply.trim()) throw new Error();
-      answer = data.reply.replace(/\*\*([^*]+)\*\*/g, "$1").trim();
+      answer = data.reply.trim();
     }
+    controller.signal.throwIfAborted();
     log.value.push({ role: "assistant", content: answer, local: !!local });
     history.value.push({ role: "user", content: text }, { role: "assistant", content: answer });
     history.value = history.value.slice(-6);
   } catch (error) {
+    if (controller.signal.reason?.name === "AbortError") {
+      if (log.value.at(-1)?.role === "user") {
+        log.value.pop();
+        question.value = text;
+      }
+      return;
+    }
     const message = chatError(error?.name === "TimeoutError" ? 408 : error.status);
     question.value = text;
     log.value.push({ role: "error", content: message });
-  } finally { busy.value = false; await scroll(); }
+  } finally {
+    clearTimeout(timer);
+    pending = null;
+    busy.value = false;
+    await scroll();
+  }
 }
 </script>
 
 <template>
-  <div class="efe-ai" :style="lift ? { transform: `translateY(-${lift}px)` } : null" @keydown.esc.stop="closeChat">
+  <div class="efe-ai" @keydown.esc.stop="closeChat">
     <Transition name="chat-panel">
       <section v-if="open" id="efe-ai-panel" class="efe-ai-panel" aria-labelledby="efe-ai-title">
         <header class="efe-ai-head">
@@ -161,8 +182,11 @@ async function send(value = question.value) {
               <small>{{ t("Fragen über Efe & seine Projekte") }}</small>
             </div>
           </div>
+          <button v-if="log.length" class="chat-clear" type="button" @click="clearChat" :aria-label="t('Verlauf löschen')" :title="t('Verlauf löschen')">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>
+          </button>
           <button ref="closeButton" class="chat-close" type="button" :aria-label='t("Chat schliessen")' @click="closeChat">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
           </button>
         </header>
 
@@ -198,7 +222,8 @@ async function send(value = question.value) {
                 </div>
                 <div v-for="(item, i) in log" :key="i" class="chat-message" :class="item.role">
                   <span v-if="item.role === 'assistant'" class="chat-message-name">{{ item.local ? t("Aus der Projektdokumentation") : "Efe AI" }}</span>
-                  <div class="efe-ai-msg" :class="item.role">{{ item.role === "error" ? t(item.content) : item.content }}</div>
+                  <ChatAnswer v-if="item.role === 'assistant'" :text="item.content" @navigate="closeChat" />
+                  <div v-else class="efe-ai-msg" :class="item.role">{{ item.role === "error" ? t(item.content) : item.content }}</div>
                 </div>
                 <div v-if="busy" class="chat-message assistant">
                   <span class="chat-message-name">Efe AI</span>
@@ -215,12 +240,14 @@ async function send(value = question.value) {
                     <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
                   </button>
                 </div>
+                <button v-if="!busy && followUp" type="button" class="suggestion" @click="send(t(followUp))">{{ t(followUp) }} →</button>
               </div>
               <div class="chat-composer">
                 <form class="efe-ai-form" @submit.prevent="send()">
                   <label class="efe-ai-sr" for="efe-ai-input">{{ t("Deine Frage") }}</label>
                   <input id="efe-ai-input" v-model="question" maxlength="500" :disabled="!endpoint || busy" :placeholder='t("Stelle deine Frage …")' autocomplete="off" />
-                  <button type="submit" :disabled="!endpoint || busy || !question.trim()" :aria-label='t("Nachricht senden")'>
+                  <button v-if="busy" type="button" :aria-label="t('Antwort stoppen')" @click="cancel">■</button>
+                  <button v-else type="submit" :disabled="!endpoint || busy || !question.trim()" :aria-label='t("Nachricht senden")'>
                     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
                   </button>
                 </form>
@@ -231,13 +258,14 @@ async function send(value = question.value) {
         </div>
       </section>
     </Transition>
-    <button ref="launcher" class="efe-ai-launch" :class="{ 'is-open': open }" type="button" :aria-expanded="open" aria-controls="efe-ai-panel" :aria-label='t(open ? "Chat schliessen" : "Efe AI Chat öffnen oder schliessen")' @click="toggleChat">
+    <Teleport defer to="#ai-entry" :disabled="docked">
+    <button v-show="!open" ref="launcher" @keydown.esc.stop="closeChat" class="efe-ai-launch" type="button" :aria-expanded="open" :aria-controls="open ? 'efe-ai-panel' : undefined" :aria-label='t(open ? "Chat schliessen" : "Efe AI Chat öffnen oder schliessen")' @click="toggleChat">
       <span class="launch-icon" aria-hidden="true">
         <svg class="launch-spark" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 1.5c.9 5.8 4.7 9.6 10.5 10.5-5.8.9-9.6 4.7-10.5 10.5C11.1 16.7 7.3 12.9 1.5 12 7.3 11.1 11.1 7.3 12 1.5Z"/></svg>
-        <svg class="launch-cross" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg>
       </span>
       <span class="launch-label">{{ t("Frag Efe AI") }}</span>
     </button>
+    </Teleport>
   </div>
 </template>
 
@@ -251,7 +279,6 @@ async function send(value = question.value) {
   right: max(16px, 3vw, env(safe-area-inset-right, 0px));
   bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   font-family: var(--sans);
-  transition: transform .25s ease;
 }
 .efe-ai-panel {
   position: absolute;
@@ -298,18 +325,15 @@ async function send(value = question.value) {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid transparent;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--text) 6%, transparent);
-  color: var(--soft);
+  border-radius: 11px;
+  background: transparent;
+  color: var(--muted);
   cursor: pointer;
-  transition: background-color .2s ease, color .2s ease;
 }
-.chat-close:hover { color: var(--text); background: color-mix(in srgb, var(--text) 12%, transparent); }
-.chat-close svg { width: 18px; height: 18px; transition: transform .25s ease; }
-.chat-close:hover svg { transform: rotate(90deg); }
+.chat-close:hover { color: var(--text); border-color: var(--chat-edge); background: var(--chat-raised); }
 .chat-stage { position: relative; flex: 1; min-height: 0; isolation: isolate; overflow: hidden; }
 .chat-loader, .chat-ready { position: absolute; inset: 0; }
 .chat-loader {
@@ -355,7 +379,7 @@ async function send(value = question.value) {
 .chat-message { align-self: flex-start; max-width: 94%; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
 .chat-message.user { align-self: flex-end; max-width: 88%; }
 .chat-message-name { font-size: 10px; font-weight: 650; color: var(--muted); padding-inline: 3px; }
-.efe-ai-msg {
+.efe-ai-messages :deep(.efe-ai-msg) {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   border-radius: 14px;
@@ -363,7 +387,7 @@ async function send(value = question.value) {
   font-size: 13px;
   line-height: 1.65;
 }
-.efe-ai-msg.assistant { background: var(--chat-raised); color: var(--text); border: 1px solid var(--chat-edge); border-top-left-radius: 4px; }
+.efe-ai-messages :deep(.efe-ai-msg.assistant) { background: var(--chat-raised); color: var(--text); border: 1px solid var(--chat-edge); border-top-left-radius: 4px; }
 .efe-ai-msg.user { background: var(--blue2); color: #fff; border-bottom-right-radius: 4px; }
 .efe-ai-msg.error { color: #ffd3d6; background: #332326; }
 .chat-thinking { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
@@ -439,10 +463,7 @@ async function send(value = question.value) {
 }
 .launch-icon { width: 22px; height: 22px; display: grid; place-items: center; position: relative; flex: 0 0 22px; }
 .launch-icon svg { position: absolute; inset: 1px; transition: opacity .22s ease, transform .28s ease; }
-.launch-cross, .is-open .launch-spark { opacity: 0; transform: rotate(-45deg) scale(.7); }
-.is-open .launch-cross { opacity: 1; transform: rotate(0) scale(1); }
-.launch-label { display: block; max-width: 180px; white-space: nowrap; overflow: hidden; opacity: 1; transition: max-width .28s ease, opacity .18s ease, margin .28s ease; }
-.is-open .launch-label { max-width: 0; opacity: 0; margin-left: -9px; }
+.launch-label { display: block; max-width: 140px; white-space: nowrap; overflow: hidden; opacity: 1; transition: max-width .28s ease, opacity .18s ease, margin .28s ease; }
 .chat-panel-enter-active { transition: opacity .28s ease, transform .36s cubic-bezier(.16, 1, .3, 1); }
 .chat-panel-leave-active { transition: opacity .24s ease, transform .28s cubic-bezier(.4, 0, .7, 1); pointer-events: none; }
 .chat-panel-enter-from, .chat-panel-leave-to { opacity: 0; transform: translateY(15px) scale(.95); }
@@ -460,11 +481,26 @@ async function send(value = question.value) {
   .chat-composer { padding: 9px 10px; }
   .efe-ai-form input { font-size: 16px; }
 }
-/* Der Hinweis «Frag Efe AI» bleibt überall sichtbar; auf kleinen Bildschirmen etwas kompakter. */
-@media (max-width: 480px) {
-  .efe-ai-launch { min-height: 46px; padding: 0 14px 0 12px; gap: 8px; border-radius: 23px; font-size: 13px; }
-  .efe-ai-launch.is-open { width: 46px; padding: 0; gap: 0; }
+/* When the introduction leaves the viewport the compact launcher sits beside the brand. */
+.efe-ai { inset: 10px auto auto calc(max(var(--gutter), (100vw - var(--max)) / 2) + 92px); }
+.efe-ai-panel { width: min(420px, calc(100vw - 32px)); position: fixed; inset: auto 16px max(16px, env(safe-area-inset-bottom)) auto; height: min(610px, calc(100dvh - 36px)); }
+.efe-ai > .efe-ai-launch {
+  width: 44px; min-height: 44px; padding: 0; border-radius: 14px; gap: 0; box-shadow: none;
+  animation: dock-in .25s ease-out;
 }
+.efe-ai > .efe-ai-launch .launch-label { display: none; }
+#ai-entry .efe-ai-launch {
+  min-height: 48px; border-radius: 10px; color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 9%, var(--bg)); box-shadow: none;
+}
+#ai-entry .efe-ai-launch:hover { background: color-mix(in srgb, var(--blue) 17%, var(--bg)); }
+@keyframes dock-in { from { opacity: 0; transform: translateY(5px) scale(.82); } }
+@media (prefers-reduced-motion: no-preference) {
+  #ai-entry .efe-ai-launch { opacity: var(--entry-opacity, 1); transition: opacity .14s ease; }
+}
+@media (max-width:1120px) { .efe-ai { top: 7px; } }
+@media (max-width:480px) { .efe-ai { left: calc(var(--gutter) + 78px); } }
+@media (prefers-reduced-motion: reduce) { .efe-ai > .efe-ai-launch { animation: none; } }
 @media (max-height: 450px) {
   .chat-loader { gap: 9px; padding: 8px; }
   .loader-network { width: 66px; }
@@ -473,6 +509,10 @@ async function send(value = question.value) {
 @media (prefers-reduced-motion: reduce) {
   .loader-core, .loader-packet, .loader-progress span, .thinking-dots i { animation: none; }
   .loader-progress span { transform: scaleX(.5); }
-  .efe-ai, .chat-stage-enter-active, .chat-stage-leave-active, .chat-panel-enter-active, .chat-panel-leave-active, .launch-icon svg, .launch-label { transition: none; }
+  .chat-stage-enter-active, .chat-stage-leave-active, .chat-panel-enter-active, .chat-panel-leave-active, .launch-icon svg, .launch-label { transition: none; }
 }
+.chat-clear, .suggestion { cursor: pointer; font: 500 13px var(--sans); color: var(--soft); border: 1px solid var(--border); border-radius: 12px; background: var(--chat-bg); }
+.chat-clear { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-left: auto; }
+.suggestion { text-align: left; padding: 10px 12px; }
+.chat-clear:hover, .suggestion:hover { border-color: var(--blue); color: var(--blue); }
 </style>

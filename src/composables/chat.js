@@ -1,3 +1,4 @@
+import { gwsChapters } from "../data/gws.js";
 import { hotChapters } from "../data/hotchilli.js";
 import { kiChapters } from "../data/ki.js";
 import { sbcChapters } from "../data/sbc.js";
@@ -45,6 +46,10 @@ export function projectAnswer(text, t) {
     const chapters = hosting ? [4] : technical ? [1, 3] : design ? [2] : [0, 1];
     return chapters.map((index) => t(hotChapters[index].lead)).join("\n\n");
   }
+  if (/google workspace|microsoft.*google|migr.*workspace/.test(q))
+    return [t("Migration zu Google Workspace"), ...gwsChapters.slice(0, 2).map((c) => t(c.lead))].join("\n\n");
+  if (/3cx|raspberry|\bsbcs?\b/.test(q) && /migr|cloud|rechenzentrum|data cent/.test(q))
+    return [t("3CX SBC auf Raspberry Pi"), t(sbcChapters[0].lead), t(sbcChapters[2].lead)].join("\n\n");
   const sbc = /\bsbcs?\b|raspberry|session border/.test(q);
   const voice =
     /whisper|elevenlabs|ollama|sprachassistent|voice assistant|assistant vocal|assistente vocale/.test(

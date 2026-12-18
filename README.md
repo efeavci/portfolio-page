@@ -10,7 +10,8 @@ Das Portfolio für EWEB im Herbstsemester 2026 zeigt meine Arbeit in IT-Betrieb,
 | [Monitoring](https://efeavci.github.io/portfolio-page/#monitoring-details) | Nutzung von Nachrichten und Bildern auswerten | Web |
 | [Hot Chilli Pepper](https://efeavci.github.io/portfolio-page/#hotchilli-details) | Restaurant-Website mit Speisekarte und Kontakt | Web |
 | [EcoCharge](https://efeavci.github.io/portfolio-page/#ecocharge-details) | Ladeplanung anhand von Strompreisen, Solarertrag und Einstellungen | Web |
-| [3CX SBC auf Raspberry Pi](https://efeavci.github.io/portfolio-page/#sbc-details) | Session Border Controller für IP-Telefone und die 3CX-Telefonanlage in der Cloud | Infrastruktur |
+| [3CX SBC auf Raspberry Pi](https://efeavci.github.io/portfolio-page/#sbc-details) | Mitarbeit beim Wechsel vom Rechenzentrum in die Cloud und Einrichtung der Session Border Controller | Infrastruktur |
+| [Migration zu Google Workspace](https://efeavci.github.io/portfolio-page/#gws-details) | Wechsel von Microsoft zu Google Workspace, Datenübernahme, Geräte und Support | Infrastruktur |
 
 ## Lokal starten
 
@@ -30,12 +31,13 @@ npm run check
 
 ## Bedienung
 
-- Die Navigationsleiste markiert den aktuellen Abschnitt mit einer Unterstreichung und `aria-current`. Die schmale Linie zeigt den Lesefortschritt. Auf kleinen Bildschirmen sitzt der Chat neben dem Namen, damit er beim Scrollen keine Projekte verdeckt.
-- Die Filter grenzen die Auswahl auf KI, Web oder Infrastruktur ein. «Alle» stellt die fünf Karten wieder her. Passende Skills und Chatantworten führen direkt zum Projekt. Beim Öffnen erhält der Dialog eine eigene URL, die sich über die Adressleiste teilen lässt.
+- Die Navigationsleiste markiert den aktuellen Abschnitt mit einer Unterstreichung und `aria-current`. Die schmale Linie zeigt den Lesefortschritt. «Frag Efe AI» steht bei den Aktionen der Einleitung. Beim Scrollen wechselt derselbe Button über Vue Teleport als Stern in die Kopfzeile. So bleibt der Text darunter frei. Beim Zurückscrollen erscheint wieder die Beschriftung.
+- Die Filter grenzen die Auswahl auf KI, Web oder Infrastruktur ein. «Alle» stellt die sechs Karten wieder her. Passende Skills und Chatantworten führen direkt zum Projekt. Beim Öffnen erhält der Dialog eine eigene URL, die sich über die Adressleiste teilen lässt.
+- In EcoCharge, Monitoring und der Bildansicht wählen Besucher das Bild über Punkte aus. Der längere Strich markiert die Auswahl. Es gibt keinen Timer. EcoCharge merkt sich die Auswahl pro Kapitel, bis das Projekt neu geöffnet wird. In der vergrösserten Ansicht funktionieren auch die Pfeiltasten.
 - Kapitel lassen sich per Tastatur anwählen. Escape schliesst die Bildansicht oder das aktuelle Dialogfenster. Die Dialoge geben den Fokus an den Auslöser zurück. Bei schmalen Ansichten verteilt sich die Kapitelnavigation auf mehrere Zeilen.
 - Die Zertifikatsansicht zeigt Informatiker EFZ, Berufsmaturität und IREB CPRE. Mit Plus und Minus lässt sich der Scan zwischen 100 und 300 Prozent vergrössern. Ein Klick auf die Prozentzahl setzt den Zoom zurück. Die PDF-Kopien stehen zusätzlich zum Download bereit.
 - E-Mail-Adresse und Chatantworten lassen sich über die Zwischenablage kopieren. Blockiert der Browser den Zugriff, bleibt der Text zum manuellen Kopieren sichtbar.
-- Die Seite merkt sich Sprache und Design lokal. Die erste Ansicht ist deutsch und dunkel. Wer im Betriebssystem reduzierte Bewegung aktiviert, überspringt unter anderem die Namensanimation.
+- Die Seite merkt sich Sprache und Design lokal. Die erste Ansicht ist deutsch und dunkel. Im hellen Design trennen weisse Karten, ein hellblauer Hintergrund und dunkelblaue Texte die Inhaltsbereiche. Wer im Betriebssystem reduzierte Bewegung aktiviert, überspringt unter anderem die Namensanimation.
 
 ## Architektur
 
@@ -55,7 +57,7 @@ Die Scrollposition wird höchstens einmal pro Animationsframe ausgewertet. Ein R
 
 ## Efe AI
 
-Häufige Fragen zu den Projekten beantwortet die Website aus den übersetzten Projektdaten und kennzeichnet die Herkunft. Der Projektüberblick enthält alle fünf Arbeiten. Andere Anfragen gehen an den Cloudflare Worker. Die Zuordnung arbeitet mit Suchbegriffen und kann mehrdeutige Fragen falsch einordnen.
+Häufige Fragen zu den Projekten beantwortet die Website aus den übersetzten Projektdaten und kennzeichnet die Herkunft. Der Projektüberblick enthält alle sechs Arbeiten. Fragen zur 3CX-Migration und zu Google Workspace greifen direkt auf die jeweiligen Projektkapitel zu. Andere Anfragen gehen an den Cloudflare Worker. Die Zuordnung arbeitet mit Suchbegriffen und kann mehrdeutige Fragen falsch einordnen.
 
 ```mermaid
 flowchart TD

@@ -1,8 +1,9 @@
 <script setup>
+import GalleryPicker from "./GalleryPicker.vue";
 import { t } from "../composables/useLocale.js";
 import { ref } from "vue";
 
-const props = defineProps({
+defineProps({
   images: { type: Array, required: true },
   eager: { type: Boolean, default: false },
 });
@@ -10,10 +11,6 @@ const emit = defineEmits(["zoom"]);
 
 const index = ref(0);
 
-function step(direction) {
-  const count = props.images.length;
-  index.value = (index.value + direction + count) % count;
-}
 </script>
 
 <template>
@@ -39,25 +36,7 @@ function step(direction) {
     </button>
     <figcaption>
       <span>{{ t(images[index].caption) }}</span>
-      <div v-if="images.length > 1" class="gallery-controls">
-        <button
-          class="arrow"
-          type="button"
-          :aria-label='t("Vorheriges Bild")'
-          @click="step(-1)"
-        >
-          ‹
-        </button>
-        <span>{{ index + 1 }} / {{ images.length }}</span>
-        <button
-          class="arrow"
-          type="button"
-          :aria-label='t("Nächstes Bild")'
-          @click="step(1)"
-        >
-          ›
-        </button>
-      </div>
+      <GalleryPicker v-model="index" :count="images.length" />
     </figcaption>
   </figure>
 </template>

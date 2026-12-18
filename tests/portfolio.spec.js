@@ -217,7 +217,7 @@ test("Locale cache and failed language changes preserve the current content", as
 test("Project deep links open, close and return to the project list", async ({
   page,
 }) => {
-  for (const id of ["ki", "sbc", "hotchilli", "monitoring", "ecocharge"]) {
+  for (const id of ["ki", "sbc", "gws", "hotchilli", "monitoring", "ecocharge"]) {
     await page.goto("./#" + id + "-details");
     await page.reload();
     await expect(page.locator("#" + id + "-details")).toBeVisible();
@@ -225,4 +225,38 @@ test("Project deep links open, close and return to the project list", async ({
     await expect(page.locator("dialog[open]")).toHaveCount(0);
     await expect(page).toHaveURL(/#work$/);
   }
+});
+
+test("AI moves out of the page content and returns with the introduction", async ({ page }) => {
+  for (const [width, height] of [[320, 568], [667, 375], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(page.locator("#ai-entry .launch-label")).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    const dock = page.locator(".efe-ai > .efe-ai-launch");
+    await expect(dock).toBeVisible();
+    const rect = await dock.boundingBox();
+    expect(rect.y + rect.height).toBeLessThanOrEqual(64);
+    expect(rect.x).toBeGreaterThanOrEqual(await page.locator(".brand").evaluate(el => el.getBoundingClientRect().right));
+    expect(rect.x + rect.width).toBeLessThanOrEqual(await page.locator(".language-trigger").evaluate(el => el.getBoundingClientRect().left));
+    await dock.click();
+    await page.keyboard.press("Escape");
+    await expect(dock).toBeFocused();
+  }
+});
+
+test("Galleries keep the chosen picture until another is selected", async ({ page }) => {
+  await page.setViewportSize({width: 360, height: 740});
+  await page.clock.install();
+  await page.goto("./#ecocharge-details");
+  const dialog = page.locator("#ecocharge-details");
+  const picker = dialog.locator(".gallery-dots").first();
+  const second = picker.getByRole("button").nth(1);
+  await second.click();
+  await expect(second).toHaveAttribute("aria-current", "true");
+  await page.clock.fastForward(20000);
+  await expect(second).toHaveAttribute("aria-current", "true");
+  await expect(dialog.locator(".arrow")).toHaveCount(0);
+  await picker.getByRole("button").first().click();
+  await expect(second).not.toHaveAttribute("aria-current", "true");
 });

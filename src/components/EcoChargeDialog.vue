@@ -1,4 +1,5 @@
 <script setup>
+import GalleryPicker from "./GalleryPicker.vue";
 import { t } from "../composables/useLocale.js";
 import { ref } from "vue";
 import { ecochargeScreens as screens, ecochargeTools } from "../data/ecocharge.js";
@@ -6,31 +7,14 @@ import { useProjectDialog } from "../composables/useProjectDialog.js";
 import { useChapterNav } from "../composables/useChapterNav.js";
 
 const active = ref(0);
-const slide = ref(0);
-
-// Bilder wechseln nur auf Wunsch der Besucher, nie automatisch.
-function selectScreen(index) {
-  active.value = index;
-  slide.value = 0;
-}
-
-function step(index, direction) {
-  if (active.value !== index) selectScreen(index);
-  const count = screens[index].images.length;
-  slide.value = (slide.value + direction + count) % count;
-}
-
-function show(index, image) {
-  if (active.value !== index) selectScreen(index);
-  slide.value = image;
-}
-
-const shownSlide = (index) => (active.value === index ? slide.value : 0);
+const slides = ref(screens.map(() => 0));
+const selectScreen = (index) => { active.value = index; };
 
 const { dialog, open, close, handleClosed } = useProjectDialog({
   hash: "ecocharge-details",
   onOpen() {
     selectScreen(0);
+    slides.value.fill(0);
   },
 });
 const { scroller, nav, jump, sync } = useChapterNav(active, selectScreen);
@@ -103,9 +87,9 @@ defineExpose({ open });
           <div class="screen-stage" @contextmenu.prevent>
             <Transition name="picture">
               <img
-                :key="screen.images[shownSlide(i)]"
-                :src="screen.images[shownSlide(i)]"
-                :alt=' "EcoCharge – " + t(screen.title) + ", " + t("Bild") + " " + (shownSlide(i) + 1)'
+                :key="screen.images[slides[i]]"
+                :src="screen.images[slides[i]]"
+                :alt=' "EcoCharge – " + t(screen.title) + ", " + t("Bild") + " " + (slides[i] + 1)'
                 loading="lazy"
                 decoding="async"
                 draggable="false"
@@ -113,24 +97,7 @@ defineExpose({ open });
             </Transition>
           </div>
           <figcaption v-if="screen.images.length > 1">
-            <div class="gallery-controls">
-              <button class="arrow" type="button" :aria-label='t("Vorheriges Bild")' @click="step(i, -1)">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5" /></svg>
-              </button>
-              <div class="gallery-dots">
-                <button
-                  v-for="(image, n) in screen.images"
-                  :key="n"
-                  type="button"
-                  :aria-label='t("Bild") + " " + (n + 1)'
-                  :aria-current="shownSlide(i) === n ? 'true' : undefined"
-                  @click="show(i, n)"
-                ></button>
-              </div>
-              <button class="arrow" type="button" :aria-label='t("Nächstes Bild")' @click="step(i, 1)">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
-              </button>
-            </div>
+            <GalleryPicker v-model="slides[i]" :count="screen.images.length" />
           </figcaption>
         </figure>
       </section>

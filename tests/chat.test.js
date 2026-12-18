@@ -1,3 +1,4 @@
+import { gwsChapters } from "../src/data/gws.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -90,6 +91,9 @@ test("Portfolio knowledge includes all six projects and distinguishes 3CX uses",
     answer("Welche Projekte hat Efe entwickelt?").split("\n\n").length,
     6,
   );
+  assert.match(answer("Google Workspace"), /Microsoft/);
+  assert.match(answer("3CX Migration"), /Rechenzentrum/);
+  assert.doesNotMatch(answer("3CX Migration"), /Whisper/);
   assert.match(answer("Wie funktioniert der SBC?"), /Tunnel/);
   assert.match(answer("Was ist Whisper?"), /ElevenLabs/);
   assert.match(
@@ -103,7 +107,7 @@ for (const lang of ["en", "fr", "it"]) {
     const dict = JSON.parse(
       readFileSync("public/locales/" + lang + ".json", "utf8"),
     );
-    const keys = [...kiChapters, ...sbcChapters].flatMap((c) => [
+    const keys = [...kiChapters, ...sbcChapters, ...gwsChapters].flatMap((c) => [
       c.short,
       c.title,
       c.lead,

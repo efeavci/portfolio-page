@@ -22,7 +22,7 @@ const theme = ref("dark");
 function applyTheme(value) {
   theme.value = value;
   document.documentElement.dataset.theme = value;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", value === "dark" ? "#050506" : "#f7f6f3");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", value === "dark" ? "#050506" : "#f5f8fd");
 }
 
 function toggleTheme() {

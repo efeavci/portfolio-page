@@ -618,17 +618,17 @@ footer a {
 /* Light mode: warm paper, ink typography and restrained navy accents. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f7f6f3;
+  --bg: #f5f8fd;
   --surface: #fff;
-  --surface2: #efeeeb;
-  --surface3: #e7e5e0;
-  --border: #dcd9d3;
-  --text: #19232d;
-  --soft: #384550;
-  --muted: #58636d;
-  --blue: #24556e;
-  --blue2: #23485e;
-  --cyan: #24556e;
+  --surface2: #ecf2fb;
+  --surface3: #e1ebf9;
+  --border: #d4dfed;
+  --text: #101f38;
+  --soft: #334962;
+  --muted: #506580;
+  --blue: #075bb9;
+  --blue2: #075bc5;
+  --cyan: #075bb9;
   --glow: rgba(35, 72, 94, 0.1);
   --light-shadow: 0 3px 12px rgb(25 35 45 / 4%), 0 16px 36px rgb(25 35 45 / 4%);
   --light-shadow-raised: 0 6px 18px rgb(25 35 45 / 6%), 0 20px 44px rgb(25 35 45 / 7%);
@@ -664,7 +664,7 @@ footer a {
 
 /* A quieter, editorial hero; the animated topology remains in Dark Mode. */
 :root[data-theme="light"] .hero {
-  background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+  background: radial-gradient(ellipse at 20% 12%, #dfedff, transparent 58%), linear-gradient(#fff, var(--bg));
 }
 :root[data-theme="light"] .network-background { display: none; }
 :root[data-theme="light"] .hero h1 {
@@ -691,13 +691,14 @@ footer a {
 }
 :root[data-theme="light"] .name-code { display: none; }
 :root[data-theme="light"] .button.primary {
-  background: var(--blue2);
+  background: linear-gradient(115deg, var(--blue2), #154db9);
+  box-shadow: 0 6px 16px rgb(25 88 200 / 18%);
   color: #fff;
   border-color: var(--blue2);
 }
 :root[data-theme="light"] .button.primary:hover {
-  background: #19384c;
-  border-color: #19384c;
+  background: #064695;
+  border-color: #064695;
   filter: none;
 }
 :root[data-theme="light"] .button.secondary {
@@ -754,7 +755,7 @@ footer a {
   border-color: var(--blue2);
   box-shadow: 0 6px 20px rgb(25 35 45 / 16%);
 }
-:root[data-theme="light"] .efe-ai-launch:hover { filter: none; background: #19384c; }
+:root[data-theme="light"] .efe-ai-launch:hover { filter: none; background: #064695; }
 :root[data-theme="light"] .chat-avatar {
   background: var(--surface2);
   border-color: var(--border);

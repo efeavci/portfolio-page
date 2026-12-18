@@ -112,6 +112,7 @@ onBeforeUnmount(() => {
             {{ t("Projekte ansehen") }}
             <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M7 17h10V7" /></svg>
           </a>
+          <span id="ai-entry"></span>
           <a class="hero-about" href="#about">{{ t("Über mich") }} <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -240,6 +241,7 @@ onBeforeUnmount(() => {
   max-width: 100%;
   text-align: center;
 }
+#ai-entry { display: inline-flex; min-width: 130px; min-height: 48px; }
 .hero-actions svg { flex-shrink: 0; }
 .hero-about {
   display: inline-flex;

@@ -8,7 +8,7 @@ const skills = [
   { links: ["ki"], title: "Automatisierung & IT-Projekte", tools: "PowerShell · Bash · Python · Git · Confluence · Rollouts · Migrationen · Systemdokumentation" },
   { title: "Client-Management & Support", tools: "Windows 10/11 · macOS · Intune · MECM (SCCM) · Windows Autopilot · Paketierung · First- und Second-Level-Support" },
   { title: "Server & Identity", tools: "Windows Server · Active Directory · Entra ID · Group Policies · Identity & Access Management" },
-  { title: "Cloud & Virtualisierung", tools: "Microsoft 365 · Exchange Online · Teams · SharePoint · Google Workspace · Azure · Hyper-V · VMware · Proxmox" },
+  { links: ["gws"], title: "Cloud & Virtualisierung", tools: "Microsoft 365 · Exchange Online · Teams · SharePoint · Google Workspace · Azure · Hyper-V · VMware · Proxmox" },
   { title: "Requirements & Dokumentation", tools: "Requirements Engineering (CPRE) · User Stories · Confluence · Ticketsysteme · System- und Betriebsdokumentation · technische Anleitungen" },
 ];
 </script>

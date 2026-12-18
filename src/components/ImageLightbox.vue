@@ -1,4 +1,5 @@
 <script setup>
+import GalleryPicker from "./GalleryPicker.vue";
 import { t } from "../composables/useLocale.js";
 import { computed, ref } from "vue";
 
@@ -62,29 +63,8 @@ defineExpose({ open });
         @contextmenu.prevent
       />
       <figcaption>
-        <button
-          v-if="many"
-          class="arrow"
-          type="button"
-          :aria-label='t("Vorheriges Bild")'
-          @click="step(-1)"
-        >
-          ‹
-        </button>
-        <span
-          >{{ t(current.caption) }}<template v-if="many">
-            · {{ index + 1 }} / {{ images.length }}</template
-          ></span
-        >
-        <button
-          v-if="many"
-          class="arrow"
-          type="button"
-          :aria-label='t("Nächstes Bild")'
-          @click="step(1)"
-        >
-          ›
-        </button>
+        <span aria-live="polite">{{ t(current.caption) }}</span>
+        <GalleryPicker v-model="index" :count="images.length" />
       </figcaption>
     </figure>
   </dialog>

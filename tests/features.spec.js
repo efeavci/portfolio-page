@@ -32,27 +32,52 @@ for (const theme of ["dark", "light"]) {
         v.nodes.slice(0, 3).map((n) => [n.target, n.failureSummary]),
       ]);
       expect.soft(errors, selector || "page").toEqual([]);
-      if (selector) await page.keyboard.press("Escape");
+      if (selector) {
+        await page.keyboard.press("Escape");
+        await expect(page.locator("dialog[open], #efe-ai-panel")).toHaveCount(0);
+      }
     }
   });
 }
 
-test("Copy e-mail and safe chat formatting", async ({ page, context }) => {
+test("Copy, safe chat formatting, internal links, cancellation and clearing", async ({
+  page,
+  context,
+}) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("./");
   await page.locator(".email-copy button").click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     "efe.avci037@gmail.com",
   );
-  await page.route("**/*.workers.dev/**", (route) =>
-    route.fulfill({ json: { reply: "**EcoCharge** <script>unsafe</script>" } }),
-  );
+  let calls = 0;
+  await page.route("**/*.workers.dev/**", async (route) => {
+    if (++calls === 1)
+      return route.fulfill({
+        json: { reply: "**EcoCharge** <script>unsafe</script>" },
+      });
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.fulfill({ json: { reply: "too late" } });
+  });
   await page.locator(".efe-ai-launch").click();
   const input = page.locator("#efe-ai-input");
   await input.fill("Was ist EcoCharge?");
   await input.press("Enter");
-  const reply = page.locator(".efe-ai-msg.assistant").last();
-  await expect(reply).toContainText("EcoCharge");
-  await expect(reply).not.toContainText("**");
+  await expect(page.locator(".efe-ai-msg strong")).toHaveText("EcoCharge");
   await expect(page.locator(".efe-ai-msg script")).toHaveCount(0);
+  await page.locator(".reply-actions button").click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+    "EcoCharge",
+  );
+  await page.locator(".reply-actions a").click();
+  await expect(page.locator("#ecocharge-details")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.locator(".efe-ai-launch").click();
+  await input.fill("Wer ist Efe?");
+  await input.press("Enter");
+  await page.getByRole("button", { name: "Antwort stoppen" }).click();
+  await expect(input).toHaveValue("Wer ist Efe?");
+  await page.getByRole("button", { name: "Verlauf löschen" }).click();
+  await expect(page.locator(".chat-message.user")).toHaveCount(0);
+  await expect(input).toHaveValue("");
 });
