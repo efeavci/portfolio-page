@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("./");
-  await expect(page.locator(".open-project")).toHaveCount(5);
+  await expect(page.locator(".open-project")).toHaveCount(6);
 });
 
 for (const [index, language] of ["de-CH", "en", "fr-CH", "it-CH"].entries()) {
@@ -122,8 +122,8 @@ test("All project chapters, focus return, image viewer and flow diagrams", async
     await page.keyboard.press("Escape");
     await expect(trigger).toBeFocused();
   }
-  expect(total).toBe(27);
-  await expect(page.locator(".project-flow")).toHaveCount(2);
+  expect(total).toBe(31);
+  await expect(page.locator(".project-flow")).toHaveCount(3);
 });
 
 test("Seven credential buttons, previews and three distinct PDFs", async ({

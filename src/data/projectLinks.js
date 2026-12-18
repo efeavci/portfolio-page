@@ -12,6 +12,11 @@ export const projects = [
     title: "3CX SBC auf Raspberry Pi",
     match: /raspberry|\bsbcs?\b|session border/i,
   },
+  {
+    id: "gws",
+    title: "Migration zu Google Workspace",
+    match: /google workspace/i,
+  },
 ];
 
 export function relatedProjects(answer) {

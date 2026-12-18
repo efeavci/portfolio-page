@@ -3,8 +3,9 @@ export const sbcChapters = [
   {
     short: "Ausgangslage",
     title: "Ausgangslage",
-    lead: "Die 3CX-Telefonanlage von Keystone-SDA wurde in die Cloud migriert. Die IP-Telefone an den Standorten müssen zuverlässig und sicher mit der Anlage in der Cloud verbunden sein – ohne für jedes Telefon eigene Portfreigaben einzurichten.",
+    lead: "Die 3CX-Telefonanlage von Keystone-SDA wurde vom eigenen Rechenzentrum in die Cloud migriert, und ich habe bei dieser Migration mitgeholfen. Danach mussten die IP-Telefone an den Standorten zuverlässig und sicher mit der Anlage in der Cloud verbunden werden – ohne für jedes Telefon eigene Portfreigaben einzurichten.",
     points: [
+      "Mithilfe bei der Migration der 3CX vom Rechenzentrum in die Cloud",
       "Mehrere Standorte, eine Telefonanlage in der Cloud",
       "IP-Telefone hinter der Firewall des jeweiligen Standorts",
       "Ohne SBC drohen typische VoIP-Probleme wie fehlende Registrierung oder einseitiger Ton",

@@ -84,11 +84,11 @@ test("History retains whole turns within legacy and UTF-8 limits", () => {
   assert.equal(history.at(-1).content.length, 980);
   assert.ok(Buffer.byteLength(JSON.stringify({ messages })) <= 8000);
 });
-test("Portfolio knowledge includes all five projects and distinguishes 3CX uses", () => {
+test("Portfolio knowledge includes all six projects and distinguishes 3CX uses", () => {
   const answer = (q) => projectAnswer(q, (x) => x);
   assert.equal(
     answer("Welche Projekte hat Efe entwickelt?").split("\n\n").length,
-    5,
+    6,
   );
   assert.match(answer("Wie funktioniert der SBC?"), /Tunnel/);
   assert.match(answer("Was ist Whisper?"), /ElevenLabs/);

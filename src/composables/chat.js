@@ -26,7 +26,7 @@ export function projectAnswer(text, t) {
     /projekte|projects|projets|progetti|davon|dieser|these|quels|quali/.test(q)
   ) {
     return t(
-      "Öffentlich zugänglich sind EcoCharge und Hot Chilli Pepper. Monitoring, KI & Automatisierung und das 3CX-SBC-Projekt sind interne Arbeiten.",
+      "Öffentlich zugänglich sind EcoCharge und Hot Chilli Pepper. Monitoring, KI & Automatisierung, das 3CX-SBC-Projekt und die Migration zu Google Workspace sind interne Arbeiten.",
     );
   }
   // Do not turn a request for figures or a comparison into a generic summary.
@@ -106,6 +106,7 @@ export function projectAnswer(text, t) {
       ["Hot Chilli Pepper", "HTML, CSS, JavaScript"],
       ["EcoCharge", "PHP, MySQL, Smartcar, Open-Meteo"],
       [t("3CX SBC auf Raspberry Pi"), "Linux, SIP, VoIP"],
+      [t("Migration zu Google Workspace"), "Microsoft 365, Google Workspace"],
     ]
       .map(([name, tools]) => name + " · " + tools)
       .join("\n\n");

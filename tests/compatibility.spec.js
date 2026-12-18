@@ -9,8 +9,8 @@ test("Filters, project history, skill links and certificate zoom", async ({
   for (const [name, count] of [
     ["Web", 3],
     ["KI", 1],
-    ["Infrastruktur", 1],
-    ["Alle", 5],
+    ["Infrastruktur", 2],
+    ["Alle", 6],
   ]) {
     await page
       .locator(".project-filters")

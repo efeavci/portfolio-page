@@ -8,6 +8,7 @@ import { hotChapters, hotTools } from "../data/hotchilli.js";
 import hotchilliLogo from "../../assets/images/hotchilli/logo.webp";
 import { kiChapters, kiTools } from "../data/ki.js";
 import { sbcChapters, sbcTools } from "../data/sbc.js";
+import { gwsChapters, gwsTools } from "../data/gws.js";
 import { ecochargeCover, ecochargeTools } from "../data/ecocharge.js";
 import { monitoringCover, monitorTools } from "../data/monitoring.js";
 
@@ -21,12 +22,15 @@ const kiDialog = ref(null);
 const kiTrigger = ref(null);
 const sbcDialog = ref(null);
 const sbcTrigger = ref(null);
+const gwsDialog = ref(null);
+const gwsTrigger = ref(null);
 
 const openEcoCharge = () => ecoDialog.value.open(ecoTrigger.value);
 const openMonitoring = () => monitorDialog.value.open(monitorTrigger.value);
 const openHotChilli = () => hotDialog.value.open(hotTrigger.value);
 const openKi = () => kiDialog.value.open(kiTrigger.value);
 const openSbc = () => sbcDialog.value.open(sbcTrigger.value);
+const openGws = () => gwsDialog.value.open(gwsTrigger.value);
 
 // Ein Klick auf die Karte öffnet das Projekt, ausser er trifft einen Link oder Button.
 const fromCard = (event, openFn) => {
@@ -38,6 +42,7 @@ const filter = ref("Alle");
 const destinations = {
   "#ki-details": openKi,
   "#sbc-details": openSbc,
+  "#gws-details": openGws,
   "#monitoring-details": openMonitoring,
   "#ecocharge-details": openEcoCharge,
   "#hotchilli-details": openHotChilli,
@@ -156,12 +161,30 @@ onBeforeUnmount(() => window.removeEventListener("hashchange", openFromURL));
           </div>
         </div>
         <div class="project-content">
-          <p class="meta">{{ t("VOIP · NETZWERK") }}</p>
+          <p class="meta">{{ t("VOIP · CLOUD-MIGRATION") }}</p>
           <h3>{{ t("3CX SBC auf Raspberry Pi") }}</h3>
-          <p>{{ t("Session Border Controller auf Raspberry Pis, die die IP-Telefone an den Standorten von Keystone-SDA mit der 3CX-Telefonanlage in der Cloud verbinden – selbst aufgesetzt und konfiguriert.") }}</p>
+          <p>{{ t("Mithilfe bei der Migration der 3CX-Telefonanlage vom Rechenzentrum in die Cloud. Dafür habe ich Session Border Controller auf Raspberry Pis aufgesetzt, die die IP-Telefone der Standorte mit der Anlage in der Cloud verbinden.") }}</p>
           <div class="tags"><span v-for="tool in sbcTools" :key="tool">{{ tool }}</span></div>
           <div class="project-actions">
             <button ref="sbcTrigger" :aria-label="t('Projekt ansehen →') + ' ' + t('3CX SBC auf Raspberry Pi')" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openSbc">{{ t("Projekt ansehen →") }}</button>
+          </div>
+        </div>
+      </article>
+      <article class="project-card" @click="fromCard($event, openGws)" v-show="filter === 'Alle' || filter === 'Infrastruktur'">
+        <div class="project-image gws-cover" role="img" :aria-label='t("Logos von Microsoft und Google")'>
+          <div class="gws-logos" aria-hidden="true">
+            <svg viewBox="22 22 468 468"><path d="M22.3 22.3h222.6v222.6H22.3z" fill="#f35325"/><path d="M267.1 22.3h222.6v222.6H267.1z" fill="#81bc06"/><path d="M22.3 267.1h222.6v222.6H22.3z" fill="#05a6f0"/><path d="M267.1 267.1h222.6v222.6H267.1z" fill="#ffba08"/></svg>
+            <svg class="gws-arrow" viewBox="0 0 48 24"><path d="M2 12h40m-8-8 8 8-8 8" /></svg>
+            <svg viewBox="0 0 512 512"><path d="M501.8 261.8c0-18.2-1.6-35.6-4.7-52.4H256v99.1h137.8c-6.1 31.9-24.2 58.9-51.4 77V450h83.1c48.3-44.6 76.3-110.2 76.3-188.2" style="fill:#4285f4"/><path d="M256 512c69.1 0 127.1-22.8 169.4-61.9l-83.1-64.5c-22.8 15.4-51.9 24.7-86.3 24.7-66.6 0-123.1-44.9-143.4-105.4H27.5V371C69.6 454.5 155.9 512 256 512" style="fill:#34a853"/><path d="M112.6 304.6c-5.1-15.4-8.1-31.7-8.1-48.6s3-33.3 8.1-48.6v-66.1H27.5C10 175.7 0 214.6 0 256s10 80.3 27.5 114.7L93.8 319c0 .1 18.8-14.4 18.8-14.4" style="fill:#fbbc05"/><path d="M256 101.9c37.7 0 71.2 13 98 38.2l73.3-73.3C382.8 25.4 325.1 0 256 0 155.9 0 69.6 57.5 27.5 141.3l85.2 66.1c20.2-60.5 76.7-105.5 143.3-105.5" style="fill:#ea4335"/><path d="M0 0h512v512H0z" style="fill:none"/></svg>
+          </div>
+        </div>
+        <div class="project-content">
+          <p class="meta">{{ t("WORKPLACE · MIGRATION") }}</p>
+          <h3>{{ t("Migration zu Google Workspace") }}</h3>
+          <p>{{ t("Mithilfe bei der Migration von Microsoft zu Google Workspace bei Keystone-SDA: Übernahme von E-Mails, Kalendern und Dateien, Einrichtung der Geräte und Support für die Mitarbeitenden.") }}</p>
+          <div class="tags"><span v-for="tool in gwsTools" :key="tool">{{ tool }}</span></div>
+          <div class="project-actions">
+            <button ref="gwsTrigger" :aria-label="t('Projekt ansehen →') + ' ' + t('Migration zu Google Workspace')" class="project-link open-project" type="button" aria-haspopup="dialog" @click="openGws">{{ t("Projekt ansehen →") }}</button>
           </div>
         </div>
       </article>
@@ -182,10 +205,19 @@ onBeforeUnmount(() => window.removeEventListener("hashchange", openFromURL));
       ref="sbcDialog"
       dialog-id="sbc-details"
       title="3CX SBC auf Raspberry Pi"
-      label="VOIP · NETZWERK · SYSTEMTECHNIK"
+      label="VOIP · CLOUD-MIGRATION · SYSTEMTECHNIK"
       :notes='["Keystone-SDA · Infrastrukturprojekt – keine öffentliche Demo"]'
       :tools="sbcTools"
       :chapters="sbcChapters"
+    />
+    <CaseStudyDialog
+      ref="gwsDialog"
+      dialog-id="gws-details"
+      title="Migration zu Google Workspace"
+      label="WORKPLACE · MIGRATION · KEYSTONE-SDA"
+      :notes='["Keystone-SDA · Internes Projekt – keine öffentliche Demo"]'
+      :tools="gwsTools"
+      :chapters="gwsChapters"
     />
     <CaseStudyDialog
       ref="hotDialog"
@@ -214,6 +246,10 @@ onBeforeUnmount(() => window.removeEventListener("hashchange", openFromURL));
 .ki-logos svg { width: clamp(52px, 7vw, 76px); height: auto; fill: currentColor; }
 .ki-logos figcaption { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #aab3c5; }
 .sbc-cover { grid-template-columns: minmax(0, 1fr); background: radial-gradient(circle at 75% 35%, #12303a 0%, transparent 60%), linear-gradient(135deg, #0b1214, #070a0b); padding: 18px; }
+.gws-cover { background: radial-gradient(circle at 70% 35%, #1c2a3a 0%, transparent 60%), linear-gradient(135deg, #0d1016, #08090c); padding: 18px; }
+.gws-logos { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 4vw, 34px); }
+.gws-logos svg { width: clamp(50px, 6vw, 66px); height: auto; }
+.gws-logos .gws-arrow { width: clamp(34px, 4vw, 48px); fill: none; stroke: #8a96a8; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .sbc-logos { width: 100%; min-width: 0; display: flex; align-items: center; justify-content: center; gap: clamp(18px, 15%, 72px); color: #f2f6f7; }
 .sbc-logos figure { display: grid; justify-items: center; gap: 12px; margin: 0; }
 .sbc-logos svg { width: clamp(50px, 6.5vw, 70px); height: auto; fill: currentColor; }
