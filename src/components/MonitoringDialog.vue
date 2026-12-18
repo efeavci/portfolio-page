@@ -63,7 +63,7 @@ defineExpose({ open });
       </button>
     </nav>
 
-    <div ref="scroller" class="doc-scroll" @scroll.passive="sync">
+    <div ref="scroller" class="doc-scroll" tabindex="0" @scroll.passive="sync">
       <section
         v-for="(chapter, i) in chapters"
         :key="chapter.title"
@@ -112,7 +112,6 @@ defineExpose({ open });
         <ShotGallery
           v-if="chapter.images.length"
           :images="chapter.images"
-          :eager="i === 0"
           @zoom="zoom(chapter, $event)"
         />
       </section>

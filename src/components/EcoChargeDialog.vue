@@ -77,7 +77,7 @@ defineExpose({ open });
       </button>
     </nav>
 
-    <div ref="scroller" class="doc-scroll" @scroll.passive="sync">
+    <div ref="scroller" class="doc-scroll" tabindex="0" @scroll.passive="sync">
       <section
         v-for="(screen, i) in screens"
         :key="screen.title"
@@ -118,7 +118,7 @@ defineExpose({ open });
                 :key="screen.images[shownSlide(i)]"
                 :src="screen.images[shownSlide(i)]"
                 :alt=' "EcoCharge – " + t(screen.title) + ", " + t("Bild") + " " + (shownSlide(i) + 1)'
-                :loading="i === 0 ? undefined : 'lazy'"
+                loading="lazy"
                 decoding="async"
                 draggable="false"
               />

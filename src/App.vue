@@ -12,6 +12,10 @@ import EfeAIChat from "./components/EfeAIChat.vue";
 import CredentialDialog from "./components/CredentialDialog.vue";
 import LanguagePicker from "./components/LanguagePicker.vue";
 
+import { useReadingProgress } from "./composables/useReadingProgress.js";
+import CopyButton from "./components/CopyButton.vue";
+const { active, progress } = useReadingProgress();
+const email = "efe.avci037@gmail.com";
 const menuOpen = ref(false);
 const theme = ref("dark");
 
@@ -68,20 +72,21 @@ onBeforeUnmount(() => {
   <a class="skip-link" href="#content">{{ t("Zum Inhalt") }}</a>
 
   <header class="site-header">
+    <div class="reading-progress" aria-hidden="true" :style="{ transform: 'scaleX(' + progress + ')' }"></div>
     <div class="nav-shell">
       <a class="brand" href="#top">Efe Avci<span>.</span></a>
 
       <nav id="main-menu" :class="{ open: menuOpen }" :aria-label='t("Navigation")'>
-        <a href="#work" @click="closeMenu">{{ t("Projekte") }}</a>
-        <a href="#focus" @click="closeMenu">{{ t("Was ich mache") }}</a>
-        <a href="#about" @click="closeMenu">{{ t("Über mich") }}</a>
-        <a href="#skills" @click="closeMenu">{{ t("Skills") }}</a>
-        <a href="#journey" @click="closeMenu">{{ t("Werdegang") }}</a>
-        <a class="mobile-contact" href="#contact" @click="closeMenu">{{ t("Kontakt") }}</a>
+        <a href="#work" :aria-current="active === 'work' ? 'location' : undefined" @click="closeMenu">{{ t("Projekte") }}</a>
+        <a href="#focus" :aria-current="active === 'focus' ? 'location' : undefined" @click="closeMenu">{{ t("Was ich mache") }}</a>
+        <a href="#about" :aria-current="active === 'about' ? 'location' : undefined" @click="closeMenu">{{ t("Über mich") }}</a>
+        <a href="#skills" :aria-current="active === 'skills' ? 'location' : undefined" @click="closeMenu">{{ t("Skills") }}</a>
+        <a href="#journey" :aria-current="active === 'journey' ? 'location' : undefined" @click="closeMenu">{{ t("Werdegang") }}</a>
+        <a class="mobile-contact" href="#contact" :aria-current="active === 'contact' ? 'location' : undefined" @click="closeMenu">{{ t("Kontakt") }}</a>
       </nav>
 
       <div class="header-actions">
-        <a class="header-contact" href="#contact">{{ t("Kontakt") }}</a>
+        <a class="header-contact" href="#contact" :aria-current="active === 'contact' ? 'location' : undefined">{{ t("Kontakt") }}</a>
         <LanguagePicker :mobile-menu-open="menuOpen" @open="closeMenu" />
         <button
           class="theme-toggle"
@@ -138,7 +143,7 @@ onBeforeUnmount(() => {
         {{ t("Bei Fragen zu meinen Projekten, meiner Arbeit oder einer möglichen Zusammenarbeit erreichst du mich per E-Mail.") }}
       </p>
       <div>
-        <a class="button primary" href="mailto:efe.avci037@gmail.com"
+        <a class="button primary" :href="'mailto:' + email"
           >{{ t("E-Mail schreiben") }}</a
         >
         <a
@@ -148,6 +153,10 @@ onBeforeUnmount(() => {
           rel="noopener noreferrer"
           >GitHub ↗</a
         >
+      </div>
+      <div class="email-copy">
+        <span>{{ email }}</span>
+        <CopyButton :text="email" label="E-Mail kopieren" />
       </div>
     </section>
   </main>
@@ -165,4 +174,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .mobile-contact { display: none; }
 @media (max-width: 1120px) { .mobile-contact { display: block; } }
+.reading-progress { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--blue); transform-origin: left; pointer-events: none; }
+.site-header a[aria-current] { color: var(--blue); text-decoration: underline; text-underline-offset: 6px; }
+.contact .email-copy { margin-top: 18px; align-items: center; gap: 8px 16px; font-size: 14px; color: var(--soft); }
 </style>

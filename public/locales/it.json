@@ -399,5 +399,22 @@
   "Die Anfrage wurde abgelehnt. Bitte stelle eine kürzere Frage.": "Richiesta rifiutata. Fai una domanda più breve.",
   "IP-Telefone": "Telefoni IP",
   "Anruf": "Chiamata",
-  "Öffentlich zugänglich sind EcoCharge und Hot Chilli Pepper. Monitoring, KI & Automatisierung und das 3CX-SBC-Projekt sind interne Arbeiten.": "EcoCharge e Hot Chilli Pepper sono accessibili al pubblico. Monitoring, IA e automazione e il progetto 3CX SBC sono interni."
+  "Öffentlich zugänglich sind EcoCharge und Hot Chilli Pepper. Monitoring, KI & Automatisierung und das 3CX-SBC-Projekt sind interne Arbeiten.": "EcoCharge e Hot Chilli Pepper sono accessibili al pubblico. Monitoring, IA e automazione e il progetto 3CX SBC sono interni.",
+  "Alle": "Tutti",
+  "Web": "Web",
+  "KI": "IA",
+  "Infrastruktur": "Infrastruttura",
+  "Projekte filtern": "Filtra progetti",
+  "E-Mail kopieren": "Copia e-mail",
+  "Kopieren": "Copia",
+  "Kopiert": "Copiato",
+  "Bitte manuell kopieren": "Copia manualmente",
+  "Verlauf löschen": "Cancella conversazione",
+  "Antwort stoppen": "Interrompi risposta",
+  "Wie funktioniert der Sprachassistent?": "Come funziona l’assistente vocale?",
+  "Was wurde beim Onboarding automatisiert?": "Quali attività di onboarding sono state automatizzate?",
+  "Welche Projekte sind öffentlich?": "Quali progetti sono pubblici?",
+  "Verkleinern": "Riduci",
+  "Vergrössern": "Ingrandisci",
+  "Zoom zurücksetzen": "Ripristina zoom"
 }

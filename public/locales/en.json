@@ -399,5 +399,22 @@
   "Die Anfrage wurde abgelehnt. Bitte stelle eine kürzere Frage.": "The request was rejected. Please ask a shorter question.",
   "IP-Telefone": "IP phones",
   "Anruf": "Call",
-  "Öffentlich zugänglich sind EcoCharge und Hot Chilli Pepper. Monitoring, KI & Automatisierung und das 3CX-SBC-Projekt sind interne Arbeiten.": "EcoCharge and Hot Chilli Pepper are publicly available. Monitoring, AI & Automation and the 3CX SBC project are internal."
+  "Öffentlich zugänglich sind EcoCharge und Hot Chilli Pepper. Monitoring, KI & Automatisierung und das 3CX-SBC-Projekt sind interne Arbeiten.": "EcoCharge and Hot Chilli Pepper are publicly available. Monitoring, AI & Automation and the 3CX SBC project are internal.",
+  "Alle": "All",
+  "Web": "Web",
+  "KI": "AI",
+  "Infrastruktur": "Infrastructure",
+  "Projekte filtern": "Filter projects",
+  "E-Mail kopieren": "Copy email",
+  "Kopieren": "Copy",
+  "Kopiert": "Copied",
+  "Bitte manuell kopieren": "Please copy manually",
+  "Verlauf löschen": "Clear conversation",
+  "Antwort stoppen": "Stop response",
+  "Wie funktioniert der Sprachassistent?": "How does the voice assistant work?",
+  "Was wurde beim Onboarding automatisiert?": "What was automated for onboarding?",
+  "Welche Projekte sind öffentlich?": "Which projects are public?",
+  "Verkleinern": "Zoom out",
+  "Vergrössern": "Zoom in",
+  "Zoom zurücksetzen": "Reset zoom"
 }

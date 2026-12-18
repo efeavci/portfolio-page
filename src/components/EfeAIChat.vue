@@ -1,7 +1,8 @@
 <script setup>
 import { chatMessages, projectAnswer, chatError } from "../composables/chat.js";
 import { t } from "../composables/useLocale.js";
-import { ref, nextTick, onBeforeUnmount } from "vue";
+import ChatAnswer from "./ChatAnswer.vue";
+import { computed, ref, nextTick, onBeforeUnmount } from "vue";
 const endpoint = import.meta.env.VITE_EFE_AI_API_URL || "";
 const open = ref(false);
 const loading = ref(false);
@@ -15,12 +16,33 @@ const log = ref([]);
 const history = ref([]);
 const scroller = ref(null);
 const examples = ["Welche Projekte hat Efe entwickelt?", "Welche Technologien kennt Efe?", "Was ist EcoCharge?"];
+const followUp = computed(() => {
+  const last = log.value.at(-1);
+  if (last?.role !== "assistant") return "";
+  if (/raspberry|sbc/i.test(last.content)) return "Wie funktioniert der Sprachassistent?";
+  if (/whisper|ollama|elevenlabs/i.test(last.content)) return "Was wurde beim Onboarding automatisiert?";
+  if (/ecocharge|monitoring|hot chilli/i.test(last.content)) return "Welche Projekte sind öffentlich?";
+  return examples[0];
+});
+let pending;
+function cancel() {
+  pending?.abort();
+}
+function clearChat() {
+  cancel();
+  question.value = "";
+  log.value = [];
+  history.value = [];
+}
 async function scroll(behavior = "smooth") {
   await nextTick();
   if (!scroller.value) return;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  scroller.value.scrollTo({
-    top: scroller.value.scrollHeight,
+  const box = scroller.value;
+  const latest = [...box.querySelectorAll(".chat-message")].at(-1);
+  const start = latest ? latest.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 8 : box.scrollHeight;
+  box.scrollTo({
+    top: log.value.length && !busy.value ? start : box.scrollHeight,
     behavior: reducedMotion ? "auto" : behavior,
   });
 }
@@ -64,13 +86,16 @@ function afterStageEnter() {
   if (!loading.value) void scroll("auto");
 }
 
-onBeforeUnmount(clearLoadingTimer);
+onBeforeUnmount(() => { clearLoadingTimer(); cancel(); });
 async function send(value = question.value) {
   const text = value.trim();
   if (!text || busy.value || !endpoint || text.length > 500) return;
   question.value = "";
   log.value.push({ role: "user", content: text });
   busy.value = true;
+  const controller = new AbortController();
+  pending = controller;
+  const timer = setTimeout(() => controller.abort(new DOMException("Timeout", "TimeoutError")), 25000);
   await scroll();
   try {
     const local = projectAnswer(text, t);
@@ -81,7 +106,7 @@ async function send(value = question.value) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: items }),
-        signal: AbortSignal.timeout(25000),
+        signal: controller.signal,
       });
       let response = await request(messages);
       if ([400, 413].includes(response.status) && messages.length > 1) {
@@ -91,16 +116,29 @@ async function send(value = question.value) {
       if (!response.ok) throw Object.assign(new Error(), {status: response.status});
       const data = await response.json();
       if (typeof data.reply !== "string" || !data.reply.trim()) throw new Error();
-      answer = data.reply.replace(/\*\*([^*]+)\*\*/g, "$1").trim();
+      answer = data.reply.trim();
     }
+    controller.signal.throwIfAborted();
     log.value.push({ role: "assistant", content: answer, local: !!local });
     history.value.push({ role: "user", content: text }, { role: "assistant", content: answer });
     history.value = history.value.slice(-6);
   } catch (error) {
+    if (controller.signal.reason?.name === "AbortError") {
+      if (log.value.at(-1)?.role === "user") {
+        log.value.pop();
+        question.value = text;
+      }
+      return;
+    }
     const message = chatError(error?.name === "TimeoutError" ? 408 : error.status);
     question.value = text;
     log.value.push({ role: "error", content: message });
-  } finally { busy.value = false; await scroll(); }
+  } finally {
+    clearTimeout(timer);
+    pending = null;
+    busy.value = false;
+    await scroll();
+  }
 }
 </script>
 
@@ -122,6 +160,9 @@ async function send(value = question.value) {
               <small>{{ t("Fragen über Efe & seine Projekte") }}</small>
             </div>
           </div>
+          <button v-if="log.length" class="chat-clear" type="button" @click="clearChat" :aria-label="t('Verlauf löschen')" :title="t('Verlauf löschen')">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>
+          </button>
           <button ref="closeButton" class="chat-close" type="button" :aria-label='t("Chat schliessen")' @click="closeChat">
             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
           </button>
@@ -159,7 +200,8 @@ async function send(value = question.value) {
                 </div>
                 <div v-for="(item, i) in log" :key="i" class="chat-message" :class="item.role">
                   <span v-if="item.role === 'assistant'" class="chat-message-name">{{ item.local ? t("Aus der Projektdokumentation") : "Efe AI" }}</span>
-                  <div class="efe-ai-msg" :class="item.role">{{ item.role === "error" ? t(item.content) : item.content }}</div>
+                  <ChatAnswer v-if="item.role === 'assistant'" :text="item.content" @navigate="closeChat" />
+                  <div v-else class="efe-ai-msg" :class="item.role">{{ item.role === "error" ? t(item.content) : item.content }}</div>
                 </div>
                 <div v-if="busy" class="chat-message assistant">
                   <span class="chat-message-name">Efe AI</span>
@@ -176,12 +218,14 @@ async function send(value = question.value) {
                     <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
                   </button>
                 </div>
+                <button v-if="!busy && followUp" type="button" class="suggestion" @click="send(t(followUp))">{{ t(followUp) }} →</button>
               </div>
               <div class="chat-composer">
                 <form class="efe-ai-form" @submit.prevent="send()">
                   <label class="efe-ai-sr" for="efe-ai-input">{{ t("Deine Frage") }}</label>
                   <input id="efe-ai-input" v-model="question" maxlength="500" :disabled="!endpoint || busy" :placeholder='t("Stelle deine Frage …")' autocomplete="off" />
-                  <button type="submit" :disabled="!endpoint || busy || !question.trim()" :aria-label='t("Nachricht senden")'>
+                  <button v-if="busy" type="button" :aria-label="t('Antwort stoppen')" @click="cancel">■</button>
+                  <button v-else type="submit" :disabled="!endpoint || busy || !question.trim()" :aria-label='t("Nachricht senden")'>
                     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
                   </button>
                 </form>
@@ -312,7 +356,7 @@ async function send(value = question.value) {
 .chat-message { align-self: flex-start; max-width: 94%; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
 .chat-message.user { align-self: flex-end; max-width: 88%; }
 .chat-message-name { font-size: 10px; font-weight: 650; color: var(--muted); padding-inline: 3px; }
-.efe-ai-msg {
+.efe-ai-messages :deep(.efe-ai-msg) {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   border-radius: 14px;
@@ -320,7 +364,7 @@ async function send(value = question.value) {
   font-size: 13px;
   line-height: 1.65;
 }
-.efe-ai-msg.assistant { background: var(--chat-raised); color: var(--text); border: 1px solid var(--chat-edge); border-top-left-radius: 4px; }
+.efe-ai-messages :deep(.efe-ai-msg.assistant) { background: var(--chat-raised); color: var(--text); border: 1px solid var(--chat-edge); border-top-left-radius: 4px; }
 .efe-ai-msg.user { background: var(--blue2); color: #fff; border-bottom-right-radius: 4px; }
 .efe-ai-msg.error { color: #ffd3d6; background: #332326; }
 .chat-thinking { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
@@ -417,8 +461,19 @@ async function send(value = question.value) {
   .chat-composer { padding: 9px 10px; }
   .efe-ai-form input { font-size: 16px; }
 }
-@media (max-width: 480px) {
-  .efe-ai-launch { width: 52px; min-height: 52px; height: 52px; padding: 0; border-radius: 16px; gap: 0; }
+/* Anchor the chat in the header when the side margin cannot hold a floating button. */
+@media (max-width: 1560px) {
+  .efe-ai { inset: 10px auto auto calc(max(var(--gutter), (100vw - var(--max)) / 2) + 92px); }
+  .efe-ai-panel { position:fixed; inset: 72px auto auto max(12px, (100vw - var(--max)) / 2); width:min(420px, calc(100vw - 24px)); height:min(610px, calc(100dvh - 86px)); transform-origin: top left; }
+  .efe-ai-launch { width: 44px; min-height: 44px; height: 44px; padding: 0; border-radius: 50%; gap: 0; box-shadow: none; }
+  .launch-label { display: none; }
+}
+@media (max-width:1120px) {
+  .efe-ai { top: 7px; }
+  .efe-ai-panel { top: 64px; }
+}
+@media (max-width:480px) {
+  .efe-ai { left: calc(var(--gutter) + 78px); }
   .launch-label { display: none; }
 }
 @media (max-height: 450px) {
@@ -431,4 +486,8 @@ async function send(value = question.value) {
   .loader-progress span { transform: scaleX(.5); }
   .chat-stage-enter-active, .chat-stage-leave-active, .chat-panel-enter-active, .chat-panel-leave-active, .launch-icon svg, .launch-label { transition: none; }
 }
+.chat-clear, .suggestion { cursor: pointer; font: 500 13px var(--sans); color: var(--soft); border: 1px solid var(--border); border-radius: 12px; background: var(--chat-bg); }
+.chat-clear { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-left: auto; }
+.suggestion { text-align: left; padding: 10px 12px; }
+.chat-clear:hover, .suggestion:hover { border-color: var(--blue); color: var(--blue); }
 </style>

@@ -33,6 +33,22 @@ for (const [index, language] of ["de-CH", "en", "fr-CH", "it-CH"].entries()) {
           const issues = [];
           if (document.documentElement.scrollWidth > innerWidth)
             issues.push("page");
+          const launch = document
+            .querySelector(".efe-ai-launch")
+            .getBoundingClientRect();
+          for (const el of document.querySelectorAll(
+            ".brand, .header-actions button, #main-menu",
+          )) {
+            const r = el.getBoundingClientRect();
+            if (
+              r.width &&
+              r.left < launch.right &&
+              r.right > launch.left &&
+              r.top < launch.bottom &&
+              r.bottom > launch.top
+            )
+              issues.push(el.className);
+          }
           const box = document
             .querySelector(".sbc-cover")
             .getBoundingClientRect();

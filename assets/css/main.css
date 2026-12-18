@@ -11,7 +11,7 @@
   --border: #29292d;
   --text: #f5f5f7;
   --soft: #c7c7cc;
-  --muted: #8e8e93;
+  --muted: #a1a1aa;
   --blue: #2997ff;
   --blue2: #0071e3;
   --cyan: #55d9ff;
@@ -219,7 +219,7 @@ img {
   padding: 30px;
 }
 .meta {
-  color: #777780;
+  color: var(--muted);
 }
 .project-content h3 {
   margin-top: 8px;
@@ -283,7 +283,7 @@ img {
   padding-left: 45px;
 }
 .focus-no {
-  color: #55555b;
+  color: var(--muted);
   font: 12px var(--mono);
 }
 .focus-grid h3 {
@@ -345,7 +345,7 @@ img {
   flex-direction: column;
 }
 .skill-grid article > span {
-  color: #55555c;
+  color: var(--muted);
   font: 12px var(--mono);
 }
 .skill-grid h3 {
@@ -371,7 +371,7 @@ img {
   border-bottom: 1px solid var(--border);
 }
 .timeline time {
-  color: #696970;
+  color: var(--muted);
   font: 12px var(--mono);
   padding-top: 4px;
 }
@@ -415,7 +415,7 @@ footer {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  color: #6d6d74;
+  color: var(--muted);
   font-size: 12px;
 }
 footer span:nth-child(2) {
@@ -810,7 +810,7 @@ footer a {
 /* Keep translated content flexible across all viewport sizes. */
 .nav-shell > *, .header-actions, .projects-grid > *, .focus-grid > *,
 .about-card > *, .timeline > *, .skill-grid > * { min-width: 0; }
-.brand { white-space: nowrap; }
+.brand { white-space: nowrap; width: fit-content; }
 .header-actions { position: relative; z-index: 1; }
 .site-header nav a { white-space: nowrap; }
 .stats div { display: flex; flex-direction: column; justify-content: space-between; }

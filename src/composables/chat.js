@@ -28,6 +28,13 @@ export function projectAnswer(text, t) {
       "Öffentlich zugänglich sind EcoCharge und Hot Chilli Pepper. Monitoring, KI & Automatisierung und das 3CX-SBC-Projekt sind interne Arbeiten.",
     );
   }
+  // Do not turn a request for figures or a comparison into a generic summary.
+  if (
+    /wie viele|kosten|vergleiche?|how many|compare|costs?|combien|quanti|quanto|confronta/.test(
+      q,
+    )
+  )
+    return "";
   const sbc = /\bsbcs?\b|raspberry|session border/.test(q);
   const voice =
     /whisper|elevenlabs|ollama|sprachassistent|voice assistant|assistant vocal|assistente vocale/.test(
@@ -35,14 +42,14 @@ export function projectAnswer(text, t) {
     );
   const automation = /onboarding|offboarding|ticket|hr-meld/.test(q);
   const sections = [];
-  if (sbc || (q.includes("3cx") && !voice)) {
+  if (sbc || (q.includes("3cx") && !voice && !automation)) {
     sections.push([
       t("3CX SBC auf Raspberry Pi"),
       t(sbcChapters[2].lead),
       t(sbcChapters[1].lead),
     ]);
   }
-  if (voice || (q.includes("3cx") && !sbc)) {
+  if (voice || (q.includes("3cx") && !sbc && !automation)) {
     sections.push([
       t(kiChapters[1].title),
       t(kiChapters[1].lead),

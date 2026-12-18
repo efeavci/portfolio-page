@@ -54,7 +54,7 @@ defineExpose({ open });
         @click="jump(i)"
       >{{ t(chapter.short) }}</button>
     </nav>
-    <div ref="scroller" class="doc-scroll" @scroll.passive="sync">
+    <div ref="scroller" class="doc-scroll" tabindex="0" @scroll.passive="sync">
       <section
         v-for="(chapter, i) in chapters"
         :key="chapter.title"

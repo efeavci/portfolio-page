@@ -5,6 +5,7 @@ import { useProjectDialog } from "../composables/useProjectDialog.js";
 import { registerCredentialViewer } from "../composables/useCredentialViewer.js";
 import { certificates } from "../data/certificates.js";
 
+const zoom = ref(1);
 const key = ref("efz");
 const cert = computed(() => certificates[key.value]);
 const pdfHref = computed(() => `${import.meta.env.BASE_URL}certificates/${cert.value.pdf}`);
@@ -12,6 +13,7 @@ const { dialog, open, close, handleClosed } = useProjectDialog();
 
 function show(next, trigger) {
   if (!certificates[next]) return;
+  zoom.value = 1;
   key.value = next;
   open(trigger);
 }
@@ -32,7 +34,7 @@ onMounted(() => registerCredentialViewer({ show }));
       <span>{{ t("Nachweise") }} <b>/</b> {{ t(cert.title) }}</span>
       <button type="button" :aria-label='t("Nachweis schliessen")' autofocus @click="close">×</button>
     </header>
-    <div class="doc-scroll">
+    <div class="doc-scroll" tabindex="0">
       <div class="credential-view">
         <header class="credential-head">
           <div>
@@ -45,8 +47,13 @@ onMounted(() => registerCredentialViewer({ show }));
             {{ t("PDF herunterladen") }}
           </a>
         </header>
-        <figure class="credential-paper">
-          <img :key="key" :src="cert.image" :alt="t(cert.alt)" decoding="async" />
+        <div class="zoom-tools">
+          <button type="button" :disabled="zoom <= 1" @click="zoom -= 0.5" :aria-label="t('Verkleinern')">−</button>
+          <button type="button" @click="zoom = 1" :aria-label="t('Zoom zurücksetzen')">{{ zoom * 100 }} %</button>
+          <button type="button" :disabled="zoom >= 3" @click="zoom += 0.5" :aria-label="t('Vergrössern')">+</button>
+        </div>
+        <figure class="credential-paper" tabindex="0" :aria-label="t(cert.title)">
+          <img loading="lazy" :style="{ width: zoom * 100 + '%' }" :key="key" :src="cert.image" :alt="t(cert.alt)" decoding="async" />
         </figure>
         <p class="credential-note">
           {{ t("Öffentliche Kopie – personenbezogene Angaben geschwärzt. Original auf Anfrage.") }}
@@ -68,11 +75,14 @@ onMounted(() => registerCredentialViewer({ show }));
 }
 .credential-download:hover { border-color: #a6d9b7; background: #1c3028; }
 .credential-download svg { width: 18px; height: 18px; }
-.credential-paper {
+.zoom-tools { display:flex; justify-content:center; margin-top:16px; gap:6px; position:sticky; top:4px; z-index:1; }
+.zoom-tools button { color:var(--text); background:var(--surface2); border:1px solid var(--border); min-width:44px; height:44px; border-radius:10px; padding:0 12px; cursor:pointer; }
+.zoom-tools button:disabled { opacity:.55; cursor:default; }
+.credential-paper { overflow:auto;
   margin: 22px 0 0; padding: clamp(8px, 1.6vw, 16px); border-radius: 12px;
   background: #f6f6f3; box-shadow: 0 18px 50px rgb(0 0 0 / 35%);
 }
-.credential-paper img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.credential-paper img { max-width:none; display: block; width: 100%; height: auto; border-radius: 4px; }
 .credential-note { margin: 14px 0 0; font: 12px/1.6 var(--mono); color: #9fb8a9; }
 :global([data-theme="light"] .credential-download) { color: var(--doc-accent); border-color: var(--border); }
 :global([data-theme="light"] .credential-download:hover) { background: color-mix(in srgb, var(--doc-accent) 8%, transparent); border-color: var(--doc-accent); }

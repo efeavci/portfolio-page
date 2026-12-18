@@ -14,8 +14,8 @@ const props = defineProps({
   text: { type: String, default: "" },
 });
 
-const accessibleLabel = computed(() => `${t(props.label)} – ${t("Nachweis ansehen")}`);
 const shown = computed(() => t(props.text || props.label));
+const accessibleLabel = computed(() => [shown.value, props.variant === "inline" ? "" : t("ANSEHEN"), shown.value === t(props.label) ? "" : t(props.label)].filter(Boolean).join(" "));
 </script>
 
 <template>
