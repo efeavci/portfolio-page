@@ -5,7 +5,13 @@ const journey = [
     period: "10/2024 — HEUTE",
     organization: "KEYSTONE-SDA ATS AG · BERN",
     title: "IT-Administrator / Supporter & Web-Entwickler",
-    description: "IT-Support für über 200 Mitarbeitende, Client-Management, IT-Infrastruktur und Entwicklung interner Webanwendungen.",
+    description: "IT-Support für über 200 Mitarbeitende in der Schweiz, Administration von Infrastrukturen, Client Engineering, Netzwerk und Cloud. Mitarbeit an IT-Projekten sowie Entwicklung interner Web- und KI-Anwendungen.",
+  },
+  {
+    period: "SEIT DER LEHRE",
+    organization: "NEBENBERUFLICHE KUNDENPROJEKTE",
+    title: "Selbstständiger IT-Dienstleister / Freelancer",
+    description: "Konzeption und Umsetzung kundenspezifischer Webanwendungen, Websites und Softwarelösungen. Anforderungserhebung, technische Planung und Koordination kleiner IT-Projekte.",
   },
   {
     period: "09/2024 — HEUTE",
@@ -56,6 +62,7 @@ const journey = [
         <span>{{ t("Englisch · Fliessend") }}</span>
         <span>{{ t("Französisch · Gute Kenntnisse") }}</span>
         <span>{{ t("Italienisch · Grundkenntnisse") }}</span>
+        <span>{{ t("Türkisch · Sehr gute Kenntnisse") }}</span>
       </div>
     </div>
   </section>

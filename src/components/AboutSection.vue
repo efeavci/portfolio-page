@@ -18,15 +18,15 @@ import profileImage from "../../assets/images/profile.webp";
         <p class="eyebrow">{{ t("ÜBER MICH") }}</p>
         <h2>{{ t("Mein Hintergrund") }}</h2>
         <p>
-          {{ t("Nach meiner Ausbildung zum Informatiker EFZ und der technischen Berufsmaturität habe ich im September 2024 mein Studium an der Berner Fachhochschule begonnen.") }}
+          {{ t("Ich bin ausgebildeter Informatiker EFZ mit technischer Berufsmaturität und studiere seit September 2024 Digital Business & Artificial Intelligence an der Berner Fachhochschule. Mich interessiert besonders, wie IT, Datenanalyse und Geschäftsprozesse zusammenwirken.") }}
         </p>
         <p>
-          {{ t("Seit Oktober 2024 arbeite ich bei Keystone-SDA in Bern. Mein Alltag reicht vom IT-Support für über 200 Mitarbeitende bis zur Entwicklung von Dashboards und Automatisierungen.") }}
+          {{ t("Seit Oktober 2024 arbeite ich bei Keystone-SDA in Bern. Meine Aufgaben reichen vom Support für über 200 Mitarbeitende über System-, Netzwerk- und Client-Administration bis zur Entwicklung von Webanwendungen und KI-Lösungen. Nebenberuflich setze ich eigene Kundenprojekte um.") }}
         </p>
         <div class="about-chips">
           <span>{{ t("Informatiker EFZ") }}</span><span>{{ t("BSc Digital Business & AI (laufend)") }}</span
           ><span>IREB CPRE Foundation Level</span>
-          <span>DE · EN · FR · IT</span>
+          <span>DE · EN · FR · IT · TR</span>
         </div>
       </div>
     </div>

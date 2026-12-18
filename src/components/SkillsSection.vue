@@ -1,12 +1,14 @@
 <script setup>
 import { t } from "../composables/useLocale.js";
 const skills = [
-  { title: "Webentwicklung & Daten", tools: "Python · Django · JavaScript · HTML5 · CSS3 · Vue · Vite · jQuery · Chart.js · XML / NewsML" },
-  { title: "Client-Management & Support", tools: "Windows 10/11 · macOS · Microsoft Intune · MECM (SCCM) · Windows Autopilot · First- und Second-Level-Support" },
+  { title: "Webentwicklung & Daten", tools: "Python · Django · JavaScript · HTML5 · CSS3 · Vue · Vite · jQuery · Chart.js · REST-APIs · XML / NewsML" },
+  { title: "Client-Management & Support", tools: "Windows 10/11 · macOS · Intune · MECM (SCCM) · Windows Autopilot · Paketierung · First- und Second-Level-Support" },
   { title: "Server & Identity", tools: "Windows Server · Active Directory · Entra ID · Group Policies · Identity & Access Management" },
-  { title: "Netzwerk & Security", tools: "TCP/IP · DNS · DHCP · VPN · Firewall · WLAN · VoIP · Wireshark · Endpoint Protection" },
+  { title: "Netzwerk & Security", tools: "TCP/IP · DNS · DHCP · VPN · Firewall · Switches · Access Points · WLAN · VoIP / 3CX · Wireshark · Endpoint Protection" },
   { title: "Cloud & Virtualisierung", tools: "Microsoft 365 · Exchange Online · Teams · SharePoint · Google Workspace · Azure · Hyper-V · VMware · Proxmox" },
   { title: "Automatisierung & IT-Projekte", tools: "PowerShell · Bash · Python · Git · Confluence · Rollouts · Migrationen · Systemdokumentation" },
+  { title: "KI & Sprachmodelle", tools: "Ollama · lokale Sprachmodelle · Whisper · ElevenLabs · Prompt Engineering · KI-Assistenten" },
+  { title: "Requirements & Dokumentation", tools: "Requirements Engineering (CPRE) · User Stories · Confluence · Ticketsysteme · System- und Betriebsdokumentation · technische Anleitungen" },
 ];
 </script>
 

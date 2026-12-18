@@ -101,11 +101,11 @@ onBeforeUnmount(() => {
             </span><span v-if="wordIndex === words.length - 1" class="hero-dot">.</span>
           </span>
         </h1>
-        <p class="hero-role">Junior System Engineer / IT-Administration</p>
+        <p class="hero-role">{{ t("IT-Spezialist") }}</p>
       </div>
       <div class="hero-intro">
         <p class="hero-text">
-          {{ t("Bei Keystone-SDA betreue ich IT-Systeme und entwickle interne Webanwendungen. Neben dem Beruf studiere ich Digital Business & Artificial Intelligence an der BFH.") }}
+          {{ t("Bei Keystone-SDA betreue ich IT-Infrastrukturen, unterstütze Mitarbeitende und entwickle interne Anwendungen sowie KI-Automatisierungen. Parallel studiere ich Digital Business & Artificial Intelligence an der BFH.") }}
         </p>
         <div class="hero-actions">
           <a class="button primary" href="#work">
