@@ -9,6 +9,7 @@ import AboutSection from "./components/AboutSection.vue";
 import SkillsSection from "./components/SkillsSection.vue";
 import JourneySection from "./components/JourneySection.vue";
 import EfeAIChat from "./components/EfeAIChat.vue";
+import CredentialDialog from "./components/CredentialDialog.vue";
 import LanguagePicker from "./components/LanguagePicker.vue";
 
 const menuOpen = ref(false);
@@ -149,6 +150,7 @@ onBeforeUnmount(() => {
   </main>
 
   <EfeAIChat />
+  <CredentialDialog />
 
   <footer>
     <span>© {{ new Date().getFullYear() }} Efe Avci</span>

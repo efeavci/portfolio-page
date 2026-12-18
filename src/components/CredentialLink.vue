@@ -1,9 +1,10 @@
 <script setup>
 import { computed } from "vue";
 import { t } from "../composables/useLocale.js";
+import { openCredential } from "../composables/useCredentialViewer.js";
 
 /**
- * Link auf einen geschwärzten Nachweis (PDF).
+ * Öffnet einen geschwärzten Nachweis in der Zertifikatsansicht (Dialog).
  * variant: "chip" (Über mich), "button" (Werdegang), "inline" (Kennzahlen)
  */
 const props = defineProps({
@@ -13,25 +14,19 @@ const props = defineProps({
   text: { type: String, default: "" },
 });
 
-const files = {
-  efz: "informatiker-efz.pdf",
-  bm: "berufsmaturitaet.pdf",
-  cpre: "ireb-cpre-foundation-level.pdf",
-};
-const href = computed(() => `${import.meta.env.BASE_URL}certificates/${files[props.credential]}`);
-const accessibleLabel = computed(() => `${t(props.label)} – ${t("Nachweis ansehen (PDF, neuer Tab)")}`);
+const accessibleLabel = computed(() => `${t(props.label)} – ${t("Nachweis ansehen")}`);
 const shown = computed(() => t(props.text || props.label));
 </script>
 
 <template>
-  <a
+  <button
+    type="button"
     class="credential-link"
     :class="`credential-${variant}`"
-    :href="href"
-    target="_blank"
-    rel="noopener noreferrer"
+    aria-haspopup="dialog"
     :aria-label="accessibleLabel"
     :title="accessibleLabel"
+    @click="openCredential(credential, $event.currentTarget)"
   >
     <svg v-if="variant !== 'inline'" class="credential-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
@@ -39,16 +34,21 @@ const shown = computed(() => t(props.text || props.label));
       <path d="m9 14 2 2 4-4" />
     </svg>
     <span class="credential-text">{{ shown }}</span>
-    <span v-if="variant !== 'inline'" class="credential-badge" aria-hidden="true">PDF</span>
+    <span v-if="variant !== 'inline'" class="credential-badge" aria-hidden="true">{{ t("ANSEHEN") }}</span>
     <svg v-else class="credential-verified" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6Z" />
       <path d="m8.8 12 2.2 2.2 4.4-4.4" />
     </svg>
-  </a>
+  </button>
 </template>
 
 <style scoped>
 .credential-link {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -94,7 +94,7 @@ const shown = computed(() => t(props.text || props.label));
 .credential-button:hover { border-color: var(--blue); color: var(--text); transform: translateY(-1px); }
 
 /* Kennzahl oben */
-.credential-inline { gap: 5px; }
+.credential-inline { gap: 5px; font-weight: inherit; letter-spacing: inherit; }
 .credential-inline .credential-text { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--blue) 55%, transparent); text-decoration-thickness: 2px; text-underline-offset: .18em; }
 .credential-verified { width: .7em; height: .7em; color: var(--blue); flex: none; }
 .credential-inline:hover { color: var(--blue); }
