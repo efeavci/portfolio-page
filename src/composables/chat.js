@@ -1,3 +1,4 @@
+import { hotChapters } from "../data/hotchilli.js";
 import { kiChapters } from "../data/ki.js";
 import { sbcChapters } from "../data/sbc.js";
 
@@ -35,6 +36,15 @@ export function projectAnswer(text, t) {
     )
   )
     return "";
+  if (/hot chill?i pepper/.test(q) && !/monitoring|ecocharge|3cx/.test(q)) {
+    const technical = /techn|stack|framework|programm|html|css|javascript/.test(
+      q,
+    );
+    const hosting = /host|server|sicher|security|sécurité|sicurezza/.test(q);
+    const design = /design|gestalt|layout/.test(q);
+    const chapters = hosting ? [4] : technical ? [1, 3] : design ? [2] : [0, 1];
+    return chapters.map((index) => t(hotChapters[index].lead)).join("\n\n");
+  }
   const sbc = /\bsbcs?\b|raspberry|session border/.test(q);
   const voice =
     /whisper|elevenlabs|ollama|sprachassistent|voice assistant|assistant vocal|assistente vocale/.test(

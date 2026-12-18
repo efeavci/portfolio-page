@@ -119,3 +119,15 @@ for (const lang of ["en", "fr", "it"]) {
       assert.ok(dict[key], key);
   });
 }
+
+test("Hot Chilli Pepper keeps the restaurant name distinct from the street address", () => {
+  const answer = projectAnswer("Was ist Hot Chilli Pepper?", (text) => text);
+  assert.match(
+    answer,
+    /Hot Chilli Pepper ist ein Restaurant an der Bernstrasse 43 in Ostermundigen/,
+  );
+  assert.match(
+    projectAnswer("Wo wird Hot Chilli Pepper gehostet?", (text) => text),
+    /Infomaniak/,
+  );
+});

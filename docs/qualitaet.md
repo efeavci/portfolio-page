@@ -6,12 +6,14 @@ Stand der lokalen Prüfung am 18. Dezember 2026. Die [GitHub-Actions-Läufe](htt
 
 | Datei | Abdeckung |
 | --- | --- |
-| [chat.test.js](../tests/chat.test.js) | 10 Node-Tests. Getrennte Längenlimits, UTF-8-Grösse, ungültige Nachrichten, Origin, fehlende Bindungen, Rate-Limit, Modellfehler, Projektwissen und Übersetzungen |
+| [chat.test.js](../tests/chat.test.js) | 11 Node-Tests. Getrennte Längenlimits, UTF-8-Grösse, ungültige Nachrichten, Origin, fehlende Bindungen, Rate-Limit, Modellfehler, Projektwissen und Übersetzungen |
 | [portfolio.spec.js](../tests/portfolio.spec.js) | 10 Chromium-Tests. Layout, Navigation, Designs, Übersetzungs-Cache samt Ausfall, fünf Projektansichten mit 27 Kapiteln, Bildergalerie, sieben Nachweis-Buttons mit drei verschiedenen PDF-Dateien, Chat und Direktlinks |
 | [features.spec.js](../tests/features.spec.js) | 3 Chromium-Tests. Zwei axe-Prüfungen sowie ein Bedienablauf mit Kopieren, Textformatierung, Projektlink, Abbruch und Löschen des Chats |
 | [compatibility.spec.js](../tests/compatibility.spec.js) | 2 Abläufe pro Browser-Engine. Filter, Browserverlauf, Skill-Verweise, Zoom, aktive Navigation und Lesefortschritt in Chromium, Firefox und WebKit |
 
-Ein vollständiger Lauf umfasst 10 Node-Tests sowie 19 Browserfälle. Im lokalen Arbeitsbereich liefen Chromium und Firefox. WebKit läuft auf dem Ubuntu-Runner mit zusätzlich installierten Systembibliotheken. Der WebKit-Test ist eine Prüfung der Browser-Engine. Safari auf einem echten iPhone kann sich bei Bildschirmtastatur, Systemleisten und Touch-Bedienung anders verhalten.
+Ein vollständiger Lauf umfasst 11 Node-Tests sowie 19 Browserfälle. Im lokalen Arbeitsbereich liefen Chromium und Firefox. WebKit läuft auf dem Ubuntu-Runner mit zusätzlich installierten Systembibliotheken. Der WebKit-Test ist eine Prüfung der Browser-Engine. Safari auf einem echten iPhone kann sich bei Bildschirmtastatur, Systemleisten und Touch-Bedienung anders verhalten.
+
+Die erste vollständige CI-Prüfung dieser Erweiterung bestand [alle 29 damaligen Tests](https://github.com/efeavci/portfolio-page/actions/runs/50353906390), einschliesslich WebKit. Der getrennte Linktest erhielt HTTP 200 für Hot Chilli Pepper, EcoCharge, den BFH-Showroom und das GitHub-Profil. Der anschliessende Live-Test zeigte eine Verwechslung von Restaurantname und Strassenadresse in einer Modellantwort. Die Website nutzt für Hot Chilli Pepper nun die Projektkapitel. Ein zusätzlicher Node-Test deckt diese Korrektur ab.
 
 ### Responsivität
 
