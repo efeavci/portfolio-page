@@ -7,6 +7,9 @@ const loading = ref(false);
 const launcher = ref(null);
 const closeButton = ref(null);
 let loadingTimer;
+let hasLoaded = false;
+// Muss zur Grenze im Worker passen (assistant: 2500 Zeichen).
+const MAX_HISTORY_REPLY = 2500;
 const busy = ref(false);
 const question = ref("");
 const log = ref([]);
@@ -31,14 +34,19 @@ function clearLoadingTimer() {
 async function openChat() {
   if (open.value) return;
   clearLoadingTimer();
-  loading.value = true;
+  // Die Ladeanimation erscheint nur beim ersten Öffnen.
+  loading.value = !hasLoaded;
   open.value = true;
-  loadingTimer = window.setTimeout(() => {
-    loadingTimer = undefined;
-    if (open.value) loading.value = false;
-  }, 2000);
+  if (loading.value) {
+    loadingTimer = window.setTimeout(() => {
+      loadingTimer = undefined;
+      hasLoaded = true;
+      if (open.value) loading.value = false;
+    }, 700);
+  }
   await nextTick();
   if (open.value) closeButton.value?.focus({ preventScroll: true });
+  if (open.value && !loading.value) void scroll("auto");
 }
 
 function closeChat() {
@@ -75,7 +83,7 @@ async function send(value = question.value) {
     const data = await response.json().catch(() => ({}));
     if (!response.ok || typeof data.reply !== "string") throw new Error(data.error || "Der Dienst ist momentan nicht verfügbar.");
     log.value.push({ role: "assistant", content: data.reply });
-    history.value.push({ role: "user", content: text }, { role: "assistant", content: data.reply });
+    history.value.push({ role: "user", content: text }, { role: "assistant", content: data.reply.slice(0, MAX_HISTORY_REPLY) });
     history.value = history.value.slice(-8);
   } catch (error) {
     const message = error?.name === "TimeoutError" ? "Die Antwort dauert zu lange. Bitte versuche es erneut." : "Die KI ist gerade nicht erreichbar. Bitte versuche es später erneut.";
@@ -165,7 +173,7 @@ async function send(value = question.value) {
                     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
                   </button>
                 </form>
-                <p class="efe-ai-foot">{{ t("KI kann Fehler machen. Bitte keine persönlichen Daten eingeben.") }}</p>
+                <p class="efe-ai-foot">{{ t("Nachrichten werden zur Beantwortung an Cloudflare Workers AI übermittelt. KI kann Fehler machen – bitte keine persönlichen oder vertraulichen Daten eingeben.") }}</p>
               </div>
             </div>
           </Transition>
@@ -271,7 +279,7 @@ async function send(value = question.value) {
 .loader-copy strong span { color: var(--blue); }
 .loader-copy p { font-size: 12px; color: var(--muted); margin-top: 3px; }
 .loader-progress { width: min(160px, 65%); height: 3px; border-radius: 9px; overflow: hidden; background: var(--chat-edge); }
-.loader-progress span { display: block; width: 100%; height: 100%; background: var(--blue); transform-origin: left; animation: load-chat 2s linear both; }
+.loader-progress span { display: block; width: 100%; height: 100%; background: var(--blue); transform-origin: left; animation: load-chat .7s ease-out both; }
 @keyframes orbit-packet { to { transform: rotate(360deg); } }
 @keyframes core-pulse { 50% { transform: scale(1.35); opacity: .55; } }
 @keyframes load-chat { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -396,6 +404,10 @@ async function send(value = question.value) {
   .efe-ai-messages { padding: 15px 12px; }
   .chat-composer { padding: 9px 10px; }
   .efe-ai-form input { font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .efe-ai-launch { width: 52px; min-height: 52px; height: 52px; padding: 0; border-radius: 16px; gap: 0; }
+  .launch-label { display: none; }
 }
 @media (max-height: 450px) {
   .chat-loader { gap: 9px; padding: 8px; }

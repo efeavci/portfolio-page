@@ -56,7 +56,6 @@
   "Deine Frage": "Your question",
   "Stelle deine Frage …": "Ask your question …",
   "Nachricht senden": "Send message",
-  "KI kann Fehler machen. Bitte keine persönlichen Daten eingeben.": "AI can make mistakes. Please do not enter personal data.",
   "Efe AI Chat öffnen oder schliessen": "Open or close Efe AI chat",
   "Frag Efe AI": "Ask Efe AI",
   "Bildansicht": "Image viewer",
@@ -307,5 +306,6 @@
   "Bash": "Bash",
   "Nachweis ansehen (PDF, neuer Tab)": "View credential (PDF, opens in a new tab)",
   "IREB CPRE Foundation Level": "IREB CPRE Foundation Level",
-  "Vertrauliche Angaben wurden in den Screenshots verdeckt.": "Confidential information has been redacted in the screenshots."
+  "Vertrauliche Angaben wurden in den Screenshots verdeckt.": "Confidential information has been redacted in the screenshots.",
+  "Nachrichten werden zur Beantwortung an Cloudflare Workers AI übermittelt. KI kann Fehler machen – bitte keine persönlichen oder vertraulichen Daten eingeben.": "Messages are sent to Cloudflare Workers AI to generate a reply. AI can make mistakes – please do not enter personal or confidential data."
 }

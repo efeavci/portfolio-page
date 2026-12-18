@@ -56,7 +56,6 @@
   "Deine Frage": "La tua domanda",
   "Stelle deine Frage …": "Fai la tua domanda…",
   "Nachricht senden": "Invia il messaggio",
-  "KI kann Fehler machen. Bitte keine persönlichen Daten eingeben.": "L'IA può commettere errori. Non inserire dati personali.",
   "Efe AI Chat öffnen oder schliessen": "Apri o chiudi la chat Efe AI",
   "Frag Efe AI": "Chiedi a Efe AI",
   "Bildansicht": "Visualizzatore di immagini",
@@ -307,5 +306,6 @@
   "Bash": "Bash",
   "Nachweis ansehen (PDF, neuer Tab)": "Visualizza attestato (PDF, nuova scheda)",
   "IREB CPRE Foundation Level": "IREB CPRE Foundation Level",
-  "Vertrauliche Angaben wurden in den Screenshots verdeckt.": "Le informazioni riservate sono state oscurate nelle schermate."
+  "Vertrauliche Angaben wurden in den Screenshots verdeckt.": "Le informazioni riservate sono state oscurate nelle schermate.",
+  "Nachrichten werden zur Beantwortung an Cloudflare Workers AI übermittelt. KI kann Fehler machen – bitte keine persönlichen oder vertraulichen Daten eingeben.": "I messaggi vengono trasmessi a Cloudflare Workers AI per generare una risposta. L’IA può sbagliare – non inserire dati personali o riservati."
 }
