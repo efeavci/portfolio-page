@@ -62,7 +62,7 @@ defineExpose({ open });
   >
     <header class="dialog-bar">
       <span>{{ t("Projekte") }} <b>/</b> EcoCharge</span>
-      <button type="button" :aria-label='t("Projektansicht schliessen")' autofocus @click="close">×</button>
+      <button type="button" :aria-label='t("Projektansicht schliessen")' autofocus @click="close"><svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg></button>
     </header>
 
     <nav ref="nav" class="chapter-nav" :aria-label='t("EcoCharge-Kapitel")'>

@@ -27,7 +27,17 @@ html:has(dialog.project-dialog[open]) { overflow: hidden; }
 
 .dialog-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; color: #cdd6d0; font-size: 13px; border-bottom: 1px solid #34403b; }
 .dialog-bar b { margin: 0 6px; color: #789085; }
-.dialog-bar button { width: 38px; height: 38px; border: 1px solid #435149; border-radius: 50%; background: none; color: #f1f5ef; font: 24px/1 system-ui; cursor: pointer; }
+/* Schliessen-Buttons: ruhige, abgerundete Fläche mit feinem Linien-Icon */
+.dialog-bar button, .lightbox-close {
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 1px solid transparent; border-radius: 12px;
+  background: rgb(255 255 255 / 6%); color: #dce6df; cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.close-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; transition: transform .25s ease; }
+.dialog-bar button:hover, .lightbox-close:hover { background: rgb(255 255 255 / 12%); border-color: rgb(255 255 255 / 14%); color: #fff; }
+.dialog-bar button:hover .close-icon, .lightbox-close:hover .close-icon { transform: rotate(90deg); }
+.dialog-bar button:focus-visible, .lightbox-close:focus-visible { outline: 2px solid #a6d9b7; outline-offset: 2px; }
 
 .chapter-nav {
   display: flex; flex-wrap: wrap; column-gap: 14px; max-height: 40dvh; overflow-y: auto; min-width: 0; padding: 0 20px; border-block: 1px solid #34403b; background: #14211d;
@@ -141,13 +151,11 @@ html:has(dialog.project-dialog[open]) { overflow: hidden; }
 .lightbox-figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 12px; height: 100%; min-height: 0; margin: 0; }
 .lightbox-figure img { align-self: center; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 6px; user-select: none; }
 .lightbox-figure figcaption { display: flex; align-items: center; gap: 12px; font: 13px/1.4 var(--mono); color: #c6d3ca; text-align: center; }
-.lightbox-close {
-  position: fixed; top: 12px; right: 12px; width: 42px; height: 42px;
-  border: 1px solid #4b5d54; border-radius: 50%; background: #15201c; color: #f1f5ef; font: 26px/1 system-ui; cursor: pointer;
-}
+.lightbox-close { position: fixed; top: 12px; right: 12px; width: 44px; height: 44px; background: rgb(21 32 28 / 88%); }
 .lightbox :focus-visible { outline: 2px solid #aad5b9; outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
+  .close-icon { transition: none; }
   .project-dialog[open], .project-dialog[open]::backdrop { transition: none !important; transform: none !important; }
   .picture-enter-active, .picture-leave-active { transition: none; }
 }
@@ -188,10 +196,11 @@ html:has(dialog.project-dialog[open]) { overflow: hidden; }
 }
 :root[data-theme="light"] .dialog-bar b { color: var(--muted); }
 :root[data-theme="light"] .dialog-bar button {
-  color: var(--text);
-  border-color: var(--border);
-  background: var(--surface);
+  color: var(--soft);
+  border-color: transparent;
+  background: rgb(20 30 40 / 6%);
 }
+:root[data-theme="light"] .dialog-bar button:hover { color: var(--text); background: rgb(20 30 40 / 11%); border-color: transparent; }
 :root[data-theme="light"] .chapter-nav button { color: var(--soft); }
 :root[data-theme="light"] .chapter-nav button[aria-current] {
   color: var(--doc-accent);

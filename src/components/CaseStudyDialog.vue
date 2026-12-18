@@ -21,6 +21,7 @@ const props = defineProps({
 const flows = {
   "ki-details": ["Anruf", "3CX", "Whisper", "Ollama", "ElevenLabs"],
   "sbc-details": ["IP-Telefone", "Raspberry Pi · 3CX SBC", "3CX Cloud"],
+  "gws-details": ["Microsoft 365", "Migration", "Google Workspace"],
 };
 const current = ref(0);
 const { dialog, open, close, handleClosed } = useProjectDialog({
@@ -43,7 +44,7 @@ defineExpose({ open });
   >
     <header class="dialog-bar">
       <span>{{ t("Projekte") }} <b>/</b> {{ t(title) }}</span>
-      <button type="button" :aria-label='t("Projektansicht schliessen")' autofocus @click="close">×</button>
+      <button type="button" :aria-label='t("Projektansicht schliessen")' autofocus @click="close"><svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg></button>
     </header>
     <nav ref="nav" class="chapter-nav" :aria-label='t("Kapitel")'>
       <button

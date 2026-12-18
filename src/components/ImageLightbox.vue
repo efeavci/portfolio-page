@@ -52,7 +52,7 @@ defineExpose({ open });
       autofocus
       @click="dialog.close()"
     >
-      ×
+      <svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
     </button>
     <figure v-if="current" class="lightbox-figure" @click.self="dialog.close()">
       <img

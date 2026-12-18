@@ -32,7 +32,7 @@ onMounted(() => registerCredentialViewer({ show }));
   >
     <header class="dialog-bar">
       <span>{{ t("Nachweise") }} <b>/</b> {{ t(cert.title) }}</span>
-      <button type="button" :aria-label='t("Nachweis schliessen")' autofocus @click="close">×</button>
+      <button type="button" :aria-label='t("Nachweis schliessen")' autofocus @click="close"><svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg></button>
     </header>
     <div class="doc-scroll" tabindex="0">
       <div class="credential-view">
