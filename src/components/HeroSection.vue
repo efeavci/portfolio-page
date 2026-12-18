@@ -137,6 +137,19 @@ onBeforeUnmount(() => {
   gap: clamp(40px, 6vw, 90px);
 }
 .hero-heading, .hero-intro { min-width: 0; }
+/* Ruhige Fläche hinter dem Einleitungstext, damit das Netzwerk die Schrift nicht kreuzt */
+.hero-intro { position: relative; isolation: isolate; }
+.hero-intro::before {
+  content: "";
+  position: absolute;
+  inset: -56px -72px;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--bg) 62%, color-mix(in srgb, var(--bg) 80%, transparent) 78%, transparent 100%);
+  pointer-events: none;
+}
+:global(:root[data-theme="light"] .hero-intro::before) { display: none; }
+.hero { overflow-x: clip; }
+@media (max-width: 800px) { .hero-intro::before { inset: -24px 0; } }
 .hero-eyebrow {
   display: flex;
   align-items: center;
