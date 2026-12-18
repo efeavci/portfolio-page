@@ -1,7 +1,7 @@
 <script setup>
 import { chatMessages, projectAnswer, chatError } from "../composables/chat.js";
 import { t } from "../composables/useLocale.js";
-import { ref, nextTick, onBeforeUnmount } from "vue";
+import { ref, nextTick, onMounted, onBeforeUnmount } from "vue";
 const endpoint = import.meta.env.VITE_EFE_AI_API_URL || "";
 const open = ref(false);
 const loading = ref(false);
@@ -36,6 +36,7 @@ async function openChat() {
   // Die Ladeanimation erscheint nur beim ersten Öffnen.
   loading.value = !hasLoaded && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   open.value = true;
+  lift.value = 0;
   if (loading.value) {
     loadingTimer = window.setTimeout(() => {
       loadingTimer = undefined;
@@ -52,6 +53,7 @@ function closeChat() {
   if (!open.value) return;
   clearLoadingTimer();
   open.value = false;
+  scheduleLift();
   nextTick(() => launcher.value?.focus({ preventScroll: true }));
 }
 
@@ -64,7 +66,44 @@ function afterStageEnter() {
   if (!loading.value) void scroll("auto");
 }
 
-onBeforeUnmount(clearLoadingTimer);
+// Der Button weicht nach oben aus, wenn er gerade über einem Link oder Button der Seite liegt.
+const lift = ref(0);
+let liftFrame = 0;
+function updateLift() {
+  liftFrame = 0;
+  const button = launcher.value;
+  if (!button || open.value) { lift.value = 0; return; }
+  const own = button.getBoundingClientRect();
+  const top0 = own.top + lift.value;
+  const bottom0 = own.bottom + lift.value;
+  const targets = [...document.querySelectorAll("main a, main button, footer a, footer button")]
+    .map((el) => el.getBoundingClientRect())
+    .filter((r) => r.width && r.height && r.left < own.right + 4 && r.right > own.left - 4);
+  // So weit nach oben schieben, bis kein Link und kein Button mehr darunter liegt.
+  let next = 0;
+  for (let step = 0; step < 6; step++) {
+    const hit = targets.filter((r) => r.top < bottom0 - next + 4 && r.bottom > top0 - next - 4);
+    if (!hit.length) break;
+    next = bottom0 - Math.min(...hit.map((r) => r.top)) + 10;
+  }
+  lift.value = next <= 240 ? next : 0;
+}
+function scheduleLift() {
+  if (!liftFrame) liftFrame = requestAnimationFrame(updateLift);
+}
+onMounted(() => {
+  window.addEventListener("scroll", scheduleLift, { passive: true });
+  window.addEventListener("resize", scheduleLift);
+  document.fonts?.ready.then(scheduleLift);
+  setTimeout(scheduleLift, 1200);
+  scheduleLift();
+});
+onBeforeUnmount(() => {
+  clearLoadingTimer();
+  cancelAnimationFrame(liftFrame);
+  window.removeEventListener("scroll", scheduleLift);
+  window.removeEventListener("resize", scheduleLift);
+});
 async function send(value = question.value) {
   const text = value.trim();
   if (!text || busy.value || !endpoint || text.length > 500) return;
@@ -105,7 +144,7 @@ async function send(value = question.value) {
 </script>
 
 <template>
-  <div class="efe-ai" @keydown.esc.stop="closeChat">
+  <div class="efe-ai" :style="lift ? { transform: `translateY(-${lift}px)` } : null" @keydown.esc.stop="closeChat">
     <Transition name="chat-panel">
       <section v-if="open" id="efe-ai-panel" class="efe-ai-panel" aria-labelledby="efe-ai-title">
         <header class="efe-ai-head">
@@ -212,6 +251,7 @@ async function send(value = question.value) {
   right: max(16px, 3vw, env(safe-area-inset-right, 0px));
   bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   font-family: var(--sans);
+  transition: transform .25s ease;
 }
 .efe-ai-panel {
   position: absolute;
@@ -401,7 +441,7 @@ async function send(value = question.value) {
 .launch-icon svg { position: absolute; inset: 1px; transition: opacity .22s ease, transform .28s ease; }
 .launch-cross, .is-open .launch-spark { opacity: 0; transform: rotate(-45deg) scale(.7); }
 .is-open .launch-cross { opacity: 1; transform: rotate(0) scale(1); }
-.launch-label { display: block; max-width: 140px; white-space: nowrap; overflow: hidden; opacity: 1; transition: max-width .28s ease, opacity .18s ease, margin .28s ease; }
+.launch-label { display: block; max-width: 180px; white-space: nowrap; overflow: hidden; opacity: 1; transition: max-width .28s ease, opacity .18s ease, margin .28s ease; }
 .is-open .launch-label { max-width: 0; opacity: 0; margin-left: -9px; }
 .chat-panel-enter-active { transition: opacity .28s ease, transform .36s cubic-bezier(.16, 1, .3, 1); }
 .chat-panel-leave-active { transition: opacity .24s ease, transform .28s cubic-bezier(.4, 0, .7, 1); pointer-events: none; }
@@ -420,9 +460,10 @@ async function send(value = question.value) {
   .chat-composer { padding: 9px 10px; }
   .efe-ai-form input { font-size: 16px; }
 }
+/* Der Hinweis «Frag Efe AI» bleibt überall sichtbar; auf kleinen Bildschirmen etwas kompakter. */
 @media (max-width: 480px) {
-  .efe-ai-launch { width: 52px; min-height: 52px; height: 52px; padding: 0; border-radius: 16px; gap: 0; }
-  .launch-label { display: none; }
+  .efe-ai-launch { min-height: 46px; padding: 0 14px 0 12px; gap: 8px; border-radius: 23px; font-size: 13px; }
+  .efe-ai-launch.is-open { width: 46px; padding: 0; gap: 0; }
 }
 @media (max-height: 450px) {
   .chat-loader { gap: 9px; padding: 8px; }
@@ -432,6 +473,6 @@ async function send(value = question.value) {
 @media (prefers-reduced-motion: reduce) {
   .loader-core, .loader-packet, .loader-progress span, .thinking-dots i { animation: none; }
   .loader-progress span { transform: scaleX(.5); }
-  .chat-stage-enter-active, .chat-stage-leave-active, .chat-panel-enter-active, .chat-panel-leave-active, .launch-icon svg, .launch-label { transition: none; }
+  .efe-ai, .chat-stage-enter-active, .chat-stage-leave-active, .chat-panel-enter-active, .chat-panel-leave-active, .launch-icon svg, .launch-label { transition: none; }
 }
 </style>

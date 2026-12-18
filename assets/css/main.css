@@ -830,3 +830,6 @@ footer a {
   .header-actions { gap: 3px; }
   .brand { font-size: 18px; }
 }
+
+/* Platz für den schwebenden Efe-AI-Button: am Seitenende wird nichts verdeckt. */
+footer { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
