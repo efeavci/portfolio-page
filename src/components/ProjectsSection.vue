@@ -73,9 +73,9 @@ onMounted(() => {
           />
         </div>
         <div class="project-content">
-          <p class="meta">{{ t("DATENANALYSE · DASHBOARD") }}</p>
+          <p class="meta">{{ t("BUSINESS INTELLIGENCE · MONITORING") }}</p>
           <h3>Monitoring</h3>
-          <p>{{ t("Ein internes Django-Dashboard zur Auswertung von Artikelproduktion und Mediennutzung mit interaktiven Filtern und Diagrammen.") }}</p>
+          <p>{{ t("Eine interne Business-Intelligence-Plattform für Keystone-SDA, die zeigt, welche Nachrichten und Bilder von Medienkunden genutzt werden, und Veränderungen der Nachfrage sichtbar macht.") }}</p>
           <div class="tags">
             <span v-for="tool in monitorTools" :key="tool">{{ tool }}</span>
           </div>

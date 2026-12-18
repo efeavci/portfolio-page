@@ -76,7 +76,7 @@ defineExpose({ open });
       >
         <div class="story-copy">
           <template v-if="i === 0">
-            <p class="case-label">{{ t("DATENANALYSE · DASHBOARD") }}</p>
+            <p class="case-label">{{ t("BUSINESS INTELLIGENCE · MONITORING") }}</p>
             <h3 id="monitor-title">Keystone SDA Monitoring</h3>
           </template>
           <p class="chapter-number">
@@ -104,12 +104,6 @@ defineExpose({ open });
             {{ t("Internes Tool – keine öffentliche Demo") }}
           </p>
 
-          <div v-if="chapter.todo" class="story-todo">
-            <strong>{{ t("Noch zu ergänzen") }}</strong>
-            <ul>
-              <li v-for="item in chapter.todo" :key="item">{{ t(item) }}</li>
-            </ul>
-          </div>
         </div>
 
         <ShotGallery

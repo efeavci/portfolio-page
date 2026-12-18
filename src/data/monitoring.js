@@ -1,6 +1,4 @@
 // Inhalte der Monitoring-Projektansicht.
-// `todo` markiert Stellen, die noch mit eigenen Angaben ergänzt werden müssen.
-// Sie werden in der Ansicht als gestrichelter Hinweis angezeigt – vor dem Merge entfernen.
 import cover from "../../assets/images/monitoring_ksda/title_picture.webp";
 import loginShot from "../../assets/images/monitoring_ksda/login_page_monitoringksda.png";
 import overviewShot from "../../assets/images/monitoring_ksda/overview1.png";
@@ -28,11 +26,11 @@ export const monitorTools = [
 export const monitoringChapters = [
   {
     short: "Ausgangslage",
-    title: "Ausgangslage",
-    lead: "Keystone-SDA liefert laufend Nachrichtenartikel und Bilder auf Deutsch, Französisch und Italienisch an Publisher. Das Monitoring Dashboard macht sichtbar, was produziert wird, wer die Inhalte verwendet und was ungenutzt bleibt.",
-    todo: [
-      "Welches Problem gab es vorher? (z. B. Auswertungen von Hand, keine Übersicht über die Nutzung)",
-      "Wer nutzt das Dashboard im Alltag?",
+    title: "Worum geht es?",
+    lead: "Keystone-SDA produziert täglich Nachrichtenartikel und Bilder für Zeitungen, Online-Newsportale und andere Medienunternehmen. Doch nicht jeder produzierte Artikel wird tatsächlich veröffentlicht. Die Monitoring-Plattform zeigt, welche Inhalte die Kunden nutzen, welche ungenutzt bleiben und wie sich die Nachfrage entwickelt.",
+    points: [
+      "Produktion und tatsächliche Nutzung von Nachrichten und Bildern vergleichen",
+      "Redaktion, Vertrieb, Produktmanagement und Geschäftsleitung erhalten eine gemeinsame Datengrundlage.",
     ],
     images: [
       {
@@ -45,15 +43,11 @@ export const monitoringChapters = [
   {
     short: "Aufbau",
     title: "Lösung & Aufbau",
-    lead: "Eine Django-Webanwendung mit relationaler Datenbank bündelt Produktions- und Nutzungsdaten an einem Ort. Alle Auswertungen lassen sich nach Zeitraum, Sprache, Dienst, Themenkanal und Genre filtern und mit der Vorperiode vergleichen.",
+    lead: "Eine Django-Webanwendung mit relationalen Datenbanken führt Produktions- und Nutzungsdaten zentral zusammen. Mitarbeitende können Zeiträume, Sprachen, Dienste, Themenkanäle und Genres filtern, vergleichen und auswerten, statt für jede Analyse einzelne Datenbestände manuell aufzubereiten.",
     points: [
       "Backend mit Django / Python, Daten in MySQL und PostgreSQL",
       "Anmeldung mit Google-Konto oder Benutzername und Passwort, Zugriff nach Berechtigung",
       "Einheitliche Filterleiste für alle Bereiche",
-    ],
-    todo: [
-      "Woher kommen die Daten und wie gelangen sie ins System?",
-      "Was war dein Anteil – allein oder im Team, was genau stammt von dir?",
     ],
     images: [
       {
@@ -76,6 +70,7 @@ export const monitoringChapters = [
       "Tagesproduktion als gestapeltes Balkendiagramm nach Thema",
       "Klassifizierung nach Sentiment, Genre, Story Type, User Needs und Inland/Ausland",
       "Themenverteilung im Vergleich der drei Sprachregionen",
+      "Die Redaktion kann erkennen, welche Themen und Formate bei Medienkunden gefragt sind. Nutzungszahlen ergänzen die journalistische Beurteilung, ersetzen sie aber nicht.",
     ],
     images: [
       {
@@ -98,8 +93,12 @@ export const monitoringChapters = [
   },
   {
     short: "Publisher",
-    title: "Nutzung durch Publisher",
-    lead: "Welche Publisher verwenden welche Inhalte – und welche Artikel werden gar nicht genutzt? Die Nutzung lässt sich pro Publisher und über die Zeit verfolgen, auch für Bilder.",
+    title: "Nutzung durch Medienkunden",
+    lead: "Welche Zeitungen und Online-Portale verwenden welche Artikel und Bilder? Die Plattform vergleicht Publisher, zeigt beliebte und ungenutzte Inhalte und macht Veränderungen über die Zeit sichtbar.",
+    stat: {
+      value: "70 %",
+      label: "Fiktives Monatsbeispiel: Von 1’000 produzierten Artikeln werden 700 mindestens einmal verwendet. 300 bleiben ungenutzt (30 %).",
+    },
     points: [
       "Publisher-Übersicht mit Online-, Print- und Bildnutzungen",
       "Nutzungsverlauf ausgewählter Publisher im Vergleich zur Vorperiode",
@@ -130,16 +129,16 @@ export const monitoringChapters = [
   },
   {
     short: "Alerts",
-    title: "Alerts",
+    title: "Frühwarnsystem (Alerts)",
     lead: "Auffällige Veränderungen sollen nicht erst Wochen später auffallen. Das System vergleicht die durchschnittliche wöchentliche Nutzung jedes Publishers über 13 Wochen und erstellt automatisch eine Warnmeldung, wenn sie stark abweicht.",
     stat: {
-      value: "+6100 %",
-      label:
-        "Beispiel: Ein Publisher steigert seine durchschnittliche wöchentliche Nutzung von 1 auf 62 Artikel.",
+      value: "−86 %",
+      label: "Fiktives Beispiel: Die wöchentliche Nutzung eines Kunden sinkt innerhalb von sechs Wochen von 500 auf 70 Artikel. Der Rückgang beträgt 86 %.",
     },
     points: [
       "Offene Meldungen werden geprüft und als erledigt markiert",
       "Filter nach Status (offen, erledigt, alle) und nach Regel",
+      "Der Vertrieb kann prüfen, ob sich Kundenbedürfnisse verändert haben, technische Probleme bestehen oder ein Kündigungsrisiko vorliegt. Ein Alert ist ein Hinweis, kein Beweis für Kundenabwanderung.",
     ],
     images: [
       {
@@ -150,12 +149,17 @@ export const monitoringChapters = [
     ],
   },
   {
-    short: "Ergebnis",
-    title: "Ergebnis & Learnings",
-    lead: "Das Dashboard macht Produktion und Nutzung der Inhalte an einem Ort transparent – von der einzelnen Meldung bis zum Verhalten eines Publishers über Monate.",
-    todo: [
-      "Was hat das Dashboard konkret gebracht? (Zeitersparnis, Entscheidungen, Nutzung im Team)",
-      "Was war technisch schwierig, und was hast du dabei gelernt?",
+    short: "Geschäftsnutzen",
+    title: "Ergebnis & geschäftlicher Mehrwert",
+    lead: "Die Plattform verbindet IT, Datenanalyse und betriebswirtschaftliche Ziele. Sie schafft eine zentrale Grundlage für fundierte Entscheidungen. Die folgenden Vorteile beschreiben das Potenzial des Projekts; konkrete Einsparungen oder Umsatzsteigerungen sind ohne betriebswirtschaftliche Messung noch nicht bezifferbar.",
+    points: [
+      "Kostenoptimierung: Produktionsressourcen effizienter einsetzen und selten genutzte Inhalte gezielt untersuchen.",
+      "Umsatzsicherung: Auffällige Nutzungsrückgänge früh erkennen und gefährdete Kundenbeziehungen gezielt untersuchen.",
+      "Verkaufsmöglichkeiten: Bei hoher Nachfrage nach Sportnachrichten kann der Vertrieb beispielsweise ein erweitertes Sportangebot prüfen.",
+      "Angebotsoptimierung: Themen, Sprachen und Formate besser auf die Bedürfnisse der Medienkunden ausrichten, unter Wahrung der journalistischen Relevanz.",
+      "Zeitersparnis: Zentrale Filter, Auswertungen und Vergleiche reduzieren potenziell den manuellen Analyseaufwand und die Fehleranfälligkeit.",
+      "Strategische Entscheidungen: Die Geschäftsleitung kann Nachfrage, Produktentwicklung und Ressourceneinsatz anhand von Daten beurteilen.",
+      "Wettbewerbsfähigkeit und Kundenzufriedenheit: Veränderungen im Medienmarkt früher erkennen und gezielter auf Kundenbedürfnisse reagieren.",
     ],
     images: [],
   },
