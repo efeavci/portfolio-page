@@ -235,12 +235,13 @@ img {
 .about-chips {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin-top: 20px;
 }
 .tags span,
 .focus-tags span,
-.about-chips span {
+.about-chips > span {
   padding: 6px 10px;
   border: 1px solid #333338;
   border-radius: 999px;
@@ -738,7 +739,7 @@ footer a {
 :root[data-theme="light"] :is(.meta, .focus-no, .skill-grid article > span, .timeline time, footer) {
   color: var(--muted);
 }
-:root[data-theme="light"] :is(.tags, .focus-tags, .about-chips) span {
+:root[data-theme="light"] :is(.tags, .focus-tags, .about-chips) > span {
   border-color: var(--border);
   background: var(--bg);
   color: var(--soft);

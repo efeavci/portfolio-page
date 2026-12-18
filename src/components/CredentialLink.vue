@@ -2,9 +2,15 @@
 import { computed } from "vue";
 import { t } from "../composables/useLocale.js";
 
+/**
+ * Link auf einen geschwärzten Nachweis (PDF).
+ * variant: "chip" (Über mich), "button" (Werdegang), "inline" (Kennzahlen)
+ */
 const props = defineProps({
   credential: { type: String, required: true },
   label: { type: String, required: true },
+  variant: { type: String, default: "chip" },
+  text: { type: String, default: "" },
 });
 
 const files = {
@@ -14,40 +20,87 @@ const files = {
 };
 const href = computed(() => `${import.meta.env.BASE_URL}certificates/${files[props.credential]}`);
 const accessibleLabel = computed(() => `${t(props.label)} – ${t("Nachweis ansehen (PDF, neuer Tab)")}`);
+const shown = computed(() => t(props.text || props.label));
 </script>
 
 <template>
   <a
     class="credential-link"
+    :class="`credential-${variant}`"
     :href="href"
     target="_blank"
     rel="noopener noreferrer"
     :aria-label="accessibleLabel"
     :title="accessibleLabel"
   >
-    {{ t(label) }}
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M13 5h6v6M19 5l-9 9M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" />
+    <svg v-if="variant !== 'inline'" class="credential-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+      <path d="M14 3v5h5" />
+      <path d="m9 14 2 2 4-4" />
+    </svg>
+    <span class="credential-text">{{ shown }}</span>
+    <span v-if="variant !== 'inline'" class="credential-badge" aria-hidden="true">PDF</span>
+    <svg v-else class="credential-verified" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6Z" />
+      <path d="m8.8 12 2.2 2.2 4.4-4.4" />
     </svg>
   </a>
 </template>
 
 <style scoped>
 .credential-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   color: inherit;
-  text-decoration: underline;
-  text-underline-offset: .2em;
-  text-decoration-color: var(--muted);
+  text-decoration: none;
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease, transform .2s ease;
 }
-.credential-link:hover {
+.credential-icon { width: 15px; height: 15px; flex: none; color: var(--blue); }
+.credential-badge {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--blue) 16%, transparent);
   color: var(--blue);
-  text-decoration-color: currentColor;
+  font: 600 9px/1.2 var(--mono);
+  letter-spacing: .06em;
 }
-.credential-link svg {
-  display: inline-block;
-  width: .72em;
-  height: .72em;
-  vertical-align: .04em;
-  color: var(--blue);
+
+/* Chip in «Über mich» */
+.credential-chip {
+  min-height: 32px;
+  padding: 5px 7px 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--blue) 38%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--blue) 7%, transparent);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 550;
+}
+.credential-chip:hover { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 14%, transparent); }
+
+/* Button im Werdegang */
+.credential-button {
+  min-height: 40px;
+  margin-top: 12px;
+  padding: 7px 9px 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+.credential-button:hover { border-color: var(--blue); color: var(--text); transform: translateY(-1px); }
+
+/* Kennzahl oben */
+.credential-inline { gap: 5px; }
+.credential-inline .credential-text { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--blue) 55%, transparent); text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.credential-verified { width: .7em; height: .7em; color: var(--blue); flex: none; }
+.credential-inline:hover { color: var(--blue); }
+
+@media (prefers-reduced-motion: reduce) {
+  .credential-link { transition: none; }
+  .credential-button:hover { transform: none; }
 }
 </style>

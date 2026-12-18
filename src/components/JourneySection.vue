@@ -54,11 +54,15 @@ const journey = [
         <time>{{ t(entry.period) }}</time>
         <div>
           <p class="meta">{{ t(entry.organization) }}</p>
-          <h3>
-            <CredentialLink v-if="entry.credential" :credential="entry.credential" :label="entry.title" />
-            <template v-else>{{ t(entry.title) }}</template>
-          </h3>
+          <h3>{{ t(entry.title) }}</h3>
           <p v-if="entry.description">{{ t(entry.description) }}</p>
+          <CredentialLink
+            v-if="entry.credential"
+            :credential="entry.credential"
+            :label="entry.title"
+            text="Zertifikat ansehen"
+            variant="button"
+          />
         </div>
       </article>
     </div>

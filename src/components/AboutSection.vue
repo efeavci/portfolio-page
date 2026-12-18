@@ -37,18 +37,6 @@ import profileImage from "../../assets/images/profile.webp";
 </template>
 
 <style scoped>
-.about-chips :deep(.credential-link) {
-  display: inline-block;
-  padding: 6px 10px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 11px;
-  color: var(--soft);
-}
-.about-chips :deep(.credential-link:hover) {
-  color: var(--blue);
-  border-color: var(--blue);
-}
 .about-photo {
   aspect-ratio: 3 / 4;
   min-height: 0;
